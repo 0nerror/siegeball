@@ -1,4 +1,4 @@
-# Checks only. Publishing is deliberately not configured; see "Hosting" in README.md.
+# Checks only. Publishing is a separate, manual workflow: pages.yml
 name: checks
 on:
   push:

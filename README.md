@@ -71,7 +71,9 @@ GitHub Actions runs all of these on every push. How the code is organised and wh
 
 ## Hosting
 
-`dist/` is a static site with relative paths, so it works from any folder on any static host, including a GitHub Pages project page. **Nothing is published automatically.** When the owner decides to go live, set the repository's Pages source to GitHub Actions and add a workflow that uploads `dist/`.
+The game is published at **https://0nerror.github.io/siegeball/**. To put a new version online, open the repository's Actions tab, choose **Publish to Pages** and press **Run workflow**. It runs every test on the exact build first and publishes only if they pass. Pushing code never publishes by itself.
+
+`dist/` uses relative paths, so it also works from any folder on any other static host.
 
 ## Known gaps
 
