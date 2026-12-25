@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 from jointed import ILLUSTRATED, K, bake, fade, finish, load, place, rad, smooth
 
-OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ILLUSTRATED / 'animation-trial/graveyard'
+OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ILLUSTRATED / 'animation-jointed/graveyard'
 CELL, ANCHOR, PPU, MS = (384, 320), (192, 307), 102.55, 85
 W, H = CELL[0] * K, CELL[1] * K
 STRIDE = 5.0  # metres of ground in one full cycle, the same as the drawn run
@@ -98,4 +98,4 @@ def frame(f):
     pd, PJ = P['shoulder_pad']; place(cv, pd, PJ['shoulder'], near + (-3, 2), lean * .7 + rad(ARM[f][0] + 30) * .12)
     return finish(cv, TONE, CONTRAST)
 
-if __name__ == '__main__': bake(frame, OUT, 'graveyard', CELL, ANCHOR, PPU, MS, 'trial', 'bake-graveyard.py')
+if __name__ == '__main__': bake(frame, OUT, 'graveyard', CELL, ANCHOR, PPU, MS, 'approved', 'bake-graveyard.py')

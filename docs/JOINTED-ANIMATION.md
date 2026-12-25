@@ -1,11 +1,11 @@
 # Jointed animation
 
-- [Graveyard](#graveyard-waiting-for-approval): baked, tested, **waiting for Chris's approval**
+- [Graveyard](#graveyard): approved and in the game
 - [Redhorn](#redhorn-pilot-result): approved and in the game
 
-## Graveyard: waiting for approval
+## Graveyard
 
-**A clear success, and better than Redhorn's.** The parts followed the [brief](GRAVEYARD-JOINTED-BRIEF.md) closely, so nothing had to be stretched. The game still uses the current run until Chris approves this one.
+**A clear success, and better than Redhorn's.** The parts followed the [brief](GRAVEYARD-JOINTED-BRIEF.md) closely, so nothing had to be stretched. **Chris approved it, and the game now uses it**, facing right and mirrored for left. ("Current" below means the older drawn run, which is kept.)
 
 Match speed, then quarter speed:
 
@@ -33,7 +33,9 @@ One full match was played with each run: score and movement were identical, and 
 
 **One order change comes with it.** The drawn rear run (N) starts on the left foot while every other direction starts on the right, so his feet swapped when he turned up the screen. It now starts half a cycle later. No art was changed.
 
-Rebuild with `python3 scripts/bake-graveyard.py`. See it with `npm run dev`, then `anim.html?team=graveyard&trial` or `dev.html?home=graveyard&trial`.
+Rebuild with `python3 scripts/bake-graveyard.py`. See it with `npm run dev`, then `anim.html?team=graveyard` or `dev.html?home=graveyard`.
+
+**To go back,** open `src/data/animations.ts` and delete two lines under `graveyard`: the `skip` line and the `animation-jointed/graveyard` line.
 
 ## Redhorn pilot result
 
@@ -119,7 +121,7 @@ Keep the scale, the spacing, the clean edges and the joint list exactly as they 
 
 1. **Done:** the sheet is in the game, in `animation-jointed/redhorn`.
 2. **Done:** it also plays mirrored for W, which used to show only two drawings. No extra file or memory is needed. The mirror starts half a cycle later, so the right foot leads both ways and turns keep their feet.
-3. **Graveyard's parts:** delivered and baked, see the top of this page.
+3. **Graveyard's parts:** in the game, see the top of this page. Stonewall is the suggested next team.
 
 **To go back to the old run,** open `src/data/animations.ts` and delete two lines under `redhorn`: the `skip` line and the `animation-jointed/redhorn` line. That restores both sides. To restore only the left, remove `W` from the `skip` line and `flip: true` from the other.
 
