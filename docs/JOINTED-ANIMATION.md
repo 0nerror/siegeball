@@ -1,4 +1,41 @@
-# Jointed animation: Redhorn pilot result
+# Jointed animation
+
+- [Graveyard](#graveyard-waiting-for-approval): baked, tested, **waiting for Chris's approval**
+- [Redhorn](#redhorn-pilot-result): approved and in the game
+
+## Graveyard: waiting for approval
+
+**A clear success, and better than Redhorn's.** The parts followed the [brief](GRAVEYARD-JOINTED-BRIEF.md) closely, so nothing had to be stretched. The game still uses the current run until Chris approves this one.
+
+Match speed, then quarter speed:
+
+![Current run and new run at match speed](images/graveyard-jointed-loop.webp)
+![Current run and new run at quarter speed](images/graveyard-jointed-slow.webp)
+
+The same moments of the same match, running right and left (left is mirrored):
+
+![Both runs in a real match](images/graveyard-jointed-match.webp)
+![Eight new frames above the four current ones](images/graveyard-jointed-frames.jpg)
+
+| | Current run | New run |
+|---|---|---|
+| Legs | Same leg leads both steps | **Alternate properly** |
+| Poses in a cycle | 4 | **8** |
+| Outline of head, chest and arms changes, per frame | 16–43% | **17–29%** |
+| Planted foot | Shown in one pose a step, so it jumps | **Stays within about 5 pixels a frame** of its spot on the ground |
+| Colour, brightness, contrast | Reference | Within about 4% after a small correction |
+
+One full match was played with each run: score and movement were identical, and the stride never restarted in 4,233 turns. Turns between E and SE, NE, S and N read well in film strips.
+
+**Adjusted in the bake:** contrast raised 17%, bone ends narrowed by about a quarter, the body leaned 25 to 29 degrees, and the cape made to ripple. The poses copy the reach of the current run.
+
+**Still imperfect:** he bobs up and down a little more than before, stands about 4% taller at the top of a stride, and his chest is slimmer and plainer than in the current drawing.
+
+**One order change comes with it.** The drawn rear run (N) starts on the left foot while every other direction starts on the right, so his feet swapped when he turned up the screen. It now starts half a cycle later. No art was changed.
+
+Rebuild with `python3 scripts/bake-graveyard.py`. See it with `npm run dev`, then `anim.html?team=graveyard&trial` or `dev.html?home=graveyard&trial`.
+
+## Redhorn pilot result
 
 **The method works, and it suits side-on runs for every team.** Redhorn now has an eight-pose run facing right (E), baked from ten painted parts. It moves better than the current run, but its single poses are less powerful. **Chris approved it, and the game now uses it.** The old drawings are kept.
 
@@ -82,7 +119,7 @@ Keep the scale, the spacing, the clean edges and the joint list exactly as they 
 
 1. **Done:** the sheet is in the game, in `animation-jointed/redhorn`.
 2. **Done:** it also plays mirrored for W, which used to show only two drawings. No extra file or memory is needed. The mirror starts half a cycle later, so the right foot leads both ways and turns keep their feet.
-3. **Next:** Graveyard's parts. The complete brief for the artist is [GRAVEYARD-JOINTED-BRIEF.md](GRAVEYARD-JOINTED-BRIEF.md).
+3. **Graveyard's parts:** delivered and baked, see the top of this page.
 
 **To go back to the old run,** open `src/data/animations.ts` and delete two lines under `redhorn`: the `skip` line and the `animation-jointed/redhorn` line. That restores both sides. To restore only the left, remove `W` from the `skip` line and `flip: true` from the other.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bake a jointed character into an ordinary run sheet. See docs/JOINTED-ANIMATION.md.
+"""Bake Redhorn's jointed parts into an ordinary run sheet. See docs/JOINTED-ANIMATION.md.
 
     python3 scripts/bake-jointed.py [output folder]
 
@@ -7,57 +7,18 @@ Poses the painted parts in animation-parts/<team>/ with a small skeleton, compos
 final size, and writes eight flat frames plus an atlas.json in the format the game already loads.
 Lengths in the pose tables are final sheet pixels (103 a metre); angles are degrees, 0 = down, + = forward.
 """
-import json, math, sys
-from multiprocessing import Pool, cpu_count
+import math, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
+from jointed import ILLUSTRATED, K, bake, fade, finish, load, place, rad, smooth
 
-ROOT = Path(__file__).resolve().parent.parent
-ART = ROOT / 'public/assets/illustrated/animation-parts/redhorn'
-OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'public/assets/illustrated/animation-jointed/redhorn'
-CELL, ANCHOR, PPU, MS, K = (480, 384), (240, 371), 103.03, 95, 2
+OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ILLUSTRATED / 'animation-jointed/redhorn'
+CELL, ANCHOR, PPU, MS = (480, 384), (240, 371), 103.03, 95
 W, H = CELL[0] * K, CELL[1] * K
 
-meta = json.loads((ART / 'parts.json').read_text())
-sheet = Image.open(ART / meta['image']).convert('RGBA')
-smooth = lambda t: (lambda u: u * u * (3 - 2 * u))(np.clip(t, 0, 1))
-
-def part(name):
-    x, y, w, h = meta['parts'][name]['rect']
-    a = np.asarray(sheet.crop((x, y, x + w, y + h))).astype(np.float32) / 255
-    a[..., :3] *= a[..., 3:]  # premultiplied, so nothing pale can bleed in from the edges
-    return a, {k: np.array(v, float) for k, v in meta['parts'][name]['joints'].items()}
-
-def fade(a, top=None, bottom=None):
-    """Dissolve a rounded joint end so its outline does not draw a ball on the limb below it."""
-    y = np.arange(a.shape[0])[:, None, None]
-    if top: a = a * smooth((y - top[0]) / (top[1] - top[0]))
-    if bottom: a = a * (1 - smooth((y - bottom[0]) / (bottom[1] - bottom[0])))
-    return a.astype(np.float32)
-
-def sample(a, x, y):
-    """Bilinear lookup, clear outside the picture."""
-    h, w = a.shape[:2]; x0, y0 = np.floor(x).astype(int), np.floor(y).astype(int); fx, fy = (x - x0)[..., None], (y - y0)[..., None]
-    def at(i, j):
-        ok = (i >= 0) & (i < w) & (j >= 0) & (j < h)
-        return a[np.clip(j, 0, h - 1), np.clip(i, 0, w - 1)] * ok[..., None]
-    return (at(x0, y0) * (1 - fx) + at(x0 + 1, y0) * fx) * (1 - fy) + (at(x0, y0 + 1) * (1 - fx) + at(x0 + 1, y0 + 1) * fx) * fy
-
-GX, GY = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
-def place(cv, a, pivot, at, turn=0.0, size=(1, 1), shade=1.0, warp=None, cap=0):
-    """Draw a part with its pivot at a canvas point, turned (radians, + swings the lower end forward).
-    `cap` clips the part's rounded top end, down to that many pixels below the pivot, to what is already drawn."""
-    c, s = math.cos(turn), math.sin(turn); dx, dy = GX - at[0], GY - at[1]
-    u, v = (c * dx - s * dy) / size[0], (s * dx + c * dy) / size[1]
-    if warp: u, v = warp(u, v)
-    q = sample(a, u + pivot[0], v + pivot[1])
-    if cap: q = q * np.maximum(smooth((v - cap + 12) / 12), cv[..., 3])[..., None]
-    if shade != 1: q = q * np.array([shade, shade, shade, 1], np.float32)
-    cv[:] = q + cv * (1 - q[..., 3:])
-
 # ---- Parts, with the joint ends that sit on top of another part faded out -------------------------------------
-P = {n: part(n) for n in meta['parts'] if n != 'guide'}
+P = load(ILLUSTRATED / 'animation-parts/redhorn')
 thigh, TJ = P['thigh']; shin, SJ = P['shin']; hoof, HJ = P['hoof']
 shin = fade(shin, top=(38, 66), bottom=(176, 200))
 fore = {k: fade(P[f'{k}_forearm'][0], top=(24, 44)) for k in ('near', 'far')}
@@ -80,7 +41,6 @@ ARM = [(-72, 62), (-58, 64), (-20, 70), (12, 78), (26, 82), (14, 80), (-18, 72),
 TORSO = ['a', 'a', 'a', 'b', 'b', 'b', 'b', 'a']
 TWIST = [0, 0, 26, -16, 0, 0, -26, 16]   # shoulder nudged toward the other drawing around each change
 LEAN = 18
-rad = math.radians
 
 def leg(cv, hip, ph, shade):
     x, h, pitch = STEP[ph % 8]; tx, ty = hip[0] + x * K, (ANCHOR[1] - h) * K
@@ -139,22 +99,6 @@ def frame(f):
     place(cv, T, J['waist'], waist, lean, sz, 1, tw)
     arm(cv, 'near', near, f)
     place(cv, PADS[k], J['waist'], waist, lean, sz, 1, tw)
-    cv[..., :3] = np.minimum(cv[..., :3] * np.array(TONE, np.float32), cv[..., 3:])
-    im = cv.copy(); im[..., :3] /= np.maximum(im[..., 3:], 1e-4)
-    small = cv.reshape(CELL[1], K, CELL[0], K, 4).mean((1, 3)); small[..., :3] /= np.maximum(small[..., 3:], 1e-4)
-    to = lambda a: Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8), 'RGBA')
-    return to(small), to(im)
+    return finish(cv, TONE)
 
-def main():
-    OUT.mkdir(parents=True, exist_ok=True); out = Image.new('RGBA', (CELL[0] * 4, CELL[1] * 2)); frames = []
-    with Pool(min(4, cpu_count())) as pool: baked = pool.map(frame, range(8))
-    for f, (small, big) in enumerate(baked):
-        at = ((f % 4) * CELL[0], (f // 4) * CELL[1]); out.paste(small, at)
-        ys, xs = np.where(np.asarray(small)[..., 3] > 24)
-        frames.append({'cell': [*at, *CELL], 'anchor': list(ANCHOR), 'opaqueBounds': [int(xs.min()), int(ys.min()), int(np.ptp(xs)) + 1, int(np.ptp(ys)) + 1], 'sourceIndex': f, 'durationMs': MS, **({'events': ['step']} if f % 4 == 0 else {})})
-    out.save(OUT / 'run-e-jointed.webp', quality=92, alpha_quality=100, method=6)
-    (OUT / 'atlas.json').write_text(json.dumps({'version': 1, 'status': 'approved', 'kind': 'baked-jointed-run', 'team': 'redhorn', 'pixelsPerUnit': PPU, 'defaultFrameDurationMs': MS, 'source': 'animation-parts/redhorn, baked by scripts/bake-jointed.py',
-        'clips': {'E': {'file': 'run-e-jointed.webp', 'imageSize': list(out.size), 'grid': [4, 2], 'loop': True, 'frames': frames}}}, indent=2) + '\n')
-    return frames
-
-if __name__ == '__main__': main()
+if __name__ == '__main__': bake(frame, OUT, 'redhorn', CELL, ANCHOR, PPU, MS, 'approved', 'bake-jointed.py')
