@@ -194,7 +194,7 @@
       "sha256": "aede8fb5bdbd57f005d8a5af3aced74ffa1b92077d61f6c3db05896c7233492f"
     },
     "N": {
-      "file": "run-n-fix.webp",
+      "file": "run-n-fix-v2.webp",
       "imageSize": [
         1280,
         640
@@ -300,9 +300,9 @@
             307
           ],
           "opaqueBounds": [
-            85,
+            89,
             20,
-            148,
+            140,
             286
           ],
           "sourceIndex": 0,
@@ -324,13 +324,14 @@
             307
           ],
           "opaqueBounds": [
-            98,
+            105,
             23,
-            146,
+            133,
             282
           ],
-          "sourceIndex": 13,
-          "durationMs": 70
+          "sourceIndex": 1,
+          "durationMs": 70,
+          "replacement": true
         },
         {
           "cell": [
@@ -373,9 +374,9 @@
           "durationMs": 70
         }
       ],
-      "qualityNote": "Targeted replacement art, old timing and anchors retained. Review contact phases in-game.",
+      "qualityNote": "Targeted v2 redraw; exact timing and cell anchor retained. In-motion test required.",
       "mirroredSource": false,
-      "sha256": "df051dafb4fb9ef510dde74edd0c79f8819b7898831d7786b6615663d2b905f3"
+      "sha256": "e81f3e632fb9d61a9e754df40013e1f49788a549d976b6de2836e267e90a9e37"
     },
     "E": {
       "file": "run-side-diagonal.webp",

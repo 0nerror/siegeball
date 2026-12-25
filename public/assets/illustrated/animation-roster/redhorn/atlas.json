@@ -480,17 +480,100 @@
       "sha256": "79a89dfdaa464c39a1eb3da7c3ef02e82512b25c90e80906892695447888176a"
     },
     "SE": {
-      "file": "run-side-diagonal.webp",
+      "file": "run-8-se-sw.webp",
       "imageSize": [
         1920,
-        2304
+        1536
       ],
       "grid": [
         4,
-        6
+        4
       ],
       "loop": true,
       "frames": [
+        {
+          "cell": [
+            0,
+            0,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            96,
+            25,
+            287,
+            346
+          ],
+          "sourceIndex": 2,
+          "durationMs": 95,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            480,
+            0,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            117,
+            32,
+            247,
+            339
+          ],
+          "sourceIndex": 0,
+          "durationMs": 95
+        },
+        {
+          "cell": [
+            960,
+            0,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            92,
+            31,
+            297,
+            323
+          ],
+          "sourceIndex": 2,
+          "durationMs": 95
+        },
+        {
+          "cell": [
+            1440,
+            0,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            88,
+            23,
+            304,
+            292
+          ],
+          "sourceIndex": 3,
+          "durationMs": 95
+        },
         {
           "cell": [
             0,
@@ -503,13 +586,13 @@
             371
           ],
           "opaqueBounds": [
-            111,
-            30,
-            297,
-            340
+            94,
+            32,
+            291,
+            339
           ],
-          "sourceIndex": 4,
-          "durationMs": 190,
+          "sourceIndex": 0,
+          "durationMs": 95,
           "events": [
             "step"
           ]
@@ -526,13 +609,13 @@
             371
           ],
           "opaqueBounds": [
-            109,
-            33,
-            264,
-            339
+            107,
+            31,
+            267,
+            340
           ],
-          "sourceIndex": 5,
-          "durationMs": 190
+          "sourceIndex": 1,
+          "durationMs": 95
         },
         {
           "cell": [
@@ -546,16 +629,13 @@
             371
           ],
           "opaqueBounds": [
-            77,
-            36,
-            313,
+            95,
+            40,
+            290,
             331
           ],
-          "sourceIndex": 6,
-          "durationMs": 190,
-          "events": [
-            "step"
-          ]
+          "sourceIndex": 0,
+          "durationMs": 95
         },
         {
           "cell": [
@@ -569,18 +649,18 @@
             371
           ],
           "opaqueBounds": [
-            115,
-            36,
-            248,
-            336
+            92,
+            32,
+            297,
+            331
           ],
-          "sourceIndex": 7,
-          "durationMs": 190
+          "sourceIndex": 1,
+          "durationMs": 95
         }
       ],
-      "qualityNote": "Four distinct drawn candidate poses; leg alternation and weight transfer require in-motion review.",
+      "qualityNote": "Eight independently drawn run-cycle poses; intended two alternating half-strides; inspect gait in motion.",
       "mirroredSource": false,
-      "sha256": "79a89dfdaa464c39a1eb3da7c3ef02e82512b25c90e80906892695447888176a"
+      "sha256": "6a1d7ec689efe9489ffcc43a2076741162497b83b483458b7c4a345372e2e24f"
     },
     "NE": {
       "file": "run-side-diagonal.webp",
@@ -789,21 +869,21 @@
       "sha256": "79a89dfdaa464c39a1eb3da7c3ef02e82512b25c90e80906892695447888176a"
     },
     "SW": {
-      "file": "run-side-diagonal.webp",
+      "file": "run-8-se-sw.webp",
       "imageSize": [
         1920,
-        2304
+        1536
       ],
       "grid": [
         4,
-        6
+        4
       ],
       "loop": true,
       "frames": [
         {
           "cell": [
             0,
-            1536,
+            768,
             480,
             384
           ],
@@ -812,13 +892,13 @@
             371
           ],
           "opaqueBounds": [
-            72,
-            30,
-            297,
-            340
+            97,
+            25,
+            287,
+            346
           ],
-          "sourceIndex": 4,
-          "durationMs": 190,
+          "sourceIndex": 2,
+          "durationMs": 95,
           "events": [
             "step"
           ]
@@ -826,7 +906,7 @@
         {
           "cell": [
             480,
-            1536,
+            768,
             480,
             384
           ],
@@ -835,18 +915,18 @@
             371
           ],
           "opaqueBounds": [
-            107,
-            33,
-            264,
+            116,
+            32,
+            247,
             339
           ],
-          "sourceIndex": 5,
-          "durationMs": 190
+          "sourceIndex": 0,
+          "durationMs": 95
         },
         {
           "cell": [
             960,
-            1536,
+            768,
             480,
             384
           ],
@@ -855,21 +935,61 @@
             371
           ],
           "opaqueBounds": [
-            90,
-            36,
-            313,
-            331
+            91,
+            31,
+            297,
+            323
           ],
-          "sourceIndex": 6,
-          "durationMs": 190,
+          "sourceIndex": 2,
+          "durationMs": 95
+        },
+        {
+          "cell": [
+            1440,
+            768,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            88,
+            23,
+            304,
+            292
+          ],
+          "sourceIndex": 3,
+          "durationMs": 95
+        },
+        {
+          "cell": [
+            0,
+            1152,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            95,
+            32,
+            291,
+            339
+          ],
+          "sourceIndex": 0,
+          "durationMs": 95,
           "events": [
             "step"
           ]
         },
         {
           "cell": [
-            1440,
-            1536,
+            480,
+            1152,
             480,
             384
           ],
@@ -878,18 +998,58 @@
             371
           ],
           "opaqueBounds": [
-            117,
-            36,
-            248,
-            336
+            106,
+            31,
+            267,
+            340
           ],
-          "sourceIndex": 7,
-          "durationMs": 190
+          "sourceIndex": 1,
+          "durationMs": 95
+        },
+        {
+          "cell": [
+            960,
+            1152,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            95,
+            40,
+            290,
+            331
+          ],
+          "sourceIndex": 0,
+          "durationMs": 95
+        },
+        {
+          "cell": [
+            1440,
+            1152,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            91,
+            32,
+            297,
+            331
+          ],
+          "sourceIndex": 1,
+          "durationMs": 95
         }
       ],
-      "qualityNote": "Four distinct drawn candidate poses; leg alternation and weight transfer require in-motion review. Mirrored from the bilateral opposite-heading art.",
+      "qualityNote": "Eight independently drawn run-cycle poses; intended two alternating half-strides; inspect gait in motion. Baked horizontal mirror of symmetric SE art.",
       "mirroredSource": true,
-      "sha256": "79a89dfdaa464c39a1eb3da7c3ef02e82512b25c90e80906892695447888176a"
+      "sha256": "6a1d7ec689efe9489ffcc43a2076741162497b83b483458b7c4a345372e2e24f"
     },
     "NW": {
       "file": "run-side-diagonal.webp",

@@ -382,14 +382,14 @@
       "sha256": "910991ce3f6907b00ea1be11ce68918f40587a789693a682836a2818f4a91d72"
     },
     "windup:W": {
-      "file": "throw-tackle-w.webp",
+      "file": "windup-w-costume-fix.webp",
       "imageSize": [
         1792,
-        1792
+        448
       ],
       "grid": [
         4,
-        4
+        1
       ],
       "loop": false,
       "frames": [
@@ -445,13 +445,14 @@
             435
           ],
           "opaqueBounds": [
-            60,
+            81,
             33,
-            328,
+            285,
             402
           ],
-          "sourceIndex": 2,
-          "durationMs": 52.5
+          "sourceIndex": 0,
+          "durationMs": 52.5,
+          "replacement": true
         },
         {
           "cell": [
@@ -465,17 +466,18 @@
             435
           ],
           "opaqueBounds": [
-            58,
+            78,
             34,
-            331,
+            291,
             401
           ],
-          "sourceIndex": 3,
-          "durationMs": 52.5
+          "sourceIndex": 1,
+          "durationMs": 52.5,
+          "replacement": true
         }
       ],
-      "qualityNote": "New independently illustrated west-facing poses, not mirrored. Review in motion and calibrate W hand attachment independently.",
-      "sha256": "d35e87da9ddce773bcd8ff5c68a681138fb5ed020bf080ca198289bfe6ae62c4"
+      "qualityNote": "Targeted v2 redraw; exact timing and cell anchor retained. In-motion test required.",
+      "sha256": "5c5f07d4029305c5bb3943e20d9149fe2a8b2ddb2965536dff2998ec3877d790"
     },
     "throw:W": {
       "file": "throw-tackle-w.webp",

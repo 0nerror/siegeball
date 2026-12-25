@@ -196,7 +196,7 @@
       "sha256": "b355fbfa34aed964d7261feb1fe65fdadb0658eb65f96a13f48cdbe8a5ab9472"
     },
     "N": {
-      "file": "run-n-fix.webp",
+      "file": "run-n-fit-baked.webp",
       "imageSize": [
         1280,
         640
@@ -285,14 +285,18 @@
             307
           ],
           "opaqueBounds": [
-            83,
-            21,
-            155,
-            258
+            78,
+            16,
+            164,
+            274
           ],
           "sourceIndex": 3,
           "durationMs": 85,
-          "replacement": true
+          "replacement": true,
+          "bakedFit": [
+            1.06,
+            12
+          ]
         },
         {
           "cell": [
@@ -372,19 +376,23 @@
             307
           ],
           "opaqueBounds": [
-            88,
-            26,
-            144,
-            237
+            78,
+            16,
+            165,
+            272
           ],
           "sourceIndex": 7,
           "durationMs": 85,
-          "replacement": true
+          "replacement": true,
+          "bakedFit": [
+            1.15,
+            28
+          ]
         }
       ],
-      "qualityNote": "Targeted replacement art, old timing and anchors retained. Review contact phases in-game.",
+      "qualityNote": "Existing approved drawings: baked Claude renderer fit (N 3 1.06× +12 px; N 7 1.15× +28 px around adjusted pivot) into art. Remove the runtime fit for these two only when enabling this sheet.",
       "mirroredSource": false,
-      "sha256": "9922e8c87b1e55d6a9d41e00c225a300ca84e44e067a64c395dc34991fadf9d2"
+      "sha256": "19208fac41a46491705c2c070110a12635ea005a1442973e935d763675bdbea6"
     },
     "E": {
       "file": "run-side-diagonal.webp",
