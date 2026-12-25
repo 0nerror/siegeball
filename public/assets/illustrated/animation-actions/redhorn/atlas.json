@@ -1,0 +1,385 @@
+{
+  "version": 1,
+  "kind": "illustrated-action-candidate",
+  "status": "candidate-needs-motion-review",
+  "team": "redhorn",
+  "pixelsPerUnit": 103.03,
+  "nominalHeightWorld": 3.3,
+  "coordinateSystem": "coordinates integer pixels from top-left; anchor and opaqueBounds relative to cell",
+  "clips": {
+    "windup:E": {
+      "file": "throw-tackle-e.webp",
+      "imageSize": [
+        1536,
+        1536
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "cell": [
+            0,
+            0,
+            384,
+            384
+          ],
+          "anchor": [
+            192,
+            371
+          ],
+          "opaqueBounds": [
+            80,
+            31,
+            247,
+            339
+          ],
+          "sourceIndex": 0,
+          "durationMs": 52.5
+        },
+        {
+          "cell": [
+            384,
+            0,
+            384,
+            384
+          ],
+          "anchor": [
+            192,
+            371
+          ],
+          "opaqueBounds": [
+            79,
+            33,
+            249,
+            337
+          ],
+          "sourceIndex": 1,
+          "durationMs": 52.5
+        },
+        {
+          "cell": [
+            768,
+            0,
+            384,
+            384
+          ],
+          "anchor": [
+            192,
+            371
+          ],
+          "opaqueBounds": [
+            74,
+            33,
+            260,
+            337
+          ],
+          "sourceIndex": 2,
+          "durationMs": 52.5
+        },
+        {
+          "cell": [
+            1152,
+            0,
+            384,
+            384
+          ],
+          "anchor": [
+            192,
+            371
+          ],
+          "opaqueBounds": [
+            81,
+            25,
+            234,
+            345
+          ],
+          "sourceIndex": 3,
+          "durationMs": 52.5
+        }
+      ],
+      "qualityNote": "Four drawn charge frames; held at last pose by charge timer.",
+      "sha256": "048e156f419682fb5297688f995899f0a5efff0c08df970a938549ff9bce1e14"
+    },
+    "throw:E": {
+      "file": "throw-tackle-e.webp",
+      "imageSize": [
+        1536,
+        1536
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "cell": [
+            0,
+            384,
+            384,
+            384
+          ],
+          "anchor": [
+            192,
+            371
+          ],
+          "opaqueBounds": [
+            66,
+            36,
+            297,
+            335
+          ],
+          "sourceIndex": 4,
+          "durationMs": 52.5,
+          "events": [
+            "release"
+          ]
+        },
+        {
+          "cell": [
+            384,
+            384,
+            384,
+            384
+          ],
+          "anchor": [
+            192,
+            371
+          ],
+          "opaqueBounds": [
+            73,
+            38,
+            290,
+            333
+          ],
+          "sourceIndex": 5,
+          "durationMs": 52.5
+        },
+        {
+          "cell": [
+            768,
+            384,
+            384,
+            384
+          ],
+          "anchor": [
+            192,
+            371
+          ],
+          "opaqueBounds": [
+            79,
+            35,
+            240,
+            336
+          ],
+          "sourceIndex": 6,
+          "durationMs": 52.5
+        },
+        {
+          "cell": [
+            1152,
+            384,
+            384,
+            384
+          ],
+          "anchor": [
+            192,
+            371
+          ],
+          "opaqueBounds": [
+            80,
+            34,
+            241,
+            337
+          ],
+          "sourceIndex": 7,
+          "durationMs": 52.5
+        }
+      ],
+      "qualityNote": "Four drawn release/follow-through frames; shot is already leaving hand at start of throw state.",
+      "sha256": "048e156f419682fb5297688f995899f0a5efff0c08df970a938549ff9bce1e14"
+    },
+    "tackle:E": {
+      "file": "throw-tackle-e.webp",
+      "imageSize": [
+        1536,
+        1536
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "cell": [
+            0,
+            768,
+            384,
+            384
+          ],
+          "anchor": [
+            192,
+            371
+          ],
+          "opaqueBounds": [
+            80,
+            31,
+            245,
+            340
+          ],
+          "sourceIndex": 8,
+          "durationMs": 75
+        },
+        {
+          "cell": [
+            384,
+            768,
+            384,
+            384
+          ],
+          "anchor": [
+            192,
+            371
+          ],
+          "opaqueBounds": [
+            79,
+            59,
+            225,
+            312
+          ],
+          "sourceIndex": 9,
+          "durationMs": 75
+        },
+        {
+          "cell": [
+            768,
+            768,
+            384,
+            384
+          ],
+          "anchor": [
+            192,
+            371
+          ],
+          "opaqueBounds": [
+            73,
+            84,
+            233,
+            285
+          ],
+          "sourceIndex": 10,
+          "durationMs": 75
+        },
+        {
+          "cell": [
+            1152,
+            768,
+            384,
+            384
+          ],
+          "anchor": [
+            192,
+            371
+          ],
+          "opaqueBounds": [
+            65,
+            99,
+            259,
+            270
+          ],
+          "sourceIndex": 11,
+          "durationMs": 75
+        },
+        {
+          "cell": [
+            0,
+            1152,
+            384,
+            384
+          ],
+          "anchor": [
+            192,
+            371
+          ],
+          "opaqueBounds": [
+            65,
+            98,
+            281,
+            273
+          ],
+          "sourceIndex": 12,
+          "durationMs": 75,
+          "events": [
+            "contact"
+          ]
+        },
+        {
+          "cell": [
+            384,
+            1152,
+            384,
+            384
+          ],
+          "anchor": [
+            192,
+            371
+          ],
+          "opaqueBounds": [
+            81,
+            79,
+            238,
+            289
+          ],
+          "sourceIndex": 13,
+          "durationMs": 75
+        },
+        {
+          "cell": [
+            768,
+            1152,
+            384,
+            384
+          ],
+          "anchor": [
+            192,
+            371
+          ],
+          "opaqueBounds": [
+            91,
+            47,
+            222,
+            323
+          ],
+          "sourceIndex": 14,
+          "durationMs": 75
+        },
+        {
+          "cell": [
+            1152,
+            1152,
+            384,
+            384
+          ],
+          "anchor": [
+            192,
+            371
+          ],
+          "opaqueBounds": [
+            80,
+            29,
+            241,
+            341
+          ],
+          "sourceIndex": 15,
+          "durationMs": 75
+        }
+      ],
+      "qualityNote": "Eight drawn crouch, drive, impact and recovery poses; review actual contact timing.",
+      "sha256": "048e156f419682fb5297688f995899f0a5efff0c08df970a938549ff9bce1e14"
+    }
+  }
+}

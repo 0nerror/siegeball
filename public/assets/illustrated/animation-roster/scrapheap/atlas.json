@@ -1,0 +1,1001 @@
+{
+  "version": 1,
+  "status": "candidate-needs-motion-review",
+  "kind": "illustrated-roster-running",
+  "team": "scrapheap",
+  "nominalHeightWorld": 1.9,
+  "pixelsPerUnit": 148.42,
+  "defaultFrameDurationMs": 70,
+  "defaultLoopDurationMs": 560,
+  "directions": "Camera-relative; S toward viewer, N away, E right, W left.",
+  "coordinateSystem": "cell coordinates are integer pixels top-left; anchor and opaqueBounds are relative to cell",
+  "clips": {
+    "S": {
+      "file": "run-front-rear.webp",
+      "imageSize": [
+        1280,
+        1280
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "cell": [
+            0,
+            0,
+            320,
+            320
+          ],
+          "anchor": [
+            160,
+            307
+          ],
+          "opaqueBounds": [
+            85,
+            22,
+            180,
+            282
+          ],
+          "sourceIndex": 0,
+          "durationMs": 70,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            320,
+            0,
+            320,
+            320
+          ],
+          "anchor": [
+            160,
+            307
+          ],
+          "opaqueBounds": [
+            75,
+            24,
+            179,
+            283
+          ],
+          "sourceIndex": 1,
+          "durationMs": 70
+        },
+        {
+          "cell": [
+            640,
+            0,
+            320,
+            320
+          ],
+          "anchor": [
+            160,
+            307
+          ],
+          "opaqueBounds": [
+            67,
+            18,
+            171,
+            274
+          ],
+          "sourceIndex": 2,
+          "durationMs": 70
+        },
+        {
+          "cell": [
+            960,
+            0,
+            320,
+            320
+          ],
+          "anchor": [
+            160,
+            307
+          ],
+          "opaqueBounds": [
+            56,
+            15,
+            173,
+            258
+          ],
+          "sourceIndex": 3,
+          "durationMs": 70
+        },
+        {
+          "cell": [
+            0,
+            320,
+            320,
+            320
+          ],
+          "anchor": [
+            160,
+            307
+          ],
+          "opaqueBounds": [
+            96,
+            25,
+            164,
+            282
+          ],
+          "sourceIndex": 4,
+          "durationMs": 70,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            320,
+            320,
+            320,
+            320
+          ],
+          "anchor": [
+            160,
+            307
+          ],
+          "opaqueBounds": [
+            88,
+            25,
+            173,
+            281
+          ],
+          "sourceIndex": 5,
+          "durationMs": 70
+        },
+        {
+          "cell": [
+            640,
+            320,
+            320,
+            320
+          ],
+          "anchor": [
+            160,
+            307
+          ],
+          "opaqueBounds": [
+            74,
+            19,
+            173,
+            271
+          ],
+          "sourceIndex": 6,
+          "durationMs": 70
+        },
+        {
+          "cell": [
+            960,
+            320,
+            320,
+            320
+          ],
+          "anchor": [
+            160,
+            307
+          ],
+          "opaqueBounds": [
+            64,
+            10,
+            178,
+            252
+          ],
+          "sourceIndex": 7,
+          "durationMs": 70
+        }
+      ],
+      "qualityNote": "Correct right arm bracer throughout; front first row changes lead early, review phase.",
+      "mirroredSource": false,
+      "sha256": "73185931411bcc55c1705222527b87c6e1a5af9ab3c6a0ca022a7d8c92a19c2b"
+    },
+    "N": {
+      "file": "run-front-rear.webp",
+      "imageSize": [
+        1280,
+        1280
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "cell": [
+            0,
+            640,
+            320,
+            320
+          ],
+          "anchor": [
+            160,
+            307
+          ],
+          "opaqueBounds": [
+            83,
+            25,
+            168,
+            282
+          ],
+          "sourceIndex": 8,
+          "durationMs": 70,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            320,
+            640,
+            320,
+            320
+          ],
+          "anchor": [
+            160,
+            307
+          ],
+          "opaqueBounds": [
+            81,
+            26,
+            167,
+            277
+          ],
+          "sourceIndex": 9,
+          "durationMs": 70
+        },
+        {
+          "cell": [
+            640,
+            640,
+            320,
+            320
+          ],
+          "anchor": [
+            160,
+            307
+          ],
+          "opaqueBounds": [
+            74,
+            22,
+            168,
+            271
+          ],
+          "sourceIndex": 10,
+          "durationMs": 70
+        },
+        {
+          "cell": [
+            960,
+            640,
+            320,
+            320
+          ],
+          "anchor": [
+            160,
+            307
+          ],
+          "opaqueBounds": [
+            68,
+            16,
+            171,
+            262
+          ],
+          "sourceIndex": 11,
+          "durationMs": 70
+        },
+        {
+          "cell": [
+            0,
+            960,
+            320,
+            320
+          ],
+          "anchor": [
+            160,
+            307
+          ],
+          "opaqueBounds": [
+            98,
+            24,
+            160,
+            283
+          ],
+          "sourceIndex": 12,
+          "durationMs": 70,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            320,
+            960,
+            320,
+            320
+          ],
+          "anchor": [
+            160,
+            307
+          ],
+          "opaqueBounds": [
+            94,
+            27,
+            160,
+            274
+          ],
+          "sourceIndex": 13,
+          "durationMs": 70
+        },
+        {
+          "cell": [
+            640,
+            960,
+            320,
+            320
+          ],
+          "anchor": [
+            160,
+            307
+          ],
+          "opaqueBounds": [
+            80,
+            21,
+            162,
+            279
+          ],
+          "sourceIndex": 14,
+          "durationMs": 70
+        },
+        {
+          "cell": [
+            960,
+            960,
+            320,
+            320
+          ],
+          "anchor": [
+            160,
+            307
+          ],
+          "opaqueBounds": [
+            75,
+            14,
+            166,
+            264
+          ],
+          "sourceIndex": 15,
+          "durationMs": 70
+        }
+      ],
+      "qualityNote": "Corrected right bracer; rear lead alternates.",
+      "mirroredSource": false,
+      "sha256": "73185931411bcc55c1705222527b87c6e1a5af9ab3c6a0ca022a7d8c92a19c2b"
+    },
+    "E": {
+      "file": "run-side-diagonal.webp",
+      "imageSize": [
+        1536,
+        1920
+      ],
+      "grid": [
+        4,
+        6
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "cell": [
+            0,
+            0,
+            384,
+            320
+          ],
+          "anchor": [
+            192,
+            307
+          ],
+          "opaqueBounds": [
+            62,
+            27,
+            282,
+            275
+          ],
+          "sourceIndex": 0,
+          "durationMs": 140,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            384,
+            0,
+            384,
+            320
+          ],
+          "anchor": [
+            192,
+            307
+          ],
+          "opaqueBounds": [
+            106,
+            25,
+            186,
+            282
+          ],
+          "sourceIndex": 1,
+          "durationMs": 140
+        },
+        {
+          "cell": [
+            768,
+            0,
+            384,
+            320
+          ],
+          "anchor": [
+            192,
+            307
+          ],
+          "opaqueBounds": [
+            48,
+            25,
+            276,
+            268
+          ],
+          "sourceIndex": 2,
+          "durationMs": 140,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            1152,
+            0,
+            384,
+            320
+          ],
+          "anchor": [
+            192,
+            307
+          ],
+          "opaqueBounds": [
+            80,
+            27,
+            211,
+            279
+          ],
+          "sourceIndex": 3,
+          "durationMs": 140
+        }
+      ],
+      "qualityNote": "Right bracer and arm swing consistent; review leg alternation.",
+      "mirroredSource": false,
+      "sha256": "0f7bacb490b31f1dfc0a7245d1c493168a8e1ae49a0d8a4bfc8c0dfa2039b2ac"
+    },
+    "SE": {
+      "file": "run-side-diagonal.webp",
+      "imageSize": [
+        1536,
+        1920
+      ],
+      "grid": [
+        4,
+        6
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "cell": [
+            0,
+            320,
+            384,
+            320
+          ],
+          "anchor": [
+            192,
+            307
+          ],
+          "opaqueBounds": [
+            90,
+            25,
+            225,
+            282
+          ],
+          "sourceIndex": 4,
+          "durationMs": 140,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            384,
+            320,
+            384,
+            320
+          ],
+          "anchor": [
+            192,
+            307
+          ],
+          "opaqueBounds": [
+            100,
+            28,
+            186,
+            279
+          ],
+          "sourceIndex": 5,
+          "durationMs": 140
+        },
+        {
+          "cell": [
+            768,
+            320,
+            384,
+            320
+          ],
+          "anchor": [
+            192,
+            307
+          ],
+          "opaqueBounds": [
+            81,
+            29,
+            225,
+            278
+          ],
+          "sourceIndex": 6,
+          "durationMs": 140,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            1152,
+            320,
+            384,
+            320
+          ],
+          "anchor": [
+            192,
+            307
+          ],
+          "opaqueBounds": [
+            98,
+            29,
+            186,
+            278
+          ],
+          "sourceIndex": 7,
+          "durationMs": 140
+        }
+      ],
+      "qualityNote": "Right spring bracer retained; review leg alternation.",
+      "mirroredSource": false,
+      "sha256": "0f7bacb490b31f1dfc0a7245d1c493168a8e1ae49a0d8a4bfc8c0dfa2039b2ac"
+    },
+    "NE": {
+      "file": "run-side-diagonal.webp",
+      "imageSize": [
+        1536,
+        1920
+      ],
+      "grid": [
+        4,
+        6
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "cell": [
+            0,
+            640,
+            384,
+            320
+          ],
+          "anchor": [
+            192,
+            307
+          ],
+          "opaqueBounds": [
+            71,
+            24,
+            259,
+            282
+          ],
+          "sourceIndex": 8,
+          "durationMs": 140,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            384,
+            640,
+            384,
+            320
+          ],
+          "anchor": [
+            192,
+            307
+          ],
+          "opaqueBounds": [
+            111,
+            25,
+            180,
+            282
+          ],
+          "sourceIndex": 9,
+          "durationMs": 140
+        },
+        {
+          "cell": [
+            768,
+            640,
+            384,
+            320
+          ],
+          "anchor": [
+            192,
+            307
+          ],
+          "opaqueBounds": [
+            56,
+            22,
+            261,
+            257
+          ],
+          "sourceIndex": 10,
+          "durationMs": 140,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            1152,
+            640,
+            384,
+            320
+          ],
+          "anchor": [
+            192,
+            307
+          ],
+          "opaqueBounds": [
+            107,
+            25,
+            195,
+            282
+          ],
+          "sourceIndex": 11,
+          "durationMs": 140
+        }
+      ],
+      "qualityNote": "Source frames 0 and 1 put the bracer on the far arm incorrectly; do not enable this clip until revised.",
+      "mirroredSource": false,
+      "recommended": false,
+      "sha256": "0f7bacb490b31f1dfc0a7245d1c493168a8e1ae49a0d8a4bfc8c0dfa2039b2ac"
+    },
+    "W": {
+      "file": "run-side-diagonal.webp",
+      "imageSize": [
+        1536,
+        1920
+      ],
+      "grid": [
+        4,
+        6
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "cell": [
+            0,
+            960,
+            384,
+            320
+          ],
+          "anchor": [
+            192,
+            307
+          ],
+          "opaqueBounds": [
+            67,
+            26,
+            294,
+            263
+          ],
+          "sourceIndex": 12,
+          "durationMs": 140,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            384,
+            960,
+            384,
+            320
+          ],
+          "anchor": [
+            192,
+            307
+          ],
+          "opaqueBounds": [
+            105,
+            26,
+            195,
+            281
+          ],
+          "sourceIndex": 13,
+          "durationMs": 140
+        },
+        {
+          "cell": [
+            768,
+            960,
+            384,
+            320
+          ],
+          "anchor": [
+            192,
+            307
+          ],
+          "opaqueBounds": [
+            55,
+            28,
+            288,
+            258
+          ],
+          "sourceIndex": 14,
+          "durationMs": 140,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            1152,
+            960,
+            384,
+            320
+          ],
+          "anchor": [
+            192,
+            307
+          ],
+          "opaqueBounds": [
+            99,
+            28,
+            216,
+            279
+          ],
+          "sourceIndex": 15,
+          "durationMs": 140
+        }
+      ],
+      "qualityNote": "Source frame 2 puts bracer on the near (wrong) arm; retain original fallback or review a safe subset.",
+      "mirroredSource": false,
+      "recommended": false,
+      "sha256": "0f7bacb490b31f1dfc0a7245d1c493168a8e1ae49a0d8a4bfc8c0dfa2039b2ac"
+    },
+    "SW": {
+      "file": "run-side-diagonal.webp",
+      "imageSize": [
+        1536,
+        1920
+      ],
+      "grid": [
+        4,
+        6
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "cell": [
+            0,
+            1280,
+            384,
+            320
+          ],
+          "anchor": [
+            192,
+            307
+          ],
+          "opaqueBounds": [
+            105,
+            25,
+            188,
+            282
+          ],
+          "sourceIndex": 0,
+          "durationMs": 140,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            384,
+            1280,
+            384,
+            320
+          ],
+          "anchor": [
+            192,
+            307
+          ],
+          "opaqueBounds": [
+            93,
+            25,
+            198,
+            280
+          ],
+          "sourceIndex": 1,
+          "durationMs": 140
+        },
+        {
+          "cell": [
+            768,
+            1280,
+            384,
+            320
+          ],
+          "anchor": [
+            192,
+            307
+          ],
+          "opaqueBounds": [
+            96,
+            25,
+            194,
+            272
+          ],
+          "sourceIndex": 2,
+          "durationMs": 140,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            1152,
+            1280,
+            384,
+            320
+          ],
+          "anchor": [
+            192,
+            307
+          ],
+          "opaqueBounds": [
+            112,
+            25,
+            181,
+            281
+          ],
+          "sourceIndex": 3,
+          "durationMs": 140
+        }
+      ],
+      "qualityNote": "Source frame 2 puts bracer on the near (wrong) arm; retain original fallback or review a safe subset.",
+      "mirroredSource": false,
+      "recommended": false,
+      "sha256": "0f7bacb490b31f1dfc0a7245d1c493168a8e1ae49a0d8a4bfc8c0dfa2039b2ac"
+    },
+    "NW": {
+      "file": "run-side-diagonal.webp",
+      "imageSize": [
+        1536,
+        1920
+      ],
+      "grid": [
+        4,
+        6
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "cell": [
+            0,
+            1600,
+            384,
+            320
+          ],
+          "anchor": [
+            192,
+            307
+          ],
+          "opaqueBounds": [
+            105,
+            25,
+            200,
+            271
+          ],
+          "sourceIndex": 4,
+          "durationMs": 140,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            384,
+            1600,
+            384,
+            320
+          ],
+          "anchor": [
+            192,
+            307
+          ],
+          "opaqueBounds": [
+            116,
+            26,
+            169,
+            282
+          ],
+          "sourceIndex": 5,
+          "durationMs": 140
+        },
+        {
+          "cell": [
+            768,
+            1600,
+            384,
+            320
+          ],
+          "anchor": [
+            192,
+            307
+          ],
+          "opaqueBounds": [
+            101,
+            26,
+            203,
+            281
+          ],
+          "sourceIndex": 6,
+          "durationMs": 140,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            1152,
+            1600,
+            384,
+            320
+          ],
+          "anchor": [
+            192,
+            307
+          ],
+          "opaqueBounds": [
+            120,
+            25,
+            171,
+            281
+          ],
+          "sourceIndex": 7,
+          "durationMs": 140
+        }
+      ],
+      "qualityNote": "Right bracer retained; review motion and stride.",
+      "mirroredSource": false,
+      "sha256": "0f7bacb490b31f1dfc0a7245d1c493168a8e1ae49a0d8a4bfc8c0dfa2039b2ac"
+    }
+  }
+}

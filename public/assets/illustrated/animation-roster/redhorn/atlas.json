@@ -1,0 +1,998 @@
+{
+  "version": 1,
+  "status": "candidate-needs-motion-review",
+  "kind": "illustrated-roster-running",
+  "team": "redhorn",
+  "nominalHeightWorld": 3.3,
+  "pixelsPerUnit": 103.03,
+  "defaultFrameDurationMs": 95,
+  "defaultLoopDurationMs": 760,
+  "directions": "Camera-relative; S toward viewer, N away, E right, W left.",
+  "coordinateSystem": "cell coordinates are integer pixels top-left; anchor and opaqueBounds are relative to cell",
+  "clips": {
+    "S": {
+      "file": "run-front-rear.webp",
+      "imageSize": [
+        1536,
+        1536
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "cell": [
+            0,
+            0,
+            384,
+            384
+          ],
+          "anchor": [
+            192,
+            371
+          ],
+          "opaqueBounds": [
+            55,
+            30,
+            279,
+            341
+          ],
+          "sourceIndex": 0,
+          "durationMs": 95,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            384,
+            0,
+            384,
+            384
+          ],
+          "anchor": [
+            192,
+            371
+          ],
+          "opaqueBounds": [
+            55,
+            36,
+            280,
+            335
+          ],
+          "sourceIndex": 1,
+          "durationMs": 95
+        },
+        {
+          "cell": [
+            768,
+            0,
+            384,
+            384
+          ],
+          "anchor": [
+            192,
+            371
+          ],
+          "opaqueBounds": [
+            48,
+            31,
+            286,
+            331
+          ],
+          "sourceIndex": 2,
+          "durationMs": 95
+        },
+        {
+          "cell": [
+            1152,
+            0,
+            384,
+            384
+          ],
+          "anchor": [
+            192,
+            371
+          ],
+          "opaqueBounds": [
+            53,
+            28,
+            279,
+            304
+          ],
+          "sourceIndex": 3,
+          "durationMs": 95
+        },
+        {
+          "cell": [
+            0,
+            384,
+            384,
+            384
+          ],
+          "anchor": [
+            192,
+            371
+          ],
+          "opaqueBounds": [
+            80,
+            32,
+            269,
+            340
+          ],
+          "sourceIndex": 4,
+          "durationMs": 95,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            384,
+            384,
+            384,
+            384
+          ],
+          "anchor": [
+            192,
+            371
+          ],
+          "opaqueBounds": [
+            74,
+            36,
+            258,
+            335
+          ],
+          "sourceIndex": 5,
+          "durationMs": 95
+        },
+        {
+          "cell": [
+            768,
+            384,
+            384,
+            384
+          ],
+          "anchor": [
+            192,
+            371
+          ],
+          "opaqueBounds": [
+            69,
+            33,
+            267,
+            331
+          ],
+          "sourceIndex": 6,
+          "durationMs": 95
+        },
+        {
+          "cell": [
+            1152,
+            384,
+            384,
+            384
+          ],
+          "anchor": [
+            192,
+            371
+          ],
+          "opaqueBounds": [
+            63,
+            25,
+            271,
+            312
+          ],
+          "sourceIndex": 7,
+          "durationMs": 95
+        }
+      ],
+      "qualityNote": "Alternating hooves and counter-swing; broad silhouette; review horn continuity.",
+      "mirroredSource": false,
+      "sha256": "c52baec6020b110021331820181ad9dbc6bdb507d098fdb8b0e5b6465e8438fe"
+    },
+    "N": {
+      "file": "run-front-rear.webp",
+      "imageSize": [
+        1536,
+        1536
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "cell": [
+            0,
+            768,
+            384,
+            384
+          ],
+          "anchor": [
+            192,
+            371
+          ],
+          "opaqueBounds": [
+            50,
+            30,
+            276,
+            341
+          ],
+          "sourceIndex": 8,
+          "durationMs": 95,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            384,
+            768,
+            384,
+            384
+          ],
+          "anchor": [
+            192,
+            371
+          ],
+          "opaqueBounds": [
+            40,
+            31,
+            281,
+            340
+          ],
+          "sourceIndex": 9,
+          "durationMs": 95
+        },
+        {
+          "cell": [
+            768,
+            768,
+            384,
+            384
+          ],
+          "anchor": [
+            192,
+            371
+          ],
+          "opaqueBounds": [
+            38,
+            25,
+            279,
+            338
+          ],
+          "sourceIndex": 10,
+          "durationMs": 95
+        },
+        {
+          "cell": [
+            1152,
+            768,
+            384,
+            384
+          ],
+          "anchor": [
+            192,
+            371
+          ],
+          "opaqueBounds": [
+            40,
+            24,
+            279,
+            314
+          ],
+          "sourceIndex": 11,
+          "durationMs": 95
+        },
+        {
+          "cell": [
+            0,
+            1152,
+            384,
+            384
+          ],
+          "anchor": [
+            192,
+            371
+          ],
+          "opaqueBounds": [
+            68,
+            33,
+            282,
+            338
+          ],
+          "sourceIndex": 12,
+          "durationMs": 95,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            384,
+            1152,
+            384,
+            384
+          ],
+          "anchor": [
+            192,
+            371
+          ],
+          "opaqueBounds": [
+            62,
+            35,
+            283,
+            336
+          ],
+          "sourceIndex": 13,
+          "durationMs": 95
+        },
+        {
+          "cell": [
+            768,
+            1152,
+            384,
+            384
+          ],
+          "anchor": [
+            192,
+            371
+          ],
+          "opaqueBounds": [
+            58,
+            28,
+            281,
+            336
+          ],
+          "sourceIndex": 14,
+          "durationMs": 95
+        },
+        {
+          "cell": [
+            1152,
+            1152,
+            384,
+            384
+          ],
+          "anchor": [
+            192,
+            371
+          ],
+          "opaqueBounds": [
+            56,
+            28,
+            283,
+            305
+          ],
+          "sourceIndex": 15,
+          "durationMs": 95
+        }
+      ],
+      "qualityNote": "Alternating rear hoof lead; review weight transfer.",
+      "mirroredSource": false,
+      "sha256": "c52baec6020b110021331820181ad9dbc6bdb507d098fdb8b0e5b6465e8438fe"
+    },
+    "E": {
+      "file": "run-side-diagonal.webp",
+      "imageSize": [
+        1920,
+        2304
+      ],
+      "grid": [
+        4,
+        6
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "cell": [
+            0,
+            0,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            75,
+            31,
+            365,
+            339
+          ],
+          "sourceIndex": 0,
+          "durationMs": 190,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            480,
+            0,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            108,
+            31,
+            285,
+            338
+          ],
+          "sourceIndex": 1,
+          "durationMs": 190
+        },
+        {
+          "cell": [
+            960,
+            0,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            49,
+            37,
+            369,
+            321
+          ],
+          "sourceIndex": 2,
+          "durationMs": 190,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            1440,
+            0,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            117,
+            31,
+            259,
+            338
+          ],
+          "sourceIndex": 3,
+          "durationMs": 190
+        }
+      ],
+      "qualityNote": "Four distinct drawn candidate poses; leg alternation and weight transfer require in-motion review.",
+      "mirroredSource": false,
+      "sha256": "79a89dfdaa464c39a1eb3da7c3ef02e82512b25c90e80906892695447888176a"
+    },
+    "SE": {
+      "file": "run-side-diagonal.webp",
+      "imageSize": [
+        1920,
+        2304
+      ],
+      "grid": [
+        4,
+        6
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "cell": [
+            0,
+            384,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            111,
+            30,
+            297,
+            340
+          ],
+          "sourceIndex": 4,
+          "durationMs": 190,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            480,
+            384,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            109,
+            33,
+            264,
+            339
+          ],
+          "sourceIndex": 5,
+          "durationMs": 190
+        },
+        {
+          "cell": [
+            960,
+            384,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            77,
+            36,
+            313,
+            331
+          ],
+          "sourceIndex": 6,
+          "durationMs": 190,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            1440,
+            384,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            115,
+            36,
+            248,
+            336
+          ],
+          "sourceIndex": 7,
+          "durationMs": 190
+        }
+      ],
+      "qualityNote": "Four distinct drawn candidate poses; leg alternation and weight transfer require in-motion review.",
+      "mirroredSource": false,
+      "sha256": "79a89dfdaa464c39a1eb3da7c3ef02e82512b25c90e80906892695447888176a"
+    },
+    "NE": {
+      "file": "run-side-diagonal.webp",
+      "imageSize": [
+        1920,
+        2304
+      ],
+      "grid": [
+        4,
+        6
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "cell": [
+            0,
+            768,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            105,
+            31,
+            320,
+            338
+          ],
+          "sourceIndex": 8,
+          "durationMs": 190,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            480,
+            768,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            131,
+            30,
+            264,
+            339
+          ],
+          "sourceIndex": 9,
+          "durationMs": 190
+        },
+        {
+          "cell": [
+            960,
+            768,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            71,
+            30,
+            342,
+            343
+          ],
+          "sourceIndex": 10,
+          "durationMs": 190,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            1440,
+            768,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            108,
+            30,
+            300,
+            341
+          ],
+          "sourceIndex": 11,
+          "durationMs": 190
+        }
+      ],
+      "qualityNote": "Four distinct drawn candidate poses; leg alternation and weight transfer require in-motion review.",
+      "mirroredSource": false,
+      "sha256": "79a89dfdaa464c39a1eb3da7c3ef02e82512b25c90e80906892695447888176a"
+    },
+    "W": {
+      "file": "run-side-diagonal.webp",
+      "imageSize": [
+        1920,
+        2304
+      ],
+      "grid": [
+        4,
+        6
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "cell": [
+            0,
+            1152,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            72,
+            33,
+            390,
+            338
+          ],
+          "sourceIndex": 12,
+          "durationMs": 190,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            480,
+            1152,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            105,
+            31,
+            304,
+            340
+          ],
+          "sourceIndex": 13,
+          "durationMs": 190
+        },
+        {
+          "cell": [
+            960,
+            1152,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            56,
+            35,
+            399,
+            322
+          ],
+          "sourceIndex": 14,
+          "durationMs": 190,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            1440,
+            1152,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            93,
+            33,
+            289,
+            338
+          ],
+          "sourceIndex": 15,
+          "durationMs": 190
+        }
+      ],
+      "qualityNote": "Four distinct drawn candidate poses; leg alternation and weight transfer require in-motion review.",
+      "mirroredSource": false,
+      "sha256": "79a89dfdaa464c39a1eb3da7c3ef02e82512b25c90e80906892695447888176a"
+    },
+    "SW": {
+      "file": "run-side-diagonal.webp",
+      "imageSize": [
+        1920,
+        2304
+      ],
+      "grid": [
+        4,
+        6
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "cell": [
+            0,
+            1536,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            72,
+            30,
+            297,
+            340
+          ],
+          "sourceIndex": 4,
+          "durationMs": 190,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            480,
+            1536,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            107,
+            33,
+            264,
+            339
+          ],
+          "sourceIndex": 5,
+          "durationMs": 190
+        },
+        {
+          "cell": [
+            960,
+            1536,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            90,
+            36,
+            313,
+            331
+          ],
+          "sourceIndex": 6,
+          "durationMs": 190,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            1440,
+            1536,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            117,
+            36,
+            248,
+            336
+          ],
+          "sourceIndex": 7,
+          "durationMs": 190
+        }
+      ],
+      "qualityNote": "Four distinct drawn candidate poses; leg alternation and weight transfer require in-motion review. Mirrored from the bilateral opposite-heading art.",
+      "mirroredSource": true,
+      "sha256": "79a89dfdaa464c39a1eb3da7c3ef02e82512b25c90e80906892695447888176a"
+    },
+    "NW": {
+      "file": "run-side-diagonal.webp",
+      "imageSize": [
+        1920,
+        2304
+      ],
+      "grid": [
+        4,
+        6
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "cell": [
+            0,
+            1920,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            55,
+            31,
+            320,
+            338
+          ],
+          "sourceIndex": 8,
+          "durationMs": 190,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            480,
+            1920,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            85,
+            30,
+            264,
+            339
+          ],
+          "sourceIndex": 9,
+          "durationMs": 190
+        },
+        {
+          "cell": [
+            960,
+            1920,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            67,
+            30,
+            342,
+            343
+          ],
+          "sourceIndex": 10,
+          "durationMs": 190,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            1440,
+            1920,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            72,
+            30,
+            300,
+            341
+          ],
+          "sourceIndex": 11,
+          "durationMs": 190
+        }
+      ],
+      "qualityNote": "Four distinct drawn candidate poses; leg alternation and weight transfer require in-motion review. Mirrored from the bilateral opposite-heading art.",
+      "mirroredSource": true,
+      "sha256": "79a89dfdaa464c39a1eb3da7c3ef02e82512b25c90e80906892695447888176a"
+    }
+  }
+}
