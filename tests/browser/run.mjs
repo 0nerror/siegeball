@@ -1,5 +1,6 @@
 // Browser tests against the production build, served from a sub-path like GitHub Pages.
 //   npm run build && npm run test:browser [-- scenario ...]
+// SLOW=5 throttles the CPU to imitate a weak machine; SHOTS=dir saves screenshots.
 // Needs Playwright with Chromium: a global install, or `npm i --no-save playwright && npx playwright install chromium`.
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
@@ -34,6 +35,8 @@ async function run(name, fn) {
   const t0 = Date.now(), problems = [];
   const ctx = await browser.newContext({ viewport: { width: 960, height: 540 } });
   const page = await ctx.newPage();
+  // SLOW=6 imitates a weak machine.
+  if (process.env.SLOW) await (await ctx.newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: +process.env.SLOW });
   page.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !/GPU stall|swiftshader/i.test(m.text())) problems.push(`console ${m.type()}: ${m.text().slice(0, 300)}`); });
   page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
   page.on('response', (r) => { if (r.status() >= 400) problems.push(`HTTP ${r.status()} ${r.url()}`); });

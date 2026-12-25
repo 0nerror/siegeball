@@ -17,7 +17,9 @@ const mockPads = (p) => p.addInitScript(() => {
   navigator.getGamepads = () => window.__pads.map((x) => x && ({ ...x, buttons: Array.from({ length: 17 }, (_, i) => ({ pressed: x.b.includes(i), value: x.b.includes(i) ? 1 : 0 })) }));
   window.__pad = (i, axes = [0, 0], b = []) => { window.__pads[i] = { index: i, id: `Mock ${i}`, connected: true, mapping: 'standard', axes: [...axes, 0, 0], b }; };
 });
-const padTap = async (p, b, axes = [0, 0]) => { await p.evaluate(([x, a]) => __pad(0, a, x), [b, axes]); await p.waitForTimeout(140); await p.evaluate(() => __pad(0)); await p.waitForTimeout(140); };
+/** Wait for rendered frames rather than wall-clock time, so slow machines behave the same. */
+const frames = (p, n = 3) => p.evaluate((k) => new Promise((done) => { let i = 0; const f = () => (++i > k ? done() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
+const padTap = async (p, b, axes = [0, 0]) => { await p.evaluate(([x, a]) => __pad(0, a, x), [b, axes]); await frames(p); await p.evaluate(() => __pad(0)); await frames(p); };
 
 export const scenarios = {
   /** Keyboard only, from the title to a result and into a rematch. */
@@ -35,7 +37,7 @@ export const scenarios = {
     await fast(p, 5, 'm.phase==="play"');
     // Real key presses drive the athlete.
     const before = await p.evaluate(() => { const m = siegeball.debug.match; return m.athletes[m.controlled[0]].pos.z; });
-    await p.keyboard.down('KeyD'); await p.waitForTimeout(500);
+    await p.keyboard.down('KeyD'); await frames(p, 8);
     const after = await p.evaluate(() => { const m = siegeball.debug.match; return m.athletes.slice(0, 5).map((a) => a.facing); });
     await p.keyboard.up('KeyD');
     assert.ok(after.some((f) => Math.abs(Math.abs(f) - Math.PI) < 0.3), 'someone turned to face screen right');
@@ -49,7 +51,7 @@ export const scenarios = {
     await fast(p, 200, 'm.phase==="halftime"');
     await p.waitForSelector('.halftime'); await shot('4-halftime');
     assert.equal((await state(p)).period, 2);
-    await p.waitForTimeout(700); await press(p, 'Space');
+    await fast(p, 1); await press(p, 'Space');
     await fast(p, 12, 'm.phase==="play"'); assert.equal(await p.locator('.halftime').count(), 0);
     await fast(p, 900, 'm.phase==="finished"');
     const end = await state(p); assert.equal(end.phase, 'finished'); assert.notEqual(end.score[0], end.score[1]);
@@ -82,17 +84,17 @@ export const scenarios = {
 
     await press(p, 'Enter', 'Enter', 'Enter', 'Enter'); await inMatch(p);
     assert.equal(await p.evaluate(() => siegeball.debug.view.timeScale), 1);
-    await fast(p, 6, 'm.phase==="play"'); await p.waitForTimeout(200);
+    await fast(p, 6, 'm.phase==="play"'); await frames(p);
     assert.match(await text(p, '.prompts'), /L\s*Tackle|Space/);
-    await p.setViewportSize({ width: 720, height: 900 }); await p.waitForTimeout(300);
+    await p.setViewportSize({ width: 720, height: 900 }); await frames(p);
     const c = await p.evaluate(() => { const b = document.querySelector('.stage').getBoundingClientRect(); return [b.width, b.height, siegeball.debug.view.camera.aspect]; });
     assert.deepEqual([c[0], c[1]], [720, 900]); assert.ok(Math.abs(c[2] - 0.8) < 0.01); await shot('portrait');
     await p.setViewportSize({ width: 960, height: 540 });
     await p.evaluate(() => window.dispatchEvent(new Event('blur'))); await p.waitForSelector('.pause');
-    const t0 = (await state(p)).now; await p.waitForTimeout(400); assert.equal((await state(p)).now, t0, 'time stops while paused');
+    const t0 = (await state(p)).now; await frames(p, 6); assert.equal((await state(p)).now, t0, 'time stops while paused');
     await shot('paused');
     await menu(p, 'Settings'); await p.waitForSelector('.settings'); await press(p, 'Escape'); await p.waitForSelector('.pause');
-    await press(p, 'Escape'); await p.waitForTimeout(400); assert.ok((await state(p)).now > t0, 'resumes');
+    await press(p, 'Escape'); await frames(p, 6); assert.ok((await state(p)).now > t0, 'resumes');
   },
 
   /** Corrupt and old saves in a real browser. */
@@ -111,14 +113,14 @@ export const scenarios = {
 
   /** Whole menu path by gamepad, then a pulled cable. */
   async gamepad({ page: p, url, shot }) {
-    await mockPads(p); await open(p, url); await p.evaluate(() => __pad(0)); await p.waitForTimeout(100);
+    await mockPads(p); await open(p, url); await p.evaluate(() => __pad(0)); await frames(p);
     await padTap(p, [0]); await p.waitForSelector('.picker');
     await padTap(p, [], [1, 0]); await padTap(p, [0]); await p.waitForSelector('.slice:disabled');
     await padTap(p, [0]); await p.waitForSelector('.setup');
     await padTap(p, [1]); await p.waitForSelector('.picker'); await padTap(p, [0]); await p.waitForSelector('.setup');
     await padTap(p, [0]); await inMatch(p);
     await fast(p, 6, 'm.phase==="play"');
-    await p.evaluate(() => __pad(0, [1, 0])); await p.waitForTimeout(500);
+    await p.evaluate(() => __pad(0, [1, 0])); await frames(p, 8);
     assert.match(await text(p, '.prompts'), /[ABX]\s*(Tackle|Pass|Leap)/);
     assert.ok(await p.evaluate(() => siegeball.debug.match.athletes.slice(0, 5).some((a) => a.vz < -2)), 'stick right runs right');
     await shot('match');
@@ -135,7 +137,7 @@ export const scenarios = {
     await p.getByRole('button', { name: 'Kick off' }).click(); await inMatch(p);
     assert.equal(await p.locator('.athlete').count(), 2);
     await fast(p, 6, 'm.phase==="play"');
-    await p.keyboard.down('KeyW'); await p.evaluate(() => __pad(0, [0, 1])); await p.waitForTimeout(500);
+    await p.keyboard.down('KeyW'); await p.evaluate(() => __pad(0, [0, 1])); await frames(p, 8);
     const v = await p.evaluate(() => { const m = siegeball.debug.match; return m.controlled.map((id) => m.athletes[id].vx); });
     await shot('match'); await p.keyboard.up('KeyW');
     assert.ok(v[0] < -0.5 && v[1] > 0.5, `independent control: ${v}`);
@@ -212,7 +214,7 @@ export const scenarios = {
     await press(p, 'Digit2'); assert.equal(await p.evaluate(() => siegeball.debug.match.momentum[0]), 100);
     await press(p, 'Digit1'); assert.ok(await p.evaluate(() => siegeball.debug.match.ball.holder >= 0));
     for (let i = 0; i < 7; i++) await press(p, 'Digit3');
-    await p.waitForTimeout(300); assert.match(await text(p, '.lesson'), /Fully trained/);
+    await frames(p); assert.match(await text(p, '.lesson'), /Fully trained/);
     assert.equal(await p.evaluate(() => JSON.parse(localStorage['siegeball.save']).tutorialDone), true);
     await press(p, 'Escape'); await p.waitForSelector('.pause'); await menu(p, 'Finish practice'); await p.waitForSelector('.screen.title');
   },
