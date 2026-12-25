@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { ANIMATION_PACKS, TRIAL_PACKS, type AnimationPack } from '../data/animations';
 import type { TeamId } from '../data/teams';
-import { AnimSet, DIRS, type Action, type Clip, type Dir } from './anim';
+import { AnimSet, DIRS, FLIP, mirrored, type Action, type Clip, type Dir } from './anim';
 
 type Rect = [number, number, number, number];
 interface FrameMeta { cell: Rect; opaqueBounds: Rect; anchor: [number, number] }
@@ -126,10 +126,12 @@ async function loadPack(set: AnimSet<Frame>, pack: AnimationPack) {
         }
         return g;
       };
-      set.add(action, dir, {
+      const clip: Clip<Frame> = {
         loop: c.loop, authored: true, oneSided: pack.oneSided, maxRate: pack.maxRate, hand: action === 'windup' ? pack.hands?.[dir] : undefined, part: used.length / all.length, stride: stride && (stride * used.length) / all.length,
         frames: used.map((i) => ({ f: c.frames[i]!, i })).map(({ f, i }) => ({ frame: cut(i), mirror: false, ms: f.durationMs ?? m.defaultFrameDurationMs ?? 85, events: f.events ?? pack.events?.[i] })),
-      });
+      };
+      set.add(action, dir, clip);
+      if (pack.flip) set.add(action, FLIP[dir], mirrored(clip));
     } catch (e) { console.warn(`Animation ${pack.folder}/${key} is unavailable, using key poses.`, e); }
   }));
 }

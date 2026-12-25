@@ -63,9 +63,15 @@ const FALLBACK: Partial<Record<Action, Action>> = {
 };
 const MOVING = new Set<Action>(['run', 'sprint', 'carry']);
 const CARDINAL: Record<Dir, Dir> = { S: 'S', SE: 'E', E: 'E', NE: 'E', N: 'N', NW: 'W', W: 'W', SW: 'W' };
-const FLIP: Record<Dir, Dir> = { S: 'S', SE: 'SW', E: 'W', NE: 'NW', N: 'N', NW: 'NE', W: 'E', SW: 'SE' };
+export const FLIP: Record<Dir, Dir> = { S: 'S', SE: 'SW', E: 'W', NE: 'NW', N: 'N', NW: 'NE', W: 'E', SW: 'SE' };
 
 export interface Resolved<F> { clip: Clip<F>; mirror: boolean; action: Action; dir: Dir }
+
+/** The same cycle for the opposite heading. Flipping swaps left and right feet, so it starts half a cycle later. */
+export function mirrored<F>(c: Clip<F>): Clip<F> {
+  const half = c.frames.length >> 1;
+  return { ...c, frames: [...c.frames.slice(half), ...c.frames.slice(0, half)].map((f) => ({ ...f, mirror: !f.mirror })) };
+}
 
 /** All the clips one character type owns. */
 export class AnimSet<F> {

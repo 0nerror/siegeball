@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { ANIMATION_PACKS, TRIAL_PACKS } from '../src/data/animations';
-import { AnimSet, Animator, DIRS, clipMs, frameAt, phaseOf, tackleStages, type Clip } from '../src/render/anim';
+import { AnimSet, Animator, DIRS, clipMs, frameAt, mirrored, phaseOf, tackleStages, type Clip } from '../src/render/anim';
 
 const clip = (id: string, ms: number[], over: Partial<Clip<string>> = {}): Clip<string> => ({ loop: true, authored: true, frames: ms.map((m, i) => ({ frame: `${id}${i}`, mirror: false, ms: m })), ...over });
 const kit = () => { const s = new AnimSet<string>(); for (const d of DIRS) s.add('idle', d, clip(`idle${d}`, [1000], { authored: false })); for (const d of ['E', 'W', 'S', 'N'] as const) s.add('run', d, clip(`key${d}`, [100, 100], { authored: false })); return s.add('windup', 'E', clip('wind', [100], { authored: false })); };
@@ -113,5 +113,14 @@ describe('animation packs on disk', () => {
     const runs = packs.filter(({ team, p, clips }) => team === 'redhorn' && p.action === 'run' && clips.E && !p.skip?.E);
     expect(runs.map(({ p }) => p.folder)).toEqual(['animation-jointed/redhorn']);
     expect(runs[0]!.clips.E!.frames.map((f) => !!f.events?.includes('step'))).toEqual([true, false, false, false, true, false, false, false]);
+  });
+  it('runs Redhorn to the left on the same art, mirrored, with the same foot leading', () => {
+    expect(ANIMATION_PACKS.redhorn!.filter((p) => p.flip).map((p) => p.folder)).toEqual(['animation-jointed/redhorn']);
+    expect(ANIMATION_PACKS.redhorn![0]!.skip?.W).toBeTruthy();
+    const e = clip('e', Array(8).fill(95), { stride: 5.2 }); e.frames[0]!.events = e.frames[4]!.events = ['step'];
+    const w = mirrored(e);
+    expect(w.frames.map((f) => f.frame)).toEqual(['e4', 'e5', 'e6', 'e7', 'e0', 'e1', 'e2', 'e3']);
+    expect(w.frames.every((f) => f.mirror) && e.frames.every((f) => !f.mirror)).toBe(true);
+    expect([w.stride, !!w.frames[0]!.events, !!w.frames[4]!.events]).toEqual([5.2, true, true]);
   });
 });
