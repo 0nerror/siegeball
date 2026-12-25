@@ -1,0 +1,2795 @@
+{
+  "version": 2,
+  "coordinateSystem": "integer pixels from top-left; cell=[x,y,width,height]; anchor=[x,y] relative to cell; opaqueBounds=[x,y,width,height] relative to cell",
+  "directions": "camera-relative, S faces viewer, E faces screen right, N faces away, W faces screen left; clockwise ordering of idle grid",
+  "teams": {
+    "ironjaw": {
+      "name": "Ironjaw Raiders",
+      "height": 2.95,
+      "idle": {
+        "file": "characters/ironjaw-idle.png",
+        "imageSize": [
+          1774,
+          887
+        ],
+        "grid": [
+          4,
+          2
+        ],
+        "alphaCutoffRecommended": 0.5,
+        "frames": {
+          "S": {
+            "cell": [
+              0,
+              0,
+              444,
+              444
+            ],
+            "opaqueBounds": [
+              87,
+              14,
+              268,
+              412
+            ],
+            "anchor": [
+              222.0,
+              426
+            ],
+            "sourceIndex": 0
+          },
+          "SE": {
+            "cell": [
+              444,
+              0,
+              443,
+              444
+            ],
+            "opaqueBounds": [
+              99,
+              14,
+              240,
+              417
+            ],
+            "anchor": [
+              221.5,
+              431
+            ],
+            "sourceIndex": 1
+          },
+          "E": {
+            "cell": [
+              887,
+              0,
+              443,
+              444
+            ],
+            "opaqueBounds": [
+              145,
+              14,
+              154,
+              418
+            ],
+            "anchor": [
+              221.5,
+              432
+            ],
+            "sourceIndex": 2
+          },
+          "NE": {
+            "cell": [
+              1330,
+              0,
+              444,
+              444
+            ],
+            "opaqueBounds": [
+              129,
+              14,
+              213,
+              413
+            ],
+            "anchor": [
+              222.0,
+              427
+            ],
+            "sourceIndex": 3
+          },
+          "N": {
+            "cell": [
+              0,
+              444,
+              444,
+              443
+            ],
+            "opaqueBounds": [
+              90,
+              14,
+              269,
+              411
+            ],
+            "anchor": [
+              222.0,
+              425
+            ],
+            "sourceIndex": 4
+          },
+          "NW": {
+            "cell": [
+              444,
+              444,
+              443,
+              443
+            ],
+            "opaqueBounds": [
+              96,
+              15,
+              235,
+              413
+            ],
+            "anchor": [
+              221.5,
+              428
+            ],
+            "sourceIndex": 5
+          },
+          "W": {
+            "cell": [
+              887,
+              444,
+              443,
+              443
+            ],
+            "opaqueBounds": [
+              145,
+              14,
+              151,
+              418
+            ],
+            "anchor": [
+              221.5,
+              432
+            ],
+            "sourceIndex": 6
+          },
+          "SW": {
+            "cell": [
+              1330,
+              444,
+              444,
+              443
+            ],
+            "opaqueBounds": [
+              105,
+              14,
+              231,
+              414
+            ],
+            "anchor": [
+              222.0,
+              428
+            ],
+            "sourceIndex": 7
+          }
+        }
+      },
+      "action": {
+        "file": "characters/ironjaw-action.png",
+        "imageSize": [
+          1448,
+          1086
+        ],
+        "grid": [
+          4,
+          3
+        ],
+        "alphaCutoffRecommended": 0.5,
+        "frames": {
+          "run_E_A": {
+            "cell": [
+              0,
+              0,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              43,
+              11,
+              286,
+              335
+            ],
+            "anchor": [
+              181.0,
+              346
+            ],
+            "sourceIndex": 0
+          },
+          "run_E_B": {
+            "cell": [
+              362,
+              0,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              50,
+              14,
+              274,
+              319
+            ],
+            "anchor": [
+              181.0,
+              333
+            ],
+            "sourceIndex": 1
+          },
+          "run_W_A": {
+            "cell": [
+              724,
+              0,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              42,
+              15,
+              301,
+              328
+            ],
+            "anchor": [
+              181.0,
+              343
+            ],
+            "sourceIndex": 2
+          },
+          "run_W_B": {
+            "cell": [
+              1086,
+              0,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              50,
+              17,
+              278,
+              330
+            ],
+            "anchor": [
+              181.0,
+              347
+            ],
+            "sourceIndex": 3
+          },
+          "run_S_A": {
+            "cell": [
+              0,
+              362,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              75,
+              8,
+              220,
+              340
+            ],
+            "anchor": [
+              181.0,
+              348
+            ],
+            "sourceIndex": 4
+          },
+          "run_S_B": {
+            "cell": [
+              362,
+              362,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              76,
+              6,
+              234,
+              342
+            ],
+            "anchor": [
+              181.0,
+              348
+            ],
+            "sourceIndex": 5
+          },
+          "run_N_A": {
+            "cell": [
+              724,
+              362,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              65,
+              7,
+              219,
+              328
+            ],
+            "anchor": [
+              181.0,
+              335
+            ],
+            "sourceIndex": 6
+          },
+          "run_N_B": {
+            "cell": [
+              1086,
+              362,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              70,
+              9,
+              206,
+              339
+            ],
+            "anchor": [
+              181.0,
+              348
+            ],
+            "sourceIndex": 7
+          },
+          "throw_windup_E": {
+            "cell": [
+              0,
+              724,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              30,
+              9,
+              318,
+              336
+            ],
+            "anchor": [
+              181.0,
+              345
+            ],
+            "sourceIndex": 8
+          },
+          "throw_release_E": {
+            "cell": [
+              362,
+              724,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              15,
+              11,
+              333,
+              336
+            ],
+            "anchor": [
+              181.0,
+              347
+            ],
+            "sourceIndex": 9
+          },
+          "tackle_E": {
+            "cell": [
+              724,
+              724,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              16,
+              34,
+              306,
+              306
+            ],
+            "anchor": [
+              181.0,
+              340
+            ],
+            "sourceIndex": 10
+          },
+          "stagger_E": {
+            "cell": [
+              1086,
+              724,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              18,
+              9,
+              321,
+              341
+            ],
+            "anchor": [
+              181.0,
+              350
+            ],
+            "sourceIndex": 11
+          }
+        }
+      },
+      "idlePixelsPerUnit": 140.1695,
+      "actionPixelsPerUnit": 112.7119,
+      "runSequences": {
+        "E": [
+          "run_E_A",
+          "run_E_B"
+        ],
+        "W": [
+          "run_W_A",
+          "run_W_B"
+        ],
+        "S": [
+          "run_S_A",
+          "run_S_B"
+        ],
+        "N": [
+          "run_N_A",
+          "run_N_B"
+        ]
+      }
+    },
+    "stonewall": {
+      "name": "Stonewall Guard",
+      "height": 2.25,
+      "idle": {
+        "file": "characters/stonewall-idle.png",
+        "imageSize": [
+          1774,
+          887
+        ],
+        "grid": [
+          4,
+          2
+        ],
+        "alphaCutoffRecommended": 0.5,
+        "frames": {
+          "S": {
+            "cell": [
+              0,
+              0,
+              444,
+              444
+            ],
+            "opaqueBounds": [
+              63,
+              15,
+              322,
+              408
+            ],
+            "anchor": [
+              222.0,
+              423
+            ],
+            "sourceIndex": 0
+          },
+          "SE": {
+            "cell": [
+              444,
+              0,
+              443,
+              444
+            ],
+            "opaqueBounds": [
+              90,
+              19,
+              285,
+              405
+            ],
+            "anchor": [
+              221.5,
+              424
+            ],
+            "sourceIndex": 1
+          },
+          "E": {
+            "cell": [
+              887,
+              0,
+              443,
+              444
+            ],
+            "opaqueBounds": [
+              119,
+              14,
+              210,
+              412
+            ],
+            "anchor": [
+              221.5,
+              426
+            ],
+            "sourceIndex": 2
+          },
+          "NE": {
+            "cell": [
+              1330,
+              0,
+              444,
+              444
+            ],
+            "opaqueBounds": [
+              107,
+              12,
+              263,
+              411
+            ],
+            "anchor": [
+              222.0,
+              423
+            ],
+            "sourceIndex": 3
+          },
+          "N": {
+            "cell": [
+              0,
+              444,
+              444,
+              443
+            ],
+            "opaqueBounds": [
+              63,
+              14,
+              311,
+              410
+            ],
+            "anchor": [
+              222.0,
+              424
+            ],
+            "sourceIndex": 4
+          },
+          "NW": {
+            "cell": [
+              444,
+              444,
+              443,
+              443
+            ],
+            "opaqueBounds": [
+              81,
+              15,
+              274,
+              410
+            ],
+            "anchor": [
+              221.5,
+              425
+            ],
+            "sourceIndex": 5
+          },
+          "W": {
+            "cell": [
+              887,
+              444,
+              443,
+              443
+            ],
+            "opaqueBounds": [
+              100,
+              13,
+              230,
+              412
+            ],
+            "anchor": [
+              221.5,
+              425
+            ],
+            "sourceIndex": 6
+          },
+          "SW": {
+            "cell": [
+              1330,
+              444,
+              444,
+              443
+            ],
+            "opaqueBounds": [
+              72,
+              15,
+              280,
+              410
+            ],
+            "anchor": [
+              222.0,
+              425
+            ],
+            "sourceIndex": 7
+          }
+        }
+      },
+      "action": {
+        "file": "characters/stonewall-action.png",
+        "imageSize": [
+          1448,
+          1086
+        ],
+        "grid": [
+          4,
+          3
+        ],
+        "alphaCutoffRecommended": 0.5,
+        "frames": {
+          "run_E_A": {
+            "cell": [
+              0,
+              0,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              28,
+              14,
+              293,
+              325
+            ],
+            "anchor": [
+              181.0,
+              339
+            ],
+            "sourceIndex": 0
+          },
+          "run_E_B": {
+            "cell": [
+              362,
+              0,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              36,
+              14,
+              288,
+              326
+            ],
+            "anchor": [
+              181.0,
+              340
+            ],
+            "sourceIndex": 1
+          },
+          "run_W_A": {
+            "cell": [
+              724,
+              0,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              42,
+              17,
+              281,
+              317
+            ],
+            "anchor": [
+              181.0,
+              334
+            ],
+            "sourceIndex": 2
+          },
+          "run_W_B": {
+            "cell": [
+              1086,
+              0,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              40,
+              16,
+              290,
+              325
+            ],
+            "anchor": [
+              181.0,
+              341
+            ],
+            "sourceIndex": 3
+          },
+          "run_S_A": {
+            "cell": [
+              0,
+              362,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              54,
+              9,
+              253,
+              341
+            ],
+            "anchor": [
+              181.0,
+              350
+            ],
+            "sourceIndex": 4
+          },
+          "run_S_B": {
+            "cell": [
+              362,
+              362,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              67,
+              10,
+              239,
+              342
+            ],
+            "anchor": [
+              181.0,
+              352
+            ],
+            "sourceIndex": 5
+          },
+          "run_N_A": {
+            "cell": [
+              724,
+              362,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              53,
+              10,
+              240,
+              341
+            ],
+            "anchor": [
+              181.0,
+              351
+            ],
+            "sourceIndex": 6
+          },
+          "run_N_B": {
+            "cell": [
+              1086,
+              362,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              59,
+              7,
+              232,
+              343
+            ],
+            "anchor": [
+              181.0,
+              350
+            ],
+            "sourceIndex": 7
+          },
+          "throw_windup_E": {
+            "cell": [
+              0,
+              724,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              24,
+              16,
+              331,
+              335
+            ],
+            "anchor": [
+              181.0,
+              351
+            ],
+            "sourceIndex": 8
+          },
+          "throw_release_E": {
+            "cell": [
+              362,
+              724,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              7,
+              13,
+              355,
+              333
+            ],
+            "anchor": [
+              181.0,
+              346
+            ],
+            "sourceIndex": 9
+          },
+          "tackle_E": {
+            "cell": [
+              724,
+              724,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              0,
+              38,
+              327,
+              306
+            ],
+            "anchor": [
+              181.0,
+              344
+            ],
+            "sourceIndex": 10
+          },
+          "stagger_E": {
+            "cell": [
+              1086,
+              724,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              4,
+              11,
+              344,
+              340
+            ],
+            "anchor": [
+              181.0,
+              351
+            ],
+            "sourceIndex": 11
+          }
+        }
+      },
+      "idlePixelsPerUnit": 182.2222,
+      "actionPixelsPerUnit": 148.2222,
+      "runSequences": {
+        "E": [
+          "run_E_A",
+          "run_E_B"
+        ],
+        "W": [
+          "run_W_A",
+          "run_W_B"
+        ],
+        "S": [
+          "run_S_A",
+          "run_S_B"
+        ],
+        "N": [
+          "run_N_A",
+          "run_N_B"
+        ]
+      }
+    },
+    "silverwind": {
+      "name": "Silverwind Falcons",
+      "height": 2.78,
+      "idle": {
+        "file": "characters/silverwind-idle.png",
+        "imageSize": [
+          1774,
+          887
+        ],
+        "grid": [
+          4,
+          2
+        ],
+        "alphaCutoffRecommended": 0.5,
+        "frames": {
+          "S": {
+            "cell": [
+              0,
+              0,
+              444,
+              444
+            ],
+            "opaqueBounds": [
+              135,
+              16,
+              190,
+              412
+            ],
+            "anchor": [
+              222.0,
+              428
+            ],
+            "sourceIndex": 0
+          },
+          "SE": {
+            "cell": [
+              444,
+              0,
+              443,
+              444
+            ],
+            "opaqueBounds": [
+              142,
+              17,
+              171,
+              412
+            ],
+            "anchor": [
+              221.5,
+              429
+            ],
+            "sourceIndex": 1
+          },
+          "E": {
+            "cell": [
+              887,
+              0,
+              443,
+              444
+            ],
+            "opaqueBounds": [
+              146,
+              18,
+              147,
+              411
+            ],
+            "anchor": [
+              221.5,
+              429
+            ],
+            "sourceIndex": 2
+          },
+          "NE": {
+            "cell": [
+              1330,
+              0,
+              444,
+              444
+            ],
+            "opaqueBounds": [
+              137,
+              18,
+              169,
+              409
+            ],
+            "anchor": [
+              222.0,
+              427
+            ],
+            "sourceIndex": 3
+          },
+          "N": {
+            "cell": [
+              0,
+              444,
+              444,
+              443
+            ],
+            "opaqueBounds": [
+              127,
+              13,
+              193,
+              414
+            ],
+            "anchor": [
+              222.0,
+              427
+            ],
+            "sourceIndex": 4
+          },
+          "NW": {
+            "cell": [
+              444,
+              444,
+              443,
+              443
+            ],
+            "opaqueBounds": [
+              120,
+              14,
+              172,
+              408
+            ],
+            "anchor": [
+              221.5,
+              422
+            ],
+            "sourceIndex": 5
+          },
+          "W": {
+            "cell": [
+              887,
+              444,
+              443,
+              443
+            ],
+            "opaqueBounds": [
+              143,
+              15,
+              142,
+              412
+            ],
+            "anchor": [
+              221.5,
+              427
+            ],
+            "sourceIndex": 6
+          },
+          "SW": {
+            "cell": [
+              1330,
+              444,
+              444,
+              443
+            ],
+            "opaqueBounds": [
+              129,
+              13,
+              184,
+              414
+            ],
+            "anchor": [
+              222.0,
+              427
+            ],
+            "sourceIndex": 7
+          }
+        }
+      },
+      "action": {
+        "file": "characters/silverwind-action.png",
+        "imageSize": [
+          1448,
+          1086
+        ],
+        "grid": [
+          4,
+          3
+        ],
+        "alphaCutoffRecommended": 0.5,
+        "frames": {
+          "run_E_A": {
+            "cell": [
+              0,
+              0,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              31,
+              15,
+              274,
+              314
+            ],
+            "anchor": [
+              181.0,
+              329
+            ],
+            "sourceIndex": 0
+          },
+          "run_E_B": {
+            "cell": [
+              362,
+              0,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              38,
+              14,
+              265,
+              315
+            ],
+            "anchor": [
+              181.0,
+              329
+            ],
+            "sourceIndex": 1
+          },
+          "run_W_A": {
+            "cell": [
+              724,
+              0,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              37,
+              16,
+              302,
+              316
+            ],
+            "anchor": [
+              181.0,
+              332
+            ],
+            "sourceIndex": 2
+          },
+          "run_W_B": {
+            "cell": [
+              1086,
+              0,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              51,
+              19,
+              290,
+              331
+            ],
+            "anchor": [
+              181.0,
+              350
+            ],
+            "sourceIndex": 3
+          },
+          "run_S_A": {
+            "cell": [
+              0,
+              362,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              114,
+              10,
+              142,
+              343
+            ],
+            "anchor": [
+              181.0,
+              353
+            ],
+            "sourceIndex": 4
+          },
+          "run_S_B": {
+            "cell": [
+              362,
+              362,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              115,
+              10,
+              143,
+              335
+            ],
+            "anchor": [
+              181.0,
+              345
+            ],
+            "sourceIndex": 5
+          },
+          "run_N_A": {
+            "cell": [
+              724,
+              362,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              104,
+              10,
+              135,
+              343
+            ],
+            "anchor": [
+              181.0,
+              353
+            ],
+            "sourceIndex": 6
+          },
+          "run_N_B": {
+            "cell": [
+              1086,
+              362,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              102,
+              11,
+              144,
+              342
+            ],
+            "anchor": [
+              181.0,
+              353
+            ],
+            "sourceIndex": 7
+          },
+          "throw_windup_E": {
+            "cell": [
+              0,
+              724,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              48,
+              16,
+              271,
+              331
+            ],
+            "anchor": [
+              181.0,
+              347
+            ],
+            "sourceIndex": 8
+          },
+          "throw_release_E": {
+            "cell": [
+              362,
+              724,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              26,
+              9,
+              321,
+              337
+            ],
+            "anchor": [
+              181.0,
+              346
+            ],
+            "sourceIndex": 9
+          },
+          "tackle_E": {
+            "cell": [
+              724,
+              724,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              17,
+              57,
+              321,
+              277
+            ],
+            "anchor": [
+              181.0,
+              334
+            ],
+            "sourceIndex": 10
+          },
+          "stagger_E": {
+            "cell": [
+              1086,
+              724,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              46,
+              14,
+              285,
+              332
+            ],
+            "anchor": [
+              181.0,
+              346
+            ],
+            "sourceIndex": 11
+          }
+        }
+      },
+      "idlePixelsPerUnit": 148.2014,
+      "actionPixelsPerUnit": 119.7842,
+      "runSequences": {
+        "E": [
+          "run_E_A",
+          "run_E_B"
+        ],
+        "W": [
+          "run_W_A",
+          "run_W_B"
+        ],
+        "S": [
+          "run_S_A",
+          "run_S_B"
+        ],
+        "N": [
+          "run_N_A",
+          "run_N_B"
+        ]
+      }
+    },
+    "scrapheap": {
+      "name": "Scrapheap Lunatics",
+      "height": 1.9,
+      "idle": {
+        "file": "characters/scrapheap-idle.png",
+        "imageSize": [
+          1774,
+          887
+        ],
+        "grid": [
+          4,
+          2
+        ],
+        "alphaCutoffRecommended": 0.5,
+        "frames": {
+          "S": {
+            "cell": [
+              0,
+              0,
+              444,
+              444
+            ],
+            "opaqueBounds": [
+              101,
+              11,
+              267,
+              420
+            ],
+            "anchor": [
+              222.0,
+              431
+            ],
+            "sourceIndex": 0
+          },
+          "SE": {
+            "cell": [
+              444,
+              0,
+              443,
+              444
+            ],
+            "opaqueBounds": [
+              103,
+              12,
+              238,
+              420
+            ],
+            "anchor": [
+              221.5,
+              432
+            ],
+            "sourceIndex": 1
+          },
+          "E": {
+            "cell": [
+              887,
+              0,
+              443,
+              444
+            ],
+            "opaqueBounds": [
+              134,
+              10,
+              178,
+              421
+            ],
+            "anchor": [
+              221.5,
+              431
+            ],
+            "sourceIndex": 2
+          },
+          "NE": {
+            "cell": [
+              1330,
+              0,
+              444,
+              444
+            ],
+            "opaqueBounds": [
+              99,
+              11,
+              223,
+              419
+            ],
+            "anchor": [
+              222.0,
+              430
+            ],
+            "sourceIndex": 3
+          },
+          "N": {
+            "cell": [
+              0,
+              444,
+              444,
+              443
+            ],
+            "opaqueBounds": [
+              97,
+              10,
+              269,
+              420
+            ],
+            "anchor": [
+              222.0,
+              430
+            ],
+            "sourceIndex": 4
+          },
+          "NW": {
+            "cell": [
+              444,
+              444,
+              443,
+              443
+            ],
+            "opaqueBounds": [
+              116,
+              9,
+              239,
+              420
+            ],
+            "anchor": [
+              221.5,
+              429
+            ],
+            "sourceIndex": 5
+          },
+          "W": {
+            "cell": [
+              887,
+              444,
+              443,
+              443
+            ],
+            "opaqueBounds": [
+              127,
+              11,
+              178,
+              419
+            ],
+            "anchor": [
+              221.5,
+              430
+            ],
+            "sourceIndex": 6
+          },
+          "SW": {
+            "cell": [
+              1330,
+              444,
+              444,
+              443
+            ],
+            "opaqueBounds": [
+              93,
+              11,
+              253,
+              419
+            ],
+            "anchor": [
+              222.0,
+              430
+            ],
+            "sourceIndex": 7
+          }
+        }
+      },
+      "action": {
+        "file": "characters/scrapheap-action.png",
+        "imageSize": [
+          1448,
+          1086
+        ],
+        "grid": [
+          4,
+          3
+        ],
+        "alphaCutoffRecommended": 0.5,
+        "frames": {
+          "run_E_A": {
+            "cell": [
+              0,
+              0,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              36,
+              13,
+              284,
+              336
+            ],
+            "anchor": [
+              181.0,
+              349
+            ],
+            "sourceIndex": 0
+          },
+          "run_E_B": {
+            "cell": [
+              362,
+              0,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              36,
+              13,
+              290,
+              323
+            ],
+            "anchor": [
+              181.0,
+              336
+            ],
+            "sourceIndex": 1
+          },
+          "run_W_A": {
+            "cell": [
+              724,
+              0,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              42,
+              15,
+              290,
+              324
+            ],
+            "anchor": [
+              181.0,
+              339
+            ],
+            "sourceIndex": 2
+          },
+          "run_W_B": {
+            "cell": [
+              1086,
+              0,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              43,
+              14,
+              281,
+              327
+            ],
+            "anchor": [
+              181.0,
+              341
+            ],
+            "sourceIndex": 3
+          },
+          "run_S_A": {
+            "cell": [
+              0,
+              362,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              98,
+              6,
+              178,
+              344
+            ],
+            "anchor": [
+              181.0,
+              350
+            ],
+            "sourceIndex": 4
+          },
+          "run_S_B": {
+            "cell": [
+              362,
+              362,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              92,
+              6,
+              176,
+              338
+            ],
+            "anchor": [
+              181.0,
+              344
+            ],
+            "sourceIndex": 5
+          },
+          "run_N_A": {
+            "cell": [
+              724,
+              362,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              93,
+              8,
+              177,
+              341
+            ],
+            "anchor": [
+              181.0,
+              349
+            ],
+            "sourceIndex": 6
+          },
+          "run_N_B": {
+            "cell": [
+              1086,
+              362,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              89,
+              8,
+              174,
+              334
+            ],
+            "anchor": [
+              181.0,
+              342
+            ],
+            "sourceIndex": 7
+          },
+          "throw_windup_E": {
+            "cell": [
+              0,
+              724,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              33,
+              11,
+              297,
+              337
+            ],
+            "anchor": [
+              181.0,
+              348
+            ],
+            "sourceIndex": 8
+          },
+          "throw_release_E": {
+            "cell": [
+              362,
+              724,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              27,
+              15,
+              316,
+              336
+            ],
+            "anchor": [
+              181.0,
+              351
+            ],
+            "sourceIndex": 9
+          },
+          "tackle_E": {
+            "cell": [
+              724,
+              724,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              18,
+              39,
+              310,
+              302
+            ],
+            "anchor": [
+              181.0,
+              341
+            ],
+            "sourceIndex": 10
+          },
+          "stagger_E": {
+            "cell": [
+              1086,
+              724,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              27,
+              21,
+              310,
+              321
+            ],
+            "anchor": [
+              181.0,
+              342
+            ],
+            "sourceIndex": 11
+          }
+        }
+      },
+      "idlePixelsPerUnit": 221.0526,
+      "actionPixelsPerUnit": 176.3158,
+      "runSequences": {
+        "E": [
+          "run_E_A",
+          "run_E_B"
+        ],
+        "W": [
+          "run_W_A",
+          "run_W_B"
+        ],
+        "S": [
+          "run_S_A",
+          "run_S_B"
+        ],
+        "N": [
+          "run_N_A",
+          "run_N_B"
+        ]
+      }
+    },
+    "redhorn": {
+      "name": "Redhorn Stampede",
+      "height": 3.3,
+      "idle": {
+        "file": "characters/redhorn-idle.png",
+        "imageSize": [
+          1774,
+          887
+        ],
+        "grid": [
+          4,
+          2
+        ],
+        "alphaCutoffRecommended": 0.5,
+        "frames": {
+          "S": {
+            "cell": [
+              0,
+              0,
+              444,
+              444
+            ],
+            "opaqueBounds": [
+              58,
+              10,
+              341,
+              420
+            ],
+            "anchor": [
+              222.0,
+              430
+            ],
+            "sourceIndex": 0
+          },
+          "SE": {
+            "cell": [
+              444,
+              0,
+              443,
+              444
+            ],
+            "opaqueBounds": [
+              72,
+              9,
+              317,
+              421
+            ],
+            "anchor": [
+              221.5,
+              430
+            ],
+            "sourceIndex": 1
+          },
+          "E": {
+            "cell": [
+              887,
+              0,
+              443,
+              444
+            ],
+            "opaqueBounds": [
+              117,
+              9,
+              242,
+              423
+            ],
+            "anchor": [
+              221.5,
+              432
+            ],
+            "sourceIndex": 2
+          },
+          "NE": {
+            "cell": [
+              1330,
+              0,
+              444,
+              444
+            ],
+            "opaqueBounds": [
+              94,
+              10,
+              273,
+              419
+            ],
+            "anchor": [
+              222.0,
+              429
+            ],
+            "sourceIndex": 3
+          },
+          "N": {
+            "cell": [
+              0,
+              444,
+              444,
+              443
+            ],
+            "opaqueBounds": [
+              58,
+              11,
+              338,
+              412
+            ],
+            "anchor": [
+              222.0,
+              423
+            ],
+            "sourceIndex": 4
+          },
+          "NW": {
+            "cell": [
+              444,
+              444,
+              443,
+              443
+            ],
+            "opaqueBounds": [
+              68,
+              9,
+              304,
+              423
+            ],
+            "anchor": [
+              221.5,
+              432
+            ],
+            "sourceIndex": 5
+          },
+          "W": {
+            "cell": [
+              887,
+              444,
+              443,
+              443
+            ],
+            "opaqueBounds": [
+              87,
+              9,
+              221,
+              425
+            ],
+            "anchor": [
+              221.5,
+              434
+            ],
+            "sourceIndex": 6
+          },
+          "SW": {
+            "cell": [
+              1330,
+              444,
+              444,
+              443
+            ],
+            "opaqueBounds": [
+              49,
+              9,
+              320,
+              422
+            ],
+            "anchor": [
+              222.0,
+              431
+            ],
+            "sourceIndex": 7
+          }
+        }
+      },
+      "action": {
+        "file": "characters/redhorn-action.png",
+        "imageSize": [
+          1448,
+          1086
+        ],
+        "grid": [
+          4,
+          3
+        ],
+        "alphaCutoffRecommended": 0.5,
+        "frames": {
+          "run_E_A": {
+            "cell": [
+              0,
+              0,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              27,
+              7,
+              310,
+              355
+            ],
+            "anchor": [
+              181.0,
+              362
+            ],
+            "sourceIndex": 0
+          },
+          "run_E_B": {
+            "cell": [
+              362,
+              0,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              18,
+              7,
+              316,
+              355
+            ],
+            "anchor": [
+              181.0,
+              362
+            ],
+            "sourceIndex": 1
+          },
+          "run_W_A": {
+            "cell": [
+              724,
+              0,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              40,
+              9,
+              305,
+              353
+            ],
+            "anchor": [
+              181.0,
+              362
+            ],
+            "sourceIndex": 2
+          },
+          "run_W_B": {
+            "cell": [
+              1086,
+              0,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              24,
+              10,
+              311,
+              352
+            ],
+            "anchor": [
+              181.0,
+              362
+            ],
+            "sourceIndex": 3,
+            "note": "Faces right; not a valid west-facing run. Use mirrored run_E_B fallback."
+          },
+          "run_S_A": {
+            "cell": [
+              0,
+              362,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              70,
+              0,
+              233,
+              354
+            ],
+            "anchor": [
+              181.0,
+              354
+            ],
+            "sourceIndex": 4
+          },
+          "run_S_B": {
+            "cell": [
+              362,
+              362,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              61,
+              0,
+              235,
+              350
+            ],
+            "anchor": [
+              181.0,
+              350
+            ],
+            "sourceIndex": 5
+          },
+          "run_N_A": {
+            "cell": [
+              724,
+              362,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              62,
+              0,
+              228,
+              353
+            ],
+            "anchor": [
+              181.0,
+              353
+            ],
+            "sourceIndex": 6
+          },
+          "run_N_B": {
+            "cell": [
+              1086,
+              362,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              61,
+              0,
+              239,
+              347
+            ],
+            "anchor": [
+              181.0,
+              347
+            ],
+            "sourceIndex": 7
+          },
+          "throw_windup_E": {
+            "cell": [
+              0,
+              724,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              28,
+              9,
+              305,
+              343
+            ],
+            "anchor": [
+              181.0,
+              352
+            ],
+            "sourceIndex": 8
+          },
+          "throw_release_E": {
+            "cell": [
+              362,
+              724,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              7,
+              5,
+              355,
+              348
+            ],
+            "anchor": [
+              181.0,
+              353
+            ],
+            "sourceIndex": 9
+          },
+          "tackle_E": {
+            "cell": [
+              724,
+              724,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              0,
+              43,
+              339,
+              293
+            ],
+            "anchor": [
+              181.0,
+              336
+            ],
+            "sourceIndex": 10
+          },
+          "stagger_E": {
+            "cell": [
+              1086,
+              724,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              2,
+              5,
+              346,
+              347
+            ],
+            "anchor": [
+              181.0,
+              352
+            ],
+            "sourceIndex": 11
+          }
+        }
+      },
+      "idlePixelsPerUnit": 127.7273,
+      "actionPixelsPerUnit": 106.9697,
+      "runSequences": {
+        "E": [
+          "run_E_A",
+          "run_E_B"
+        ],
+        "W": [
+          "run_W_A",
+          {
+            "frame": "run_E_B",
+            "mirrorX": true
+          }
+        ],
+        "S": [
+          "run_S_A",
+          "run_S_B"
+        ],
+        "N": [
+          "run_N_A",
+          "run_N_B"
+        ]
+      }
+    },
+    "graveyard": {
+      "name": "Graveyard Royals",
+      "height": 2.75,
+      "idle": {
+        "file": "characters/graveyard-idle.png",
+        "imageSize": [
+          1774,
+          887
+        ],
+        "grid": [
+          4,
+          2
+        ],
+        "alphaCutoffRecommended": 0.5,
+        "frames": {
+          "S": {
+            "cell": [
+              0,
+              0,
+              444,
+              444
+            ],
+            "opaqueBounds": [
+              132,
+              10,
+              187,
+              419
+            ],
+            "anchor": [
+              222.0,
+              429
+            ],
+            "sourceIndex": 0
+          },
+          "SE": {
+            "cell": [
+              444,
+              0,
+              443,
+              444
+            ],
+            "opaqueBounds": [
+              129,
+              9,
+              183,
+              421
+            ],
+            "anchor": [
+              221.5,
+              430
+            ],
+            "sourceIndex": 1
+          },
+          "E": {
+            "cell": [
+              887,
+              0,
+              443,
+              444
+            ],
+            "opaqueBounds": [
+              137,
+              11,
+              148,
+              421
+            ],
+            "anchor": [
+              221.5,
+              432
+            ],
+            "sourceIndex": 2
+          },
+          "NE": {
+            "cell": [
+              1330,
+              0,
+              444,
+              444
+            ],
+            "opaqueBounds": [
+              137,
+              10,
+              150,
+              418
+            ],
+            "anchor": [
+              222.0,
+              428
+            ],
+            "sourceIndex": 3
+          },
+          "N": {
+            "cell": [
+              0,
+              444,
+              444,
+              443
+            ],
+            "opaqueBounds": [
+              128,
+              9,
+              187,
+              417
+            ],
+            "anchor": [
+              222.0,
+              426
+            ],
+            "sourceIndex": 4
+          },
+          "NW": {
+            "cell": [
+              444,
+              444,
+              443,
+              443
+            ],
+            "opaqueBounds": [
+              133,
+              9,
+              175,
+              416
+            ],
+            "anchor": [
+              221.5,
+              425
+            ],
+            "sourceIndex": 5
+          },
+          "W": {
+            "cell": [
+              887,
+              444,
+              443,
+              443
+            ],
+            "opaqueBounds": [
+              156,
+              9,
+              146,
+              420
+            ],
+            "anchor": [
+              221.5,
+              429
+            ],
+            "sourceIndex": 6
+          },
+          "SW": {
+            "cell": [
+              1330,
+              444,
+              444,
+              443
+            ],
+            "opaqueBounds": [
+              139,
+              9,
+              173,
+              419
+            ],
+            "anchor": [
+              222.0,
+              428
+            ],
+            "sourceIndex": 7
+          }
+        }
+      },
+      "action": {
+        "file": "characters/graveyard-action.png",
+        "imageSize": [
+          1448,
+          1086
+        ],
+        "grid": [
+          4,
+          3
+        ],
+        "alphaCutoffRecommended": 0.5,
+        "frames": {
+          "run_E_A": {
+            "cell": [
+              0,
+              0,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              48,
+              12,
+              294,
+              325
+            ],
+            "anchor": [
+              181.0,
+              337
+            ],
+            "sourceIndex": 0
+          },
+          "run_E_B": {
+            "cell": [
+              362,
+              0,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              45,
+              9,
+              264,
+              321
+            ],
+            "anchor": [
+              181.0,
+              330
+            ],
+            "sourceIndex": 1
+          },
+          "run_W_A": {
+            "cell": [
+              724,
+              0,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              27,
+              15,
+              293,
+              307
+            ],
+            "anchor": [
+              181.0,
+              322
+            ],
+            "sourceIndex": 2
+          },
+          "run_W_B": {
+            "cell": [
+              1086,
+              0,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              44,
+              15,
+              282,
+              309
+            ],
+            "anchor": [
+              181.0,
+              324
+            ],
+            "sourceIndex": 3
+          },
+          "run_S_A": {
+            "cell": [
+              0,
+              362,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              86,
+              9,
+              199,
+              328
+            ],
+            "anchor": [
+              181.0,
+              337
+            ],
+            "sourceIndex": 4
+          },
+          "run_S_B": {
+            "cell": [
+              362,
+              362,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              83,
+              9,
+              185,
+              328
+            ],
+            "anchor": [
+              181.0,
+              337
+            ],
+            "sourceIndex": 5
+          },
+          "run_N_A": {
+            "cell": [
+              724,
+              362,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              91,
+              9,
+              163,
+              335
+            ],
+            "anchor": [
+              181.0,
+              344
+            ],
+            "sourceIndex": 6
+          },
+          "run_N_B": {
+            "cell": [
+              1086,
+              362,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              97,
+              10,
+              172,
+              334
+            ],
+            "anchor": [
+              181.0,
+              344
+            ],
+            "sourceIndex": 7
+          },
+          "throw_windup_E": {
+            "cell": [
+              0,
+              724,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              42,
+              14,
+              295,
+              332
+            ],
+            "anchor": [
+              181.0,
+              346
+            ],
+            "sourceIndex": 8
+          },
+          "throw_release_E": {
+            "cell": [
+              362,
+              724,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              12,
+              22,
+              339,
+              321
+            ],
+            "anchor": [
+              181.0,
+              343
+            ],
+            "sourceIndex": 9
+          },
+          "tackle_E": {
+            "cell": [
+              724,
+              724,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              6,
+              71,
+              310,
+              269
+            ],
+            "anchor": [
+              181.0,
+              340
+            ],
+            "sourceIndex": 10
+          },
+          "stagger_E": {
+            "cell": [
+              1086,
+              724,
+              362,
+              362
+            ],
+            "opaqueBounds": [
+              33,
+              11,
+              293,
+              333
+            ],
+            "anchor": [
+              181.0,
+              344
+            ],
+            "sourceIndex": 11
+          }
+        }
+      },
+      "idlePixelsPerUnit": 152.3636,
+      "actionPixelsPerUnit": 118.7273,
+      "runSequences": {
+        "E": [
+          "run_E_A",
+          "run_E_B"
+        ],
+        "W": [
+          "run_W_A",
+          "run_W_B"
+        ],
+        "S": [
+          "run_S_A",
+          "run_S_B"
+        ],
+        "N": [
+          "run_N_A",
+          "run_N_B"
+        ]
+      }
+    }
+  },
+  "terrain": {
+    "file": "environment/terrain-atlas.png",
+    "imageSize": [
+      1536,
+      1024
+    ],
+    "tiles": {
+      "iron-pit": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "great-forge": [
+        512,
+        0,
+        512,
+        512
+      ],
+      "silverbough": [
+        1024,
+        0,
+        512,
+        512
+      ],
+      "boneyard": [
+        0,
+        512,
+        512,
+        512
+      ],
+      "scrapheap-bowl": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "redhorn-coliseum": [
+        1024,
+        512,
+        512,
+        512
+      ]
+    }
+  },
+  "menuArt": {
+    "keyArt": "ui/key-art.png",
+    "teamLineup": "ui/team-lineup.png"
+  },
+  "limitations": [
+    "Atlases are sparse hand-illustrated key poses, not continuous skeletal animation or full 8-direction animated runs.",
+    "Run loop uses two key poses per four cardinal directions; map diagonals to nearest cardinal with hysteresis.",
+    "Throw/tackle/stagger are right-facing poses; mirror for left-facing when necessary.",
+    "Individual character scale and pivot can be tuned after game playtesting, and texture atlas tiles are not proven seamless."
+  ],
+  "files": [
+    {
+      "path": "characters/graveyard-action.png",
+      "bytes": 1719407,
+      "sha256": "c55f5615911af58a92f1334bf9a97cc815d27a10daa88d7d1f5a901c14b4d60b",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "path": "characters/graveyard-idle.png",
+      "bytes": 1173053,
+      "sha256": "a9a444ec18d35d67d7ab35d0eae739307e7c82657da4def272cca8602e47fe9b",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "path": "characters/ironjaw-action.png",
+      "bytes": 2105055,
+      "sha256": "fbedc10c5b7ec4ece28f8ce0e5ee70a4004eac72e60d8f2972adfe4a18b7e58b",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "path": "characters/ironjaw-idle.png",
+      "bytes": 1493632,
+      "sha256": "9831b24e9af04e52f725d2083f486b6df82d8888ddcfbc080df2b50f60ec10a0",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "path": "characters/redhorn-action.png",
+      "bytes": 2272922,
+      "sha256": "9e37eb6b6bee67a9078cc960189a66c002384bf70c4187ec3ce173f617b172fe",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "path": "characters/redhorn-idle.png",
+      "bytes": 1997551,
+      "sha256": "b6d68ff849502011be046a1160bba1def70edef987a3657b4f497920b0deafbf",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "path": "characters/scrapheap-action.png",
+      "bytes": 2151784,
+      "sha256": "4614b36930404f2640e1e3de44ab0fc98c36e527895010a0185b3eae05284d4a",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "path": "characters/scrapheap-idle.png",
+      "bytes": 1587947,
+      "sha256": "f27495903d08a2ff9ab707284928e775f1c757578e4a8d2de59c627d3f042ddb",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "path": "characters/silverwind-action.png",
+      "bytes": 1763212,
+      "sha256": "66caf7637e56a33c987cc9d64cc57f6a3ea087d67c74ce7d09340efa8ea29b11",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "path": "characters/silverwind-idle.png",
+      "bytes": 1138469,
+      "sha256": "58120f23bf43d23ac91ad18ff27c07738fed53b66fb93ff2bec47d5da977dfe8",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "path": "characters/stonewall-action.png",
+      "bytes": 2558728,
+      "sha256": "34b155fe18514f52c005a8e4404841b821d58c0e89248a7739421d7ebeee1e71",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "path": "characters/stonewall-idle.png",
+      "bytes": 2076800,
+      "sha256": "29238b5e421900fe90abf668f176a0f4a9bd8cbe714d7b6740731d20835eb3b5",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "path": "environment/terrain-atlas.png",
+      "bytes": 3783558,
+      "sha256": "e46152b975bedf11226cb59a52805d1b44f83d4caa28821a3f3d40c53efd65b5",
+      "size": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "path": "ui/key-art.png",
+      "bytes": 3477368,
+      "sha256": "7c734803ac96a9bd72c361087d35c8963263e90ccf4010911c38b84ae07a1b06",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    {
+      "path": "ui/team-lineup.png",
+      "bytes": 3193013,
+      "sha256": "a240e3f4a9a708b214ebe22fcd23dc7344d44236239a11e6844f5b7018ba80a3",
+      "size": [
+        2172,
+        724
+      ]
+    }
+  ]
+}

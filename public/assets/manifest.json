@@ -230,6 +230,116 @@
       ]
     },
     {
+      "path": "illustrated/atlas.json",
+      "bytes": 55332,
+      "sha256": "0dfed5eb37c6b59bca2402160640f1b1fcc670fdc2a6a6f51198578cd4a8a111"
+    },
+    {
+      "path": "illustrated/characters/graveyard-action.png",
+      "bytes": 1719407,
+      "sha256": "c55f5615911af58a92f1334bf9a97cc815d27a10daa88d7d1f5a901c14b4d60b",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "path": "illustrated/characters/graveyard-idle.png",
+      "bytes": 1173053,
+      "sha256": "a9a444ec18d35d67d7ab35d0eae739307e7c82657da4def272cca8602e47fe9b",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "path": "illustrated/characters/ironjaw-action.png",
+      "bytes": 2105055,
+      "sha256": "fbedc10c5b7ec4ece28f8ce0e5ee70a4004eac72e60d8f2972adfe4a18b7e58b",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "path": "illustrated/characters/ironjaw-idle.png",
+      "bytes": 1493632,
+      "sha256": "9831b24e9af04e52f725d2083f486b6df82d8888ddcfbc080df2b50f60ec10a0",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "path": "illustrated/characters/redhorn-action.png",
+      "bytes": 2272922,
+      "sha256": "9e37eb6b6bee67a9078cc960189a66c002384bf70c4187ec3ce173f617b172fe",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "path": "illustrated/characters/redhorn-idle.png",
+      "bytes": 1997551,
+      "sha256": "b6d68ff849502011be046a1160bba1def70edef987a3657b4f497920b0deafbf",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "path": "illustrated/characters/scrapheap-action.png",
+      "bytes": 2151784,
+      "sha256": "4614b36930404f2640e1e3de44ab0fc98c36e527895010a0185b3eae05284d4a",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "path": "illustrated/characters/scrapheap-idle.png",
+      "bytes": 1587947,
+      "sha256": "f27495903d08a2ff9ab707284928e775f1c757578e4a8d2de59c627d3f042ddb",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "path": "illustrated/characters/silverwind-action.png",
+      "bytes": 1763212,
+      "sha256": "66caf7637e56a33c987cc9d64cc57f6a3ea087d67c74ce7d09340efa8ea29b11",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "path": "illustrated/characters/silverwind-idle.png",
+      "bytes": 1138469,
+      "sha256": "58120f23bf43d23ac91ad18ff27c07738fed53b66fb93ff2bec47d5da977dfe8",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "path": "illustrated/characters/stonewall-action.png",
+      "bytes": 2558728,
+      "sha256": "34b155fe18514f52c005a8e4404841b821d58c0e89248a7739421d7ebeee1e71",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "path": "illustrated/characters/stonewall-idle.png",
+      "bytes": 2076800,
+      "sha256": "29238b5e421900fe90abf668f176a0f4a9bd8cbe714d7b6740731d20835eb3b5",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "path": "illustrated/environment/terrain-atlas.png",
+      "bytes": 3783558,
+      "sha256": "e46152b975bedf11226cb59a52805d1b44f83d4caa28821a3f3d40c53efd65b5",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "illustrated/ui/key-art.png",
+      "bytes": 3477368,
+      "sha256": "7c734803ac96a9bd72c361087d35c8963263e90ccf4010911c38b84ae07a1b06",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "path": "illustrated/ui/team-lineup.png",
+      "bytes": 3193013,
+      "sha256": "a240e3f4a9a708b214ebe22fcd23dc7344d44236239a11e6844f5b7018ba80a3",
+      "width": 2172,
+      "height": 724
+    },
+    {
       "path": "previews/athlete-lineup.png",
       "bytes": 818175,
       "sha256": "7f2b1d0ae1545a39b03e5808f4142a94a84fa7734da28543e125d6f73cd9a7ff",

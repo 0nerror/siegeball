@@ -1,5 +1,7 @@
 # Siegeball project instructions for Claude Code
 
-Read and follow [the full implementation brief](docs/CLAUDE-PROMPT.md) before writing game code. Also read [the game design](docs/game-design.md), [asset integration documentation](docs/ASSETS.md), and [the asset manifest](public/assets/manifest.json).
+The creator approved a new, richly illustrated comic-fantasy direction and expressly rejected the previous toy-like 3D character models. Use the original illustrated characters in **actual gameplay**, not just menus.
 
-This is the existing original 0nerror/Siegeball GitHub repository. The GLB assets, portraits, emblems, title artwork and asset generators are already committed. Use these assets from `public/assets` rather than replacing them with generic or borrowed assets. Begin with the complete playable and tested exhibition vertical slice, then build out the documented milestones. Preserve existing work, commit logical milestones and push to the same repository. Do not deploy or change the arcade until authorized.
+Read [the complete prompt](docs/CLAUDE-PROMPT.md), [the approved illustrated art integration guide](docs/ILLUSTRATED-ASSETS.md), [game design](docs/game-design.md), and [atlas metadata](public/assets/illustrated/atlas.json). The eight-direction idle sprites, action key-pose atlases, cover artwork, character lineup and terrain materials are in `public/assets/illustrated/`. Build a true Three.js 3D simulation with illustrated 2.5D sprite characters. Use existing arena models only as greybox templates and improve their visual detail. The old GLB athletes and old toy portraits/title art are retained for reference, NOT for final game visuals.
+
+Develop within this existing repository. Commit/push verified milestones; prioritize a complete playable exhibition, art integration and actual playtesting before additional modes. Preserve user work, do not deploy until authorized.

@@ -50,15 +50,14 @@ Six original race-themed teams, each with original crest, uniforms, silhouettes,
 6. Redhorn Coliseum: sandstone bullring, enormous painted banners and decorative horns.
 Each arena shares fair core dimensions; hazards are announced and disableable for competitive mode. First vertical slice: Iron Pit; use an optional practice arena for learning.
 
-### Visual direction
-- Bright, saturated, hand-crafted cartoon fantasy. Not realistic, not grimdark, not pixel art.
-- Geometric 3D meshes with chunky proportions (overly large heads, gloves, boots, shoulders), distinctive body shapes, color-block uniforms and readable expressions.
-- Three.js MeshToonMaterial with nearest-filtered two/three-tone gradient textures. Outline silhouettes through expanded inverted hulls or a performant outline pass; avoid outlines on every tiny prop.
-- Art reference targets: exaggerated medieval comic-book illustrations, bold silhouettes, rich team colors, simple shapes, punchy lighting and effects. Use original visual language; don't imitate a specific proprietary game.
-- Each race's base model can start with stylized procedural primitive meshes or original commissioned/generated models; maintain a shared animation interface and compatible rig or modular joint hierarchy. Idle, run, sprint, throw, pass, tackle, dodge, catch, hit, tumble, knockout, recover, celebrate.
-- Camera: elevated broadcast-style three-quarter view, tracks ball and active athlete with damped movement and sensible framing. Avoid excessive shakes or tight cinematic zoom in live play.
-- Effects: comic impact text (WHAM!, BONK!, BONK AGAIN!), squash/stretch, speed lines, stars orbiting helmets, flying boots, confetti, impact dust and magical orb trails. Non-graphic slapstick violence, no gore. Screen shake, flashes and camera motion can be reduced or disabled.
-- HUD: score, game clock, active athlete indicator, momentum and stamina, contextual controls. Use bold readable medieval sports typography, team-color accents, no clutter obstructing play. Include team name/crest and shape cues for color-blind readability.
+### Visual direction — approved revision
+Use the original illustrated sprites and concept lineup in `public/assets/illustrated/`. Chris rejected the early toy-like GLB athletes. Visual target: richly inked muscular adult fantasy cartoon athletes, detailed battered sports armor, expressive faces and distinct silhouettes, angular painterly cel shading. **Do not use primitive 3D athlete models in the production match.** 
+- 2.5D gameplay: actual 3D world simulation, ball, arena, obstacles, camera and lighting with high-quality camera-facing illustrated character textures. Use eight-direction idle and two-phase cardinal action key sprites from the supplied atlases; see `docs/ILLUSTRATED-ASSETS.md` for exact directions, anchors, limitations and methods. 
+- Maintain a high three-quarter broadcast camera heading; damped ball/player tracking and zoom. Make feet align to shadows and floor, support proper depth occlusion. 
+- Rework original greybox arena GLBs with illustrated surface atlas, richer architecture, fan stands, flags, original crest motifs, texture details and selective toon outlines. Keep fixed fair dimensions. 
+- Dynamic particles, comic text (WHAM!, BONK!, BONK AGAIN!), slapstick reactions, squash/stretch, speed lines, stars, dust, confetti and magical orb trails. Non-graphic comedy, no gore. Camera shake, flashes and motion optional.
+- Use illustrated cover and roster in menus; no toy-style title/portrait renders. HUD score/clock, athlete indicator, momentum, stamina, contextual controls, readable typography, separate functional controls, and color-blind cues. 
+- The approved assets are still illustrations, not a complete animated game; actual visual integration, additional posing and scenery detail are implementation tasks.
 
 ### Comedy system
 Two original announcers: Pip Sprocket (hyperactive goblin) and Brann Copperbeard (unimpressed dwarf). Event-driven lines, priority queue, cooldowns, no repeating the last several lines, disable option and subtitles. Don't talk over every play. Include short punchlines for goals, misses, collisions, interceptions, knockouts, comebacks and overtime.
@@ -97,8 +96,8 @@ Use text/visual lines for the first playable; later integrate original voice rec
 - GitHub Actions should build and test on commits, publish the built output only after verified tests, and document hosting instructions. Use a separate repository when authorized. Do not change the existing arcade until explicitly requested.
 
 ### Delivery milestones
-1. Greybox vertical slice: complete 3-minute playable exhibition with original placeholder models, ball, passing, shots, tackles, teammate AI, opponents, score, clock, reset and victory screen. Test with human input, tune feel BEFORE art.
-2. Art pass: replace placeholders with modular toon athletes, arena, animation, effects and camera polish. Add two original teams and the first arena; ship a complete small game.
+1. Greybox vertical slice: complete 3-minute playable exhibition with approved illustrated athlete sprites, ball, passing, shots, tackles, teammate AI, opponents, score, clock, reset and victory screen. Test with human input, tune feel BEFORE art.
+2. Art pass: integrate illustrated sprite atlases, rich textured 3D arena, animation, effects and camera polish. Add two original teams and the first arena; ship a complete small game.
 3. Expand six teams, six arenas, momentum moves, two-half rules, commentary and accessibility. Test all interactions.
 4. Add tournament/career, local multiplayer and save migration.
 5. Player-facing credits and deployable release. Confirm no borrowed protected assets, no broken buttons, no console errors, no external tracking or monetization. Provide documentation and playable build.

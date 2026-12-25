@@ -1,4 +1,6 @@
-# Siegeball visual asset kit
+# Siegeball prototype 3D asset kit (legacy)
+
+**IMPORTANT:** The approved production character artwork is now in [ILLUSTRATED-ASSETS.md](ILLUSTRATED-ASSETS.md) and `public/assets/illustrated/`. The toy-like GLB athletes and old rendered portraits/title are retained only as legacy prototypes; do not use them in final gameplay. Arena GLBs are greybox templates requiring art polish.
 
 Original assets made for this game. See `public/assets/manifest.json` for exact paths, sizes, checksums and GLB feature counts.
 

@@ -1,0 +1,41 @@
+# Approved illustrated art pack — production direction (v2)
+
+**Chris approved this visual direction.** Use the original hand-inked, cel-shaded comic fantasy artwork in the actual playable match. Do not use the toy-like GLB athlete models as final visible characters. The old GLB assets and previews remain in the repository solely for structural prototyping/reference; they are not the requested final appearance.
+
+## Art files and runtime paths
+All paths are relative to `public/assets/illustrated/` (use Vite BASE_URL + 'assets/illustrated/...').
+- `ui/key-art.png` — illustrated action cover with dark upper-left space for the title; use real text and buttons over it.
+- `ui/team-lineup.png` — original concept lineup in order Ironjaw, Stonewall, Silverwind, Scrapheap, Redhorn, Graveyard; use also as art reference.
+- `characters/{ironjaw,stonewall,silverwind,scrapheap,redhorn,graveyard}-idle.png`: 4 columns × 2 rows, 8 full-body camera-relative views, transparent RGBA. 48 poses total.
+- `characters/{ironjaw,stonewall,silverwind,scrapheap,redhorn,graveyard}-action.png`: 4 columns × 3 rows, 12 action slots per team, 72 slots total. Two running keys for each cardinal direction, throw wind-up and release, tackle and stagger. Art remains original and unchanged.
+- `environment/terrain-atlas.png`: 3 columns × 2 rows of 512px materials — Iron Pit cracked earth / Great Forge masonry / Silverbough grass / Boneyard flagstone / Scrapheap rusted plate / Redhorn sand.
+- `atlas.json`: authoritative pixel rectangles, per-frame opaque bounds, ground anchors, base scale, run-sequence maps (including one corrected pose mapping), asset paths and checksums.
+
+## Character presentation: 2.5D, actual real-time Three.js
+The illustrated characters are genuine sprite textures, **not 3D meshes**. The ball, field, physical positions, collision, camera, goals, obstacles and arena are still real 3D gameplay. Use a fixed high three-quarter camera heading (gently pan and zoom; do not orbit freely during matches). Use a plane or THREE.Sprite representing each player, billboard upright toward the camera with apparent vertical axis consistent with camera tilt. Avoid stretching the figures or applying PBR/extra toon shading to the baked illustrated colors. Use MeshBasicMaterial/SpriteMaterial, SRGBColorSpace, toneMapped=false, alphaTest approximately 0.5, depthTest enabled and carefully manage depthWrite/alpha sorting. A cutout render queue where depth writes occur only for non-discarded opaque fragments is preferred; test overlapping players. Red/yellow fringe-looking pixels in some generator previews have near-zero alpha (<=3 out of 255); discard them at render with alphaTest. Don't use transparent colored edges when interpreting outlines. Add a soft ground-shadow/contact indicator in code; no shadow is baked into the sprite.
+
+Use the integer source cell rectangles in atlas.json, top-left origin. For example texture UV variables (TextureLoader flipY=true and texture image not inverted):
+```ts
+const [x, y, w, h] = frame.cell;
+const [W, H] = atlas.imageSize;
+const epsilon = 0.5; // avoid sampling adjacent cells
+texture.repeat.set((w - 2 * epsilon) / W, (h - 2 * epsilon) / H);
+texture.offset.set((x + epsilon) / W, 1 - (y + h - epsilon) / H);
+```
+Do NOT change the shared texture offset for every athlete; clone per sprite or use one shared sampler with per-instance UV rects. Use clamp-to-edge and no mipmaps for directly sampled atlases to prevent frame bleeding, or split atlas rectangles into independent runtime CanvasTextures (on load; cache them). The original source art must remain unmodified in the repo. Anchor each sprite at the measured bottom center `anchor` relative to the cell, use the team's `idlePixelsPerUnit` or `actionPixelsPerUnit` for consistent visible world size, and position the contact shadow exactly on the physical ground. Tune a couple of problematic pivots after visual testing. Opaque bounds identify the art inside a cell; don't automatically stretch each tightly cropped frame to the same square, which causes jitter.
+
+### Facing angles and animation
+Directions are **screen/camera-relative**, not fixed world coordinates; project the player's facing vector into camera horizontal/vertical pitch axes and quantize. Idle row-major order S, SE, E, NE, N, NW, W, SW. S faces viewer, N faces away; E to screen right and W to screen left. Maintain last meaningful facing during idle. For run, choose nearest cardinal (with angle hysteresis), alternate its two keys at ~8–12 poses/second depending on speed, apply a modest vertical bob and dust/speed streaks. Do not flip an asymmetric costume unless the mapping explicitly requires it. The minotaur west run sequence intentionally uses a mirrored east key because one generated pose intended for west points right; atlas.json specifies it. Animation is sparse illustrated keys—not a 60-frame continuous animation or motion-captured rig; accept modestly stylized arcade flipbook motion and polish with procedural lean/settle/squash. Use right-facing throw windup/release and shoulder tackle with mirrored versions when going left; for front/rear actions favor facing-aware idle plus pose/effects to maintain readable orientation. Use stagger pose then comedic stars, squash/drop and recovery. Art does not encode precise gameplay physics; independent fixed-step rules remain authoritative. Add camera-relative arrows and a readable ball/carrier indicator. Test actual matches at typical desktop viewport, sprite sizes should hold visible detail (roughly 90–160 pixels tall).
+
+## Arena and environment
+The GLB arenas in `public/assets/arenas/` are *greybox spatial templates*, not polished art. Preserve playable 30×42 dimensions, gate locations and sightlines. Upgrade them using the supplied illustrated texture atlas. Sample each exact 512×512 cell using a separately cached THREE.CanvasTexture per surface or atlas-aware UV sampling; avoid RepeatWrapping on the entire atlas. Tiles may need thoughtful UV scaling because generator tiles are not certified seamless. Apply stone/wood/metal materials with detail near field walls, banners, sculpted/tessellated silhouette details, decorative flags and substantial spectator stands; use stylized shadows/lighting and ink outlines on architecture for the same visual language as characters, not plain cubes with solid colors. Build decorative original crowd silhouettes and banners from team motifs; optional low-poly crowd model is background-only, never final athletes. Use atmospheric layering, crowd depth, camera framing, warm light and high-contrast line markings. Do not sacrifice play readability. The original cover and lineup are the art target; final runtime stadium needs actual polish, not a static image pretending to be a 3D world.
+
+The magical orb GLB and crate GLB are simple functional props; enhance with illustrated/cel-shaded colors, glow, particles and silhouettes to fit key art. UI portraits can use front idle cell through crop masks and team crest motifs; original toy portraits/title images must not be used. Old crest badges may be used temporarily if styled consistently, but prefer the crest art on illustrated jerseys and distinctive custom text colors when creating UI.
+
+## Acceptance requirements
+- The match actually renders the **approved illustrated athletes** and uses distinct artwork for running/actions; not just displaying the lineup on a menu with toy characters elsewhere.
+- No sprite-sheet grid or neighbor cell bleeding on action; no white boxes, red fringe, opaque backgrounds or visible pivot jitter.
+- Maintain scale differences: dwarf/goblin short; minotaur/orc large; elf and undead tall and slender.
+- Real 3D field, ball, collision, goals and AI; clear feet placement and foreground/background depth.
+- Use original illustrated artwork, title and materials; strive for rich, rowdy comic book visual quality. Distinguish an improved art asset from an illustrative cover: cover is not claimed as real gameplay.
+- Surface limitations honestly: limited animation keys, cardinal run approximations, one corrected direction, and prototype props/stadium geometry requiring gameplay polish. No completed game code or tested in-game render was included in the art kit.
