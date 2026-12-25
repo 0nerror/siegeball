@@ -146,8 +146,8 @@ export async function terrainTile(name: string): Promise<HTMLCanvasElement> {
 
 /** Head-and-shoulders crop of the front idle pose, as a data URL for UI portraits. */
 const portraits = new Map<string, Promise<string>>();
-export function portrait(id: TeamId, size = 160): Promise<string> {
-  const key = `${id}:${size}`;
+export function portrait(id: TeamId, size = 160, zoom = 1): Promise<string> {
+  const key = `${id}:${size}:${zoom}`;
   let p = portraits.get(key);
   if (!p) {
     p = (async () => {
@@ -155,7 +155,7 @@ export function portrait(id: TeamId, size = 160): Promise<string> {
       const im = await loadImage(illustrated(t.idle.file));
       const f = t.idle.frames.SE!;
       const [bx, by, bw, bh] = f.opaqueBounds;
-      const s = id === 'scrapheap' || id === 'stonewall' ? bh * 0.6 : bh * 0.45;
+      const s = (id === 'scrapheap' || id === 'stonewall' ? bh * 0.6 : bh * 0.45) / zoom;
       const c = document.createElement('canvas');
       c.width = c.height = size;
       const g = c.getContext('2d')!;

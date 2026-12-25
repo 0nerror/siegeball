@@ -83,7 +83,8 @@ export class Hud {
   }
 
   /** Short announcement under the scoreboard. */
-  flash(title: string, detail = '', seconds = 2.4) {
+  flash(title: string, detail = '', seconds = 2.4, low = false) {
+    toggle(this.flashEl, 'low', low);
     this.flashEl.replaceChildren(h('b', null, title), detail ? h('span', null, detail) : '');
     this.flashEl.classList.remove('on'); void this.flashEl.offsetWidth; this.flashEl.classList.add('on');
     this.flashT = seconds;
@@ -103,7 +104,7 @@ export class Hud {
     const n = (id: number) => this.m.athletes[id]?.def.name ?? '';
     if (e.type === 'goal') {
       const own = e.own ? 'own goal' : `${e.points} points`;
-      this.flash(e.who >= 0 ? n(e.who) : this.m.cfg.teams[e.side].name, own + (e.assist >= 0 ? `, assist ${n(e.assist)}` : ''), 3);
+      this.flash(e.who >= 0 ? n(e.who) : this.m.cfg.teams[e.side].name, own + (e.assist >= 0 ? `, assist ${n(e.assist)}` : ''), 3, true); // below, clear of the big GOAL burst
     } else if (e.type === 'clock') this.flash(`${e.left} seconds left`, '', 1.8);
     else if (e.type === 'whistle' && e.kind === 'overtime') this.flash('Overtime', 'Next goal wins', 3);
     else if (e.type === 'momentum' && this.m.cfg.humans[e.side]) this.flash(`${this.m.cfg.teams[e.side].special.name} ready`, `Press ${this.input.prompt('special', this.devices[e.side] ?? 'auto')}`, 2.2);
