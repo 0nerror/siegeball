@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
 ART = ROOT / 'public/assets/illustrated/animation-parts/redhorn'
-OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'public/assets/illustrated/animation-trial/redhorn'
+OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'public/assets/illustrated/animation-jointed/redhorn'
 CELL, ANCHOR, PPU, MS, K = (480, 384), (240, 371), 103.03, 95, 2
 W, H = CELL[0] * K, CELL[1] * K
 
@@ -153,7 +153,7 @@ def main():
         ys, xs = np.where(np.asarray(small)[..., 3] > 24)
         frames.append({'cell': [*at, *CELL], 'anchor': list(ANCHOR), 'opaqueBounds': [int(xs.min()), int(ys.min()), int(np.ptp(xs)) + 1, int(np.ptp(ys)) + 1], 'sourceIndex': f, 'durationMs': MS, **({'events': ['step']} if f % 4 == 0 else {})})
     out.save(OUT / 'run-e-jointed.webp', quality=92, alpha_quality=100, method=6)
-    (OUT / 'atlas.json').write_text(json.dumps({'version': 1, 'status': 'trial-awaiting-approval', 'kind': 'baked-jointed-run', 'team': 'redhorn', 'pixelsPerUnit': PPU, 'defaultFrameDurationMs': MS, 'source': 'animation-parts/redhorn, baked by scripts/bake-jointed.py',
+    (OUT / 'atlas.json').write_text(json.dumps({'version': 1, 'status': 'approved', 'kind': 'baked-jointed-run', 'team': 'redhorn', 'pixelsPerUnit': PPU, 'defaultFrameDurationMs': MS, 'source': 'animation-parts/redhorn, baked by scripts/bake-jointed.py',
         'clips': {'E': {'file': 'run-e-jointed.webp', 'imageSize': list(out.size), 'grid': [4, 2], 'loop': True, 'frames': frames}}}, indent=2) + '\n')
     return frames
 

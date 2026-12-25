@@ -102,14 +102,16 @@ describe('animation packs on disk', () => {
       if (act === 'tackle') expect(c.frames[4]!.events).toContain('contact');
     }
   });
-  it('keeps art on trial out of the game, and ready to swap in', () => {
+  it('keeps art on trial out of the game', () => {
     const live = new Set(packs.map(({ p }) => p.folder));
     for (const p of Object.values(TRIAL_PACKS).flat()) {
       expect(live.has(p!.folder)).toBe(false);
-      for (const c of Object.values(JSON.parse(readFileSync(new URL(`${p!.folder}/atlas.json`, root), 'utf8')).clips) as { file: string; frames: { events?: string[] }[] }[]) {
-        expect(existsSync(new URL(`${p!.folder}/${c.file}`, root))).toBe(true);
-        expect(c.frames.map((f) => !!f.events?.includes('step'))).toEqual([true, false, false, false, true, false, false, false]);
-      }
+      expect(existsSync(new URL(`${p!.folder}/atlas.json`, root))).toBe(true);
     }
+  });
+  it('runs Redhorn to the right on the eight jointed poses alone', () => {
+    const runs = packs.filter(({ team, p, clips }) => team === 'redhorn' && p.action === 'run' && clips.E && !p.skip?.E);
+    expect(runs.map(({ p }) => p.folder)).toEqual(['animation-jointed/redhorn']);
+    expect(runs[0]!.clips.E!.frames.map((f) => !!f.events?.includes('step'))).toEqual([true, false, false, false, true, false, false, false]);
   });
 });

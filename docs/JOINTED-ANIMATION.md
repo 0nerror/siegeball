@@ -1,10 +1,10 @@
 # Jointed animation: Redhorn pilot result
 
-**The method works, and it suits side-on runs for every team.** Redhorn now has an eight-pose run facing right (E), baked from ten painted parts. It moves better than the current run, but its single poses are less powerful. **The live game still uses the old run** until Chris approves the new one.
+**The method works, and it suits side-on runs for every team.** Redhorn now has an eight-pose run facing right (E), baked from ten painted parts. It moves better than the current run, but its single poses are less powerful. **Chris approved it, and the game now uses it.** The old drawings are kept.
 
 ## See it
 
-At match speed. The left shows the run in the game now, the right shows the trial:
+At match speed. The left shows the old run, the right shows the jointed run. (The labels in these films were made before approval.)
 
 ![Both runs at match speed](images/redhorn-jointed-loop.webp)
 
@@ -22,7 +22,7 @@ All frames, with the current four at the bottom:
 
 ## Comparison
 
-| | In the game now | Jointed trial |
+| | Old run | Jointed run |
 |---|---|---|
 | Legs | Same leg leads both steps | **Alternate properly** |
 | Poses in a cycle | 4 | **8** |
@@ -78,17 +78,20 @@ These are judgements from the current art. Only Redhorn has been tested.
 
 Keep the scale, the spacing, the clean edges and the joint list exactly as they were. Those were all correct.
 
-## If Chris approves
+## Next steps
 
-1. Move the sheet from `animation-trial` into Redhorn's live pack, and replace the four E drawings.
-2. Mirror it for W, where only two of the four drawings are shown today.
-3. Order parts for one more team, ideally Graveyard.
+1. **Done:** the sheet is in the game, in `animation-jointed/redhorn`.
+2. **Needs Chris's approval:** mirror it for W, where only two of the four drawings are shown today.
+3. **Needs Chris's approval:** order parts for one more team, ideally Graveyard.
+
+**To go back to the old run,** open `src/data/animations.ts` and delete two lines under `redhorn`: the `skip` line and the `animation-jointed/redhorn` line.
 
 ## Using the tools
 
 - `python3 scripts/bake-jointed.py` rebuilds the sheet in about 8 seconds. Poses, sizes and lean are tables near the middle of the file. It needs Python with Pillow and NumPy.
-- `npm run dev`, then open `anim.html?team=redhorn&trial` for the viewer, or `dev.html?home=redhorn&trial` for a match.
-- The parts and the trial sheet are left out of the published game.
+- `npm run dev`, then open `anim.html?team=redhorn` for the viewer, or `dev.html?home=redhorn` for a match.
+- To test new art before approval, list it under `TRIAL_PACKS` in `src/data/animations.ts` and add `&trial` to either address.
+- Loose parts and trial art are left out of the published game.
 
 ## Why bake instead of animating live?
 
