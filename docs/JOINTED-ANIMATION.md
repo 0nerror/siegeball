@@ -26,7 +26,7 @@ The test is an experiment only. The game does not use it. To repeat it, run `scr
 | Changes to the game | None | New rig loader, poser and part renderer |
 | Outline, shadow, hit flash, afterimages | Work as they do now | Must first combine the parts into one picture per player, every frame |
 | Speed | Same as now | About 10 more off-screen drawings a frame, on top of roughly 100 draw calls |
-| Graphics memory | About 6–8 MB for each eight-frame direction | Lower for each direction, plus about 10 MB for the combined pictures |
+| Graphics memory | About 4–8 MB for each eight-frame direction | Lower for each direction, plus about 10 MB for the combined pictures |
 | Smoothness | 8 frames, or 12 if wanted | Perfectly smooth, but can look like a paper puppet beside hand-drawn frames |
 | Risk | Low | Medium |
 
@@ -67,7 +67,7 @@ Ironjaw and Scrapheap need separate parts for left and right, because of their a
 
 ## Suggested plan
 
-1. ChatGPT paints the Redhorn E parts sheet: 11 parts, plus the guide picture.
+1. ChatGPT paints the Redhorn E parts sheet: 10 parts, plus the guide picture.
 2. I build the baking tool, pose the eight frames, and test them in matches beside the current run.
 3. If you like it, repeat for the other teams' E, then NE and SE, mirroring where possible.
 

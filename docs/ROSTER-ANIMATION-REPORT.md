@@ -19,7 +19,7 @@ Rules, computer players, balance and sound are untouched.
 
 - **Redhorn SE plays 4 5 6 7 0 1 2 3.** It was drawn left foot first, while the front run starts on the right. Starting halfway keeps the same foot down through a turn. SW needed no change.
 - **Redhorn SE and SW cover 6 m a stride**, against 5.2 m in other directions, because the drawn feet reach further.
-- **Ironjaw's hands were measured again** for the two new fists. The largest average gap between stone and fist fell from 0.15 m to 0.12 m.
+- **Ironjaw's hands were measured again** for the two new fists. The stone stays within about 0.12 m of the fist, on average, as each pose ends.
 - All 63 left-facing tackles that used the new art in the latest check hit on the drawn impact.
 
 Small things left in this art, none of which hold it back:
