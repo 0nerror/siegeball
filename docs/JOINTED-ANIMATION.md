@@ -1,7 +1,36 @@
 # Jointed animation
 
+- [Stonewall, Scrapheap, Ironjaw and Silverwind](#the-last-four-teams): built, **waiting for approval**
 - [Graveyard](#graveyard): approved and in the game
 - [Redhorn](#redhorn-pilot-result): approved and in the game
+
+## The last four teams
+
+**All four work, and none needs repainting.** The parts are described in [ROSTER-JOINTED-PARTS.md](ROSTER-JOINTED-PARTS.md). The game still shows the current runs until Chris approves these.
+
+Current and new, at match speed:
+
+![Stonewall](images/stonewall-jointed-loop.webp)
+![Scrapheap](images/scrapheap-jointed-loop.webp)
+![Ironjaw](images/ironjaw-jointed-loop.webp)
+![Silverwind](images/silverwind-jointed-loop.webp)
+
+The same moments of the same matches: [Stonewall](images/stonewall-jointed-match.webp), [Scrapheap](images/scrapheap-jointed-match.webp), [Ironjaw](images/ironjaw-jointed-match.webp), [Silverwind](images/silverwind-jointed-match.webp).
+
+| | Poses shown now, right / left | New | Left run |
+|---|---|---|---|
+| Stonewall | 4 / 4 | 8 / 8 | Mirrored |
+| Scrapheap | 4 / 2 | 8 / 8 | Its own, so the spring bracer and knee pad stay on his right |
+| Ironjaw | 4 of 8 / 4 of 8 | 8 / 8 | Its own, so the spiked pad stays on his right shoulder |
+| Silverwind | 4 / 4 | 8 / 8 | Mirrored |
+
+Legs now alternate properly on every team. For each team, 150 seconds of a match played with the current run and with the new one had identical scores and movement, and the stride never restarted in about 1,400 to 1,600 turns.
+
+**Adjusted in the bake:** colours lifted up to 11% a channel to match the current art; Ironjaw drawn 11% larger, with a wider chest and thicker limbs; Stonewall's chest and legs thickened; joint ends narrowed and faded; skirts made to hang while the body leans.
+
+**Still imperfect:** heads bob more than in the current drawings, by 4 to 6% of their height. Stonewall and Scrapheap take shorter, more upright strides than their old lunges. Silverwind's boots are plainer. When Ironjaw runs left, his far shoulder pad shows only as spikes under the chin.
+
+Rebuild with `python3 scripts/bake-roster.py [team]`. Each team has a block of settings at the top. To see them, run `npm run dev`, then open `anim.html?team=ironjaw&trial` or `dev.html?home=ironjaw&trial`.
 
 ## Graveyard
 

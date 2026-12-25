@@ -95,4 +95,11 @@ export const ANIMATION_PACKS: Partial<Record<TeamId, AnimationPack[]>> = {
  * Art waiting for approval. The game never loads these; only the developer pages do, with ?trial in the address
  * (anim.html and dev.html). Clips here replace the ones above. See docs/JOINTED-ANIMATION.md.
  */
-export const TRIAL_PACKS: Partial<Record<TeamId, AnimationPack[]>> = {};
+// Baked by scripts/bake-roster.py. The feet are posed for exactly these strides.
+export const TRIAL_PACKS: Partial<Record<TeamId, AnimationPack[]>> = {
+  stonewall: [{ folder: 'animation-jointed/stonewall', action: 'run', stride: 3.5, flip: true }],
+  silverwind: [{ folder: 'animation-jointed/silverwind', action: 'run', stride: 5, flip: true }],
+  // Different gear on each side, so left and right are baked separately and never mirrored.
+  scrapheap: [{ folder: 'animation-jointed/scrapheap', action: 'run', stride: 3.3, maxRate: 3, oneSided: true }],
+  ironjaw: [{ folder: 'animation-jointed/ironjaw', action: 'run', stride: 4.8, oneSided: true }],
+};

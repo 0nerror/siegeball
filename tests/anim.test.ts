@@ -109,6 +109,13 @@ describe('animation packs on disk', () => {
       expect(existsSync(new URL(`${p!.folder}/atlas.json`, root))).toBe(true);
     }
   });
+  it('gives lopsided teams their own left run, never a mirrored one', () => {
+    for (const id of ['scrapheap', 'ironjaw'] as const) {
+      const p = [...ANIMATION_PACKS[id]!, ...(TRIAL_PACKS[id] ?? [])].find((q) => q.folder === `animation-jointed/${id}`)!;
+      const { clips } = JSON.parse(readFileSync(new URL(`${p.folder}/atlas.json`, root), 'utf8')) as { clips: Record<string, { frames: unknown[] }> };
+      expect([p.flip, p.oneSided, clips.E!.frames.length, clips.W!.frames.length]).toEqual([undefined, true, 8, 8]);
+    }
+  });
   it.each(['redhorn', 'graveyard'] as const)('runs %s to the right on the eight jointed poses alone', (id) => {
     const runs = packs.filter(({ team, p, clips }) => team === id && p.action === 'run' && clips.E && !p.skip?.E);
     expect(runs.map(({ p }) => p.folder)).toEqual([`animation-jointed/${id}`]);
