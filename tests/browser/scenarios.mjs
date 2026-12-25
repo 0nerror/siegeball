@@ -56,6 +56,25 @@ export const scenarios = {
     log('two wards, one gate, one breach, all thrown with the keyboard');
   },
 
+  /** Every team's drawn motion reaches a real match, and the match survives without it. */
+  async art({ page: p, url, ctx, shot, log }) {
+    const start = async (home, away) => {
+      await open(p, url); await press(p, 'Enter'); await p.waitForSelector('.picker');
+      for (const i of [home, away]) { await p.locator('.slice').nth(i).focus(); await press(p, 'Enter'); await frames(p); }
+      await p.waitForSelector('.setup');
+      await p.getByRole('button', { name: 'Kick off' }).click(); await inMatch(p); await fast(p, 6, 'm.phase==="play"'); await frames(p, 6);
+    };
+    const drawn = () => p.evaluate(() => { const { view, match } = siegeball.debug; return [0, 5].map((i) => { const s = view.athletes[i].sprites.anims; return [match.cfg.teams[i ? 1 : 0].id, ['run', 'windup', 'throw', 'tackle'].filter((a) => s.has(a, 'E')).length]; }); });
+    const seen = {};
+    for (const [h, a] of [[0, 1], [2, 3], [4, 5]]) { await start(h, a); for (const [t, n] of await drawn()) seen[t] = n; await shot(`${h}${a}`); }
+    assert.equal(Object.keys(seen).length, 6); assert.ok(Object.values(seen).every((n) => n === 4), JSON.stringify(seen));
+    p.removeAllListeners('console'); p.removeAllListeners('response'); // the failures below are ours
+    await ctx.route('**/animation-*/**', (r) => r.abort());
+    await start(0, 4); assert.deepEqual((await drawn()).map((x) => x[1]), [0, 0]);
+    await fast(p, 20); await frames(p, 4); assert.ok((await state(p)).now > 10); await ctx.unroute('**/animation-*/**');
+    log('six teams with drawn run, throw and tackle; plays on with key poses when they fail to load');
+  },
+
   /** The original rules still play through, with the gate mouths always open and no wards. */
   async classic({ page: p, url, shot, log }) {
     await open(p, url); await press(p, 'Enter'); await p.waitForSelector('.picker');

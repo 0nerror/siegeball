@@ -68,7 +68,7 @@ The approved direction is richly illustrated 2.5D characters in fully 3D Three.j
 | `npm test` | Unit tests: rules, AI, saves, modes, commentary, input |
 | `npm run build` | Type-check and production build into `dist/` |
 | `npm run preview` | Serve that build locally |
-| `npm run test:browser` | Twelve play-through scenarios against `dist/` in Chromium. Needs Playwright, see the top of `tests/browser/run.mjs` |
+| `npm run test:browser` | Thirteen play-through scenarios against `dist/` in Chromium. Needs Playwright, see the top of `tests/browser/run.mjs` |
 
 GitHub Actions runs all of these on every push. How the code is organised and why: [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md).
 
@@ -82,7 +82,7 @@ The game is published at **https://0nerror.github.io/siegeball/**. To put a new 
 
 - **Sounds still to record.** Horns, spells, hazards, clock, gate and music. The list is in [docs/AUDIO.md](docs/AUDIO.md).
 - **No touch controls.** Phones and tablets need a gamepad.
-- Only the Ironjaw Raiders have a drawn run cycle, and parts of it need redrawing. Everything else still uses key poses helped by squash and tilt. What to draw next: [docs/V2-REPORT.md](docs/V2-REPORT.md).
+- All six teams have drawn runs, throws and tackles. Falls, staggers, catches, celebrations and signature moves still use key poses helped by squash and tilt. What to draw next: [docs/ROSTER-ANIMATION-REPORT.md](docs/ROSTER-ANIMATION-REPORT.md).
 - No licence has been chosen for the code or artwork. That is the owner's decision.
 
 ## Project documents

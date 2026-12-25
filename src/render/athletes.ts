@@ -3,7 +3,8 @@ import * as THREE from 'three';
 import { angleDelta, clamp, lerp } from '../sim/math';
 import type { Match } from '../sim/match';
 import type { Athlete } from '../sim/types';
-import { Animator, DIRS, type Action, type ClipFrame, type Dir } from './anim';
+import { TACKLE } from '../sim/constants';
+import { Animator, tackleStages, DIRS, type Action, type ClipFrame, type Dir } from './anim';
 import type { Frame, TeamSprites } from './atlas';
 
 const VERT = /* glsl */ `
@@ -101,6 +102,7 @@ export class AthleteView {
   private readonly shadowMat: THREE.ShaderMaterial;
   private dir8 = 0;
   private held = 1;
+  private lunged = false;
   private card: Dir = 'S';
   private side: 1 | -1 = 1;
   /** A short extra gesture (such as a catch) that plays only when a team has art for it. */
@@ -115,6 +117,9 @@ export class AthleteView {
   /** Set each frame for effects and UI. */
   readonly world = new THREE.Vector3();
   height: number;
+  /** Where the drawn throwing hand is right now, if this frame has one. */
+  hand: THREE.Vector3 | null = null;
+  private readonly handAt = new THREE.Vector3();
   private frame: Frame;
 
   constructor(readonly a: Athlete, private sprites: TeamSprites, scene: THREE.Object3D, tint: [number, number, number]) {
@@ -177,6 +182,15 @@ export class AthleteView {
     /** Play an action pinned to the rules' own timer. True when it is drawn motion that needs no help. */
     const pose = (act: Action, progress = done) => { const r = find(act); show(A.sync(r, progress), r.mirror); return r.clip.authored; };
 
+    /** A tackle in the rules' three stages, so the drawn impact lands on the real one. */
+    const tackle = (stage: 'windup' | 'lunge' | 'hit', k: number) => {
+      const r = find('tackle'), s = tackleStages(r.clip);
+      return pose('tackle', stage === 'windup' ? k * s.windup * 0.999 : stage === 'lunge' ? lerp(s.windup, s.lunge - 0.001, k) : lerp(s.hit, 1, k));
+    };
+    /** Side-on tackle art makes no sense for a lunge straight up or down the screen. */
+    const across = Math.abs(right) >= 0.35 || S.anims.has('tackle', dir);
+    this.hand = null;
+    if (a.state === 'lunge') this.lunged = true; else if (a.state !== 'recover') this.lunged = false;
     if (this.gesture && (a.state !== 'move' || A.finished)) this.gesture = null;
     switch (a.state) {
       case 'move':
@@ -199,13 +213,18 @@ export class AthleteView {
         }
         break;
       case 'charge':
-        if (pose('windup', a.charge)) break;
+        if (pose('windup', a.charge)) {
+          const r = find('windup'), p = r.clip.hand?.[A.index];
+          // Screen right is world -z; a touch toward the camera so the stone sits in front of the fist.
+          if (p) this.hand = this.handAt.set(x + 0.3, y + (p[1] + 0.16) * this.scale, z - p[0] * (r.mirror ? -1 : 1) * this.scale);
+          break;
+        }
         sx = 1 + a.charge * 0.05; sy = 1 - a.charge * 0.07;
         lean = -this.side * a.charge * 0.12;
         lift += a.charge > 0.98 ? Math.sin(time * 70) * 0.02 : 0;
         break;
       case 'cast':
-        if (a.special === 'stampede') { if (!pose(S.anims.has('special', dir) ? 'special' : 'tackle', done * 0.3)) { sy = 0.92 - Math.sin(a.t * 40) * 0.02; lean = -this.side * 0.12; } }
+        if (a.special === 'stampede') { if (!(S.anims.has('special', dir) ? pose('special') : tackle('windup', done))) { sy = 0.92 - Math.sin(a.t * 40) * 0.02; lean = -this.side * 0.12; } }
         else if (!pose('special')) { sy = 1.05 + Math.sin(a.t * 30) * 0.03; }
         break;
       case 'throw':
@@ -213,19 +232,25 @@ export class AthleteView {
         break;
       // One tackle, three stages of the rules: a drawn clip runs wind-up, contact and recovery in thirds.
       case 'windup':
-        if (!pose('tackle', done * 0.3)) { sx = 1.08; sy = 0.88; lean = -this.side * 0.14; }
+        // The rules leave this stage untimed on the athlete, so measure it here.
+        if (!across && find('run').clip.authored) { const r = find('run'); show(A.travel(r, (speed * dt) / this.scale, dt), r.mirror); break; }
+        if (!tackle('windup', clamp(a.t / TACKLE.windup, 0, 1))) { sx = 1.08; sy = 0.88; lean = -this.side * 0.14; }
         break;
       case 'lunge':
       case 'rush': {
-        const drawn = Math.abs(right) < 0.35 && !S.anims.has('tackle', dir);
+        // A stampede is a gallop: with a drawn run, run.
+        if (a.state === 'rush' && find('run').clip.authored) { const r = find('run'); show(A.travel(r, (speed * dt) / this.scale, dt), r.mirror); break; }
+        const drawn = !across;
         if (drawn) { const r = find('run'); show(A.tick(r, dt, r.clip.authored ? 1.6 : 1.5), r.mirror); if (!r.clip.authored) { sx = 1.08; sy = 0.92; } }
-        else if (pose('tackle', 0.3 + done * 0.35)) break;
+        else if (tackle('lunge', done)) break;
         sx *= 1.1; lean = this.side * 0.16;
         if (a.state === 'rush') lift += Math.abs(Math.sin(time * 26)) * 0.16;
         break;
       }
       case 'recover':
-        if (!pose('tackle', 0.65 + done * 0.35)) { sy = 0.94; lean = this.side * (0.1 + Math.sin(a.t * 18) * 0.08); }
+        if (!across && this.lunged && find('run').clip.authored) { show(A.sync(find('idle'), 0), false); sy = 0.94; break; }
+        // Landing or shaking off a spell also ends here: skip the drawn impact, there was none.
+        if (!tackle('hit', this.lunged ? done : 0.3 + done * 0.7)) { sy = 0.94; lean = this.side * (0.1 + Math.sin(a.t * 18) * 0.08); }
         break;
       case 'leap':
         if (!pose('leap', clamp(a.t / 0.85, 0, 1))) { sy = 1.07; sx = 0.96; }

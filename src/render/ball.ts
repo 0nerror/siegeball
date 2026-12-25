@@ -100,9 +100,15 @@ export class BallView {
     if (r) this.spin.add(new THREE.Mesh(r, new THREE.MeshBasicMaterial({ color: 0xffe9a0, toneMapped: false })));
   }
 
-  update(m: Match, alpha: number, dt: number, time: number, cam: THREE.Camera) {
+  /** Drawn position minus the rules' position. Only ever visual: eases to the thrower's hand and back. */
+  private readonly off = new THREE.Vector3();
+
+  update(m: Match, alpha: number, dt: number, time: number, cam: THREE.Camera, hand: THREE.Vector3 | null = null) {
     const b = m.ball, w = this.world;
     w.set(lerp(b.prev.x, b.pos.x, alpha), lerp(b.prev.y, b.pos.y, alpha), lerp(b.prev.z, b.pos.z, alpha));
+    const k0 = Math.min(1, dt * (b.holder >= 0 ? 22 : 14));
+    if (hand) this.off.lerp(new THREE.Vector3().subVectors(hand, w), k0); else this.off.multiplyScalar(1 - k0);
+    w.add(this.off);
     // A phase reset teleports the stone; do not draw a streak across the pitch.
     if (this.pts[0] && this.pts[0].distanceTo(w) > 5) this.pts.length = 0;
     this.group.position.copy(w);

@@ -166,7 +166,7 @@ export class GameView {
       if (tick) this.trails(v);
     }
 
-    this.ball.update(m, alpha, dt, t, this.camera);
+    this.ball.update(m, alpha, dt, t, this.camera, m.ball.holder >= 0 ? this.athletes[m.ball.holder]!.hand : null);
     for (const s of [0, 1] as Side[]) {
       const id = m.controlled[s], on = !!m.humans[s] && id >= 0 && m.phase !== 'finished';
       const ring = this.rings[s]!, arrow = this.arrows[s]!;

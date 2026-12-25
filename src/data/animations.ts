@@ -20,7 +20,16 @@ export interface AnimationPack {
   skip?: Partial<Record<Dir, string>>;
   /** Directions that should play only some of their frames, in this order. */
   only?: Partial<Record<Dir, number[]>>;
+  /** Lopsided costume: never flip these drawings for the opposite heading. */
+  oneSided?: boolean;
+  /** Quickest a full cycle may be played, in cycles per second. Small legs may go faster. */
+  maxRate?: number;
+  /** Throwing hand on each wind-up frame: world units ahead of and above the feet. Only moves the drawn stone. */
+  hands?: [number, number][];
 }
+
+/** Throw and tackle sheets share one layout; only the hands and symmetry differ. */
+const actions = (team: TeamId, hands: [number, number][], oneSided = false): AnimationPack => ({ folder: `animation-actions/${team}`, action: 'throw', hands, oneSided });
 
 export const ANIMATION_PACKS: Partial<Record<TeamId, AnimationPack[]>> = {
   ironjaw: [{
@@ -29,5 +38,23 @@ export const ANIMATION_PACKS: Partial<Record<TeamId, AnimationPack[]>> = {
     // motion. Both halves lead with the same leg anyway, so play the half that agrees with itself until the
     // sheets are redrawn. See docs/V2-REPORT.md. The viewer (anim.html) can still show every frame.
     only: { E: [0, 1, 2, 3], W: [4, 5, 6, 7] },
-  }],
+  }, actions('ironjaw', [[-0.3, 1.23], [-0.49, 1.74], [-0.68, 2.22], [-0.68, 2.69]], true)],
+  // Side-on and diagonal runs have four poses. Strides sit a little under what the drawn feet cover, which keeps
+  // the poses from holding long enough to look like a slideshow. See docs/ROSTER-ANIMATION-REPORT.md.
+  stonewall: [{ folder: 'animation-roster/stonewall', action: 'run', stride: 3.7 },
+    actions('stonewall', [[-0.19, 1.14], [-0.59, 1.5], [-0.64, 1.88], [-0.66, 2]])],
+  silverwind: [{ folder: 'animation-roster/silverwind', action: 'run', stride: 4.5 },
+    actions('silverwind', [[0.09, 1.57], [-0.53, 1.78], [-0.56, 2.39], [-0.82, 2.56]])],
+  scrapheap: [{
+    folder: 'animation-roster/scrapheap', action: 'run', stride: 3.3, maxRate: 3,
+    // The spring bracer jumps to the wrong arm on the other frames of these three.
+    only: { NE: [2, 3], W: [0, 1], SW: [0, 1] },
+  }, actions('scrapheap', [[-0.08, 0.84], [-0.63, 0.99], [-0.41, 1.43], [-0.49, 1.68]], true)],
+  redhorn: [{
+    folder: 'animation-roster/redhorn', action: 'run', stride: 5.2,
+    // Chest faces us on 0 and 1, away on 2 and 3.
+    only: { W: [0, 1] },
+  }, actions('redhorn', [[-0.09, 1.72], [-0.39, 2.22], [-0.77, 2.71], [-0.47, 3.13]])],
+  graveyard: [{ folder: 'animation-roster/graveyard', action: 'run', stride: 5 },
+    actions('graveyard', [[0.15, 1.8], [-0.67, 1.85], [-0.65, 2.49], [-0.51, 2.64]])],
 };
