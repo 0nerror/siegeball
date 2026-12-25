@@ -22,6 +22,8 @@ export interface AnimationPack {
   only?: Partial<Record<Dir, number[]>>;
   /** Frames drawn too small or large: [size, sheet pixels to lower the figure by]. */
   fit?: Partial<Record<Dir, Record<number, [number, number]>>>;
+  /** Also play each cycle mirrored for the opposite heading, half a cycle later so the same foot leads both ways. */
+  flip?: boolean;
   /** Lopsided costume: never flip these drawings for the opposite heading. */
   oneSided?: boolean;
   /** Quickest a full cycle may be played, in cycles per second. Small legs may go faster. */
@@ -71,13 +73,13 @@ export const ANIMATION_PACKS: Partial<Record<TeamId, AnimationPack[]>> = {
     folder: 'animation-roster/redhorn', action: 'run', stride: 5.2,
     // The first true eight-frame diagonals. Their drawn feet cover more ground than the four-pose sheets.
     strides: { SE: 6, SW: 6 },
-    skip: { E: 'Replaced by the jointed run below. To go back, remove this line and that pack.' },
-    // Chest faces us on 0 and 1, away on 2 and 3.
+    skip: { E: 'Replaced by the jointed run below. To go back, remove this line and that pack.', W: 'The same run, mirrored.' },
     // SE is drawn left foot first; start on the right, as S does, so a turn between them keeps its feet.
+    // If W is ever shown again, use [0, 1] only: the chest turns away on 2 and 3.
     only: { W: [0, 1], S: SWAP_HEEL, N: SWAP_REAR, SE: [4, 5, 6, 7, 0, 1, 2, 3] },
   },
   // Baked by scripts/bake-jointed.py. The feet are posed for exactly this stride. See docs/JOINTED-ANIMATION.md.
-  { folder: 'animation-jointed/redhorn', action: 'run', stride: 5.2 },
+  { folder: 'animation-jointed/redhorn', action: 'run', stride: 5.2, flip: true },
   actions('redhorn', [[-0.09, 1.72], [-0.39, 2.22], [-0.77, 2.71], [-0.47, 3.13]])],
   graveyard: [{ folder: 'animation-roster/graveyard', action: 'run', stride: 5, only: { S: [0, 1, 6, 7, 4, 5, 3, 2] } },
     actions('graveyard', [[0.15, 1.8], [-0.67, 1.85], [-0.65, 2.49], [-0.51, 2.64]])],

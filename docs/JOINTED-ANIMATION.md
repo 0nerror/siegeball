@@ -50,7 +50,7 @@ In two full matches played with each run, scores, turns and player movement were
 
 - The two chest drawings differ most in the fur on his back, so the hump grows and shrinks once a stride.
 - Upper arms and thighs look knobbly up close. That is in the painted parts.
-- Hooves here do not match the boots in the SE, SW, NE, NW and W runs.
+- Hooves here do not match the boots in the SE, SW, NE and NW runs.
 - Motion was judged from film strips and measurements, not by watching it live.
 
 ## Is it suitable for the other teams?
@@ -81,10 +81,12 @@ Keep the scale, the spacing, the clean edges and the joint list exactly as they 
 ## Next steps
 
 1. **Done:** the sheet is in the game, in `animation-jointed/redhorn`.
-2. **Needs Chris's approval:** mirror it for W, where only two of the four drawings are shown today.
+2. **Done:** it also plays mirrored for W, which used to show only two drawings. No extra file or memory is needed. The mirror starts half a cycle later, so the right foot leads both ways and turns keep their feet.
 3. **Needs Chris's approval:** order parts for one more team, ideally Graveyard.
 
-**To go back to the old run,** open `src/data/animations.ts` and delete two lines under `redhorn`: the `skip` line and the `animation-jointed/redhorn` line.
+**To go back to the old run,** open `src/data/animations.ts` and delete two lines under `redhorn`: the `skip` line and the `animation-jointed/redhorn` line. That restores both sides. To restore only the left, remove `W` from the `skip` line and `flip: true` from the other.
+
+![Running left in a real match, before and now](images/redhorn-jointed-left.webp)
 
 ## Using the tools
 
