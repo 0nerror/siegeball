@@ -111,17 +111,18 @@ describe('animation packs on disk', () => {
   });
   it('gives lopsided teams their own left run, never a mirrored one', () => {
     for (const id of ['scrapheap', 'ironjaw'] as const) {
-      const p = [...ANIMATION_PACKS[id]!, ...(TRIAL_PACKS[id] ?? [])].find((q) => q.folder === `animation-jointed/${id}`)!;
+      expect(ANIMATION_PACKS[id]![0]!.skip?.W).toBeTruthy();
+      const p = ANIMATION_PACKS[id]!.find((q) => q.folder === `animation-jointed/${id}`)!;
       const { clips } = JSON.parse(readFileSync(new URL(`${p.folder}/atlas.json`, root), 'utf8')) as { clips: Record<string, { frames: unknown[] }> };
       expect([p.flip, p.oneSided, clips.E!.frames.length, clips.W!.frames.length]).toEqual([undefined, true, 8, 8]);
     }
   });
-  it.each(['redhorn', 'graveyard'] as const)('runs %s to the right on the eight jointed poses alone', (id) => {
+  it.each(['redhorn', 'graveyard', 'stonewall', 'silverwind', 'scrapheap', 'ironjaw'] as const)('runs %s to the right on the eight jointed poses alone', (id) => {
     const runs = packs.filter(({ team, p, clips }) => team === id && p.action === 'run' && clips.E && !p.skip?.E);
     expect(runs.map(({ p }) => p.folder)).toEqual([`animation-jointed/${id}`]);
     expect(runs[0]!.clips.E!.frames.map((f) => !!f.events?.includes('step'))).toEqual([true, false, false, false, true, false, false, false]);
   });
-  it.each(['redhorn', 'graveyard'] as const)('runs %s to the left on the same art, mirrored, with the same foot leading', (id) => {
+  it.each(['redhorn', 'graveyard', 'stonewall', 'silverwind'] as const)('runs %s to the left on the same art, mirrored, with the same foot leading', (id) => {
     expect(ANIMATION_PACKS[id]!.filter((p) => p.flip).map((p) => p.folder)).toEqual([`animation-jointed/${id}`]);
     expect(ANIMATION_PACKS[id]![0]!.skip?.W).toBeTruthy();
     const e = clip('e', Array(8).fill(95), { stride: 5.2 }); e.frames[0]!.events = e.frames[4]!.events = ['step'];

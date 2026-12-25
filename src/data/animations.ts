@@ -47,28 +47,48 @@ const SWAP_HEEL = [0, 1, 7, 6, 4, 5, 3, 2];
 /** As above, for rear sheets whose second frame already stands on the other foot. */
 const SWAP_REAR = [0, 5, 6, 7, 4, 1, 2, 3];
 
+/**
+ * Every side run starts on the right foot. Rear sheets, and Ironjaw's front one, are drawn left foot first, so
+ * start those half a cycle later: a turn then keeps its feet.
+ */
+const rightFirst = (order: number[]) => [...order.slice(order.length / 2), ...order.slice(0, order.length / 2)];
+
 export const ANIMATION_PACKS: Partial<Record<TeamId, AnimationPack[]>> = {
   ironjaw: [{
     folder: 'animation-pilot/ironjaw', action: 'run', stride: 4.4, strides: { E: 5.2, W: 3.6 }, events: { 0: ['step'], 4: ['step'] },
-    // Side-on art switches between an open-chest and a turned-away torso halfway through, which pops badly in
+    skip: { E: 'Replaced by the jointed run below. To go back, remove this line and that pack.', W: 'The same.' },
+    // If the drawn side runs are ever shown again: side-on art switches between an open-chest and a turned-away torso halfway through, which pops badly in
     // motion. Both halves lead with the same leg anyway, so play the half that agrees with itself until the
     // sheets are redrawn. See docs/V2-REPORT.md. The viewer (anim.html) can still show every frame.
-    only: { E: [0, 1, 2, 3], W: [4, 5, 6, 7], S: [0, 1, 2, 7, 4, 5, 6, 3] },
-  }, actions('ironjaw', [[-0.3, 1.23], [-0.49, 1.74], [-0.68, 2.22], [-0.68, 2.69]], [[0.07, 1.27], [-0.22, 1.6], [-0.47, 1.82], [-0.33, 2.67]])],
+    only: { E: [0, 1, 2, 3], W: [4, 5, 6, 7], S: rightFirst([0, 1, 2, 7, 4, 5, 6, 3]), N: rightFirst([0, 1, 2, 3, 4, 5, 6, 7]) },
+  },
+  // Baked by scripts/bake-roster.py, like the other three below. The feet are posed for exactly these strides.
+  // Different gear on each side, so left and right are baked separately and never mirrored.
+  { folder: 'animation-jointed/ironjaw', action: 'run', stride: 4.8, oneSided: true },
+  actions('ironjaw', [[-0.3, 1.23], [-0.49, 1.74], [-0.68, 2.22], [-0.68, 2.69]], [[0.07, 1.27], [-0.22, 1.6], [-0.47, 1.82], [-0.33, 2.67]])],
   // Side-on and diagonal runs have four poses. Strides sit a little under what the drawn feet cover, which keeps
   // the poses from holding long enough to look like a slideshow. See docs/ROSTER-ANIMATION-REPORT.md.
-  stonewall: [{ folder: 'animation-roster/stonewall', action: 'run', stride: 3.7, only: { S: SWAP_HEEL, N: SWAP } },
+  stonewall: [{
+    folder: 'animation-roster/stonewall', action: 'run', stride: 3.7, only: { S: SWAP_HEEL, N: rightFirst(SWAP) },
+    skip: { E: 'Replaced by the jointed run below. To go back, remove this line and that pack.', W: 'The same run, mirrored.' },
+  },
+  { folder: 'animation-jointed/stonewall', action: 'run', stride: 3.5, flip: true },
     actions('stonewall', [[-0.19, 1.14], [-0.59, 1.5], [-0.64, 1.88], [-0.66, 2]])],
   silverwind: [{
     folder: 'animation-roster/silverwind', action: 'run', stride: 4.5,
-    only: { S: [0, 1, 7, 6, 4, 5, 2, 3], N: [0, 1, 2, 7, 4, 5, 6, 3] },
+    only: { S: [0, 1, 7, 6, 4, 5, 2, 3], N: rightFirst([0, 1, 2, 7, 4, 5, 6, 3]) },
+    skip: { E: 'Replaced by the jointed run below. To go back, remove this line and that pack.', W: 'The same run, mirrored.' },
   },
+  { folder: 'animation-jointed/silverwind', action: 'run', stride: 5, flip: true },
     actions('silverwind', [[0.09, 1.57], [-0.53, 1.78], [-0.56, 2.39], [-0.82, 2.56]])],
   scrapheap: [{
     folder: 'animation-roster/scrapheap', action: 'run', stride: 3.3, maxRate: 3,
     // The spring bracer jumps to the wrong arm on the other frames of these three.
-    only: { NE: [2, 3], W: [0, 1], SW: [0, 1], S: SWAP, N: SWAP_REAR },
-  }, actions('scrapheap', [[-0.08, 0.84], [-0.63, 0.99], [-0.41, 1.43], [-0.49, 1.68]], [[0.065, 1.04], [-0.05, 1.01], [-0.26, 1.13], [-0.375, 1.5]])],
+    only: { NE: [2, 3], W: [0, 1], SW: [0, 1], S: SWAP, N: rightFirst(SWAP_REAR) },
+    skip: { E: 'Replaced by the jointed run below. To go back, remove this line and that pack.', W: 'The same.' },
+  },
+  { folder: 'animation-jointed/scrapheap', action: 'run', stride: 3.3, maxRate: 3, oneSided: true },
+  actions('scrapheap', [[-0.08, 0.84], [-0.63, 0.99], [-0.41, 1.43], [-0.49, 1.68]], [[0.065, 1.04], [-0.05, 1.01], [-0.26, 1.13], [-0.375, 1.5]])],
   redhorn: [{
     folder: 'animation-roster/redhorn', action: 'run', stride: 5.2,
     // The first true eight-frame diagonals. Their drawn feet cover more ground than the four-pose sheets.
@@ -95,11 +115,4 @@ export const ANIMATION_PACKS: Partial<Record<TeamId, AnimationPack[]>> = {
  * Art waiting for approval. The game never loads these; only the developer pages do, with ?trial in the address
  * (anim.html and dev.html). Clips here replace the ones above. See docs/JOINTED-ANIMATION.md.
  */
-// Baked by scripts/bake-roster.py. The feet are posed for exactly these strides.
-export const TRIAL_PACKS: Partial<Record<TeamId, AnimationPack[]>> = {
-  stonewall: [{ folder: 'animation-jointed/stonewall', action: 'run', stride: 3.5, flip: true }],
-  silverwind: [{ folder: 'animation-jointed/silverwind', action: 'run', stride: 5, flip: true }],
-  // Different gear on each side, so left and right are baked separately and never mirrored.
-  scrapheap: [{ folder: 'animation-jointed/scrapheap', action: 'run', stride: 3.3, maxRate: 3, oneSided: true }],
-  ironjaw: [{ folder: 'animation-jointed/ironjaw', action: 'run', stride: 4.8, oneSided: true }],
-};
+export const TRIAL_PACKS: Partial<Record<TeamId, AnimationPack[]>> = {};

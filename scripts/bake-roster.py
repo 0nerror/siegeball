@@ -144,5 +144,5 @@ if __name__ == '__main__':
     for team in args or TEAMS:
         s = Settings(**{**BASE, **TEAMS[team]}); ppu = Rig(team).ppu
         sides = {'E': partial(pose, team, False), **({'W': partial(pose, team, True)} if s.lopsided else {})}
-        bake(None, out / team, team, s.cell, s.anchor, round(ppu, 3), s.ms, 'trial', 'bake-roster.py', sides)
+        bake(None, out / team, team, s.cell, s.anchor, round(ppu, 3), s.ms, 'approved', 'bake-roster.py', sides)
         print(team, 'done')
