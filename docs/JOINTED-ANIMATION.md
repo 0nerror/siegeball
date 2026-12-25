@@ -121,7 +121,7 @@ Keep the scale, the spacing, the clean edges and the joint list exactly as they 
 
 1. **Done:** the sheet is in the game, in `animation-jointed/redhorn`.
 2. **Done:** it also plays mirrored for W, which used to show only two drawings. No extra file or memory is needed. The mirror starts half a cycle later, so the right foot leads both ways and turns keep their feet.
-3. **Graveyard's parts:** in the game, see the top of this page. Stonewall is the suggested next team.
+3. **Graveyard's parts:** in the game, see the top of this page. **Next:** the last four teams together, from [ROSTER-JOINTED-BRIEF.md](ROSTER-JOINTED-BRIEF.md).
 
 **To go back to the old run,** open `src/data/animations.ts` and delete two lines under `redhorn`: the `skip` line and the `animation-jointed/redhorn` line. That restores both sides. To restore only the left, remove `W` from the `skip` line and `flip: true` from the other.
 
