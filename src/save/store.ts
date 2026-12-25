@@ -3,7 +3,7 @@ import { ACTIONS, DEFAULT_KEYS, type Bindings } from '../input/input';
 import type { CareerState } from '../modes/career';
 import type { SeasonState } from '../modes/season';
 
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
 export const SAVE_KEY = 'siegeball.save';
 export const BACKUP_KEY = 'siegeball.save.unreadable';
 
@@ -54,6 +54,15 @@ const MIGRATIONS: Record<number, (s: Loose) => Loose> = {
     const owned = Array.isArray(s.unlocked) ? s.unlocked.filter((x) => typeof x === 'string') : [];
     const { unlocked: _drop, ...rest } = s;
     return { ...rest, version: 2, settings: st, cosmetics: { owned: [...new Set(['arcane', ...owned])], stone: 'arcane' } };
+  },
+  // v2 passed, threw, tackled and switched from the keyboard. Anyone who never changed those moves to the mouse layout.
+  2: (s) => {
+    const st = isObj(s.settings) ? s.settings : {}, keys = isObj(st.keys) ? st.keys : null;
+    const old: Loose = { pass: ['Space'], shoot: ['KeyJ'], tackle: ['KeyK'], switch: ['KeyQ'] };
+    if (!keys || Object.keys(old).some((a) => JSON.stringify(keys[a]) !== JSON.stringify(old[a]))) return { ...s, version: 3 };
+    const taken = new Set(Object.entries(keys).filter(([a]) => !(a in old)).flatMap(([, v]) => (Array.isArray(v) ? v : [])));
+    const moved = Object.fromEntries(Object.keys(old).map((a) => [a, DEFAULT_KEYS[a as keyof Bindings].filter((c) => !taken.has(c))]));
+    return { ...s, version: 3, settings: { ...st, keys: { ...keys, ...moved } } };
   },
 };
 

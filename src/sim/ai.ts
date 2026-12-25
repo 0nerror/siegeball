@@ -30,7 +30,7 @@ export const SKILL: Record<Difficulty, Skill> = {
   legend: { think: 0.15, react: 0.15, aim: 0.9, tackle: 0.75, tackleRest: 0.85, dodge: 0.5, timing: 0.7, wits: 0.97 },
 };
 
-export type Job = 'keeper' | 'chase' | 'press' | 'mark' | 'cover' | 'carry' | 'receive' | 'support' | 'guard';
+export type Job = 'keeper' | 'chase' | 'press' | 'mark' | 'cover' | 'carry' | 'receive' | 'support' | 'guard' | 'escort';
 
 export interface Mind {
   job: Job;
@@ -70,6 +70,12 @@ export class AiSide {
     }
   }
 
+  /**
+   * This side has a person on it. The athlete they steer is never given a job, because nobody can make them do it:
+   * the other four cover everything themselves, mark tighter and hit more, so whatever the player does is a bonus.
+   */
+  protected get helping() { return !!this.m.humans[this.side] && !this.m.cfg.practice; }
+
   jobOf(a: Athlete): Job { return this.minds[a.slot]!.job; }
 
   /** Human-controlled athletes always shoot and pass at their own skill. */
@@ -103,14 +109,14 @@ export class AiSide {
     const m = this.m, b = m.ball;
     const mates = m.side(this.side);
     const poss = m.inPossession;
-    const steered = m.controlled[this.side];
+    const steered = m.controlled[this.side], helping = this.helping;
     const able = (a: Athlete) => a.state !== 'down' && a.role !== 'keeper';
 
     // Exactly one chaser when the stone is loose.
     if (poss === null) {
       let best = -1, bt = Infinity;
       for (const a of mates) {
-        if (!able(a)) continue;
+        if (!able(a) || (helping && a.id === steered)) continue;
         // Hysteresis: the current chaser keeps the job unless clearly beaten.
         const t = this.timeToBall(a) - (a.id === this.chaser ? 0.25 : 0);
         if (t < bt) { bt = t; best = a.id; }
@@ -148,6 +154,8 @@ export class AiSide {
         .sort((p, q) => (p.pos.z - q.pos.z) * this.dir)
       : [];
     const taken = new Set<number>();
+    const marks = helping && threats.length ? this.manToMan(threats, mates.filter((a) => able(a) && a.id !== steered && a.id !== this.presser)) : null;
+    const escort = helping && poss === this.side ? this.pickEscort() : -1;
     for (const a of mates) {
       const mind = this.minds[a.slot]!;
       if (a.role === 'keeper') mind.job = m.hasBall(a) ? 'carry' : 'keeper';
@@ -155,7 +163,11 @@ export class AiSide {
       else if (b.mode === 'pass' && b.receiver === a.id) mind.job = 'receive';
       else if (a.id === this.chaser) mind.job = 'chase';
       else if (a.id === this.presser) mind.job = 'press';
-      else if (poss === other(this.side)) {
+      else if (a.id === escort) mind.job = 'escort';
+      else if (marks) {
+        const t = marks.get(a.id);
+        if (t !== undefined) { mind.mark = t; mind.job = 'mark'; } else mind.job = 'cover';
+      } else if (poss === other(this.side)) {
         if (a.role === 'anchor') mind.job = 'cover';
         else {
           let pick = threats.find((t) => t.id === mind.mark && !taken.has(t.id));
@@ -165,6 +177,54 @@ export class AiSide {
       } else mind.job = 'support';
       if (mind.job !== 'mark') mind.mark = -1;
     }
+  }
+
+  /**
+   * Pair free defenders with rivals so that the running adds up to as little as possible. Pairs stick, or everyone
+   * would spend the match swapping. When there are not enough bodies the least dangerous rival, or the one the
+   * player is already on, is left over.
+   */
+  private manToMan(threats: Athlete[], free: Athlete[]): Map<number, number> {
+    const me = this.m.athletes[this.m.controlled[this.side]], own = -gateZ(this.side);
+    const spare = threats.map((t) => 12 - Math.abs(t.pos.z - own) * 0.25 - (me && dist2d(t.pos, me.pos) < 2.6 ? 6 : 0));
+    let best: number[] = [], low = Infinity;
+    const pick: number[] = [];
+    const pair = (k: number, cost: number) => {
+      if (k === free.length) {
+        const total = threats.reduce((c, _, i) => c + (pick.includes(i) ? 0 : spare[i]!), cost);
+        if (total < low) { low = total; best = [...pick]; }
+        return;
+      }
+      const a = free[k]!, was = this.minds[a.slot]!.mark;
+      threats.forEach((t, i) => {
+        if (pick.includes(i)) return;
+        pick.push(i); pair(k + 1, cost + dist2d(a.pos, t.pos) - (was === t.id ? 4 : 0)); pick.pop();
+      });
+      if (free.length > threats.length) { pick.push(-1); pair(k + 1, cost); pick.pop(); }
+    };
+    pair(0, 0);
+    return new Map(best.flatMap((i, k) => (i < 0 ? [] : [[free[k]!.id, threats[i]!.id] as [number, number]])));
+  }
+
+  /** The rival closest to flattening our carrier. */
+  private danger(): Athlete | null {
+    const h = this.m.holder;
+    if (!h || h.side !== this.side) return null;
+    const { o, d } = this.nearestFoe(h.pos);
+    return o && d < 8 ? o : null;
+  }
+
+  /** One team mate runs interference for the carrier. The deepest player stays home. */
+  private pickEscort(): number {
+    const m = this.m, o = this.danger();
+    if (!o) return -1;
+    let best = -1, bd = 9;
+    for (const a of m.side(this.side)) {
+      if (a.role === 'keeper' || a.role === 'anchor' || a.state === 'down' || a.id === m.controlled[this.side] || m.hasBall(a)) continue;
+      const d = dist2d(a.pos, o.pos) - (this.minds[a.slot]!.job === 'escort' ? 2 : 0);
+      if (d < bd) { bd = d; best = a.id; }
+    }
+    return best;
   }
 
   // ---- intents ------------------------------------------------------------
@@ -248,10 +308,12 @@ export class AiSide {
         const own = -gateZ(this.side);
         const gx = -o.pos.x, gz = own - o.pos.z, gl = hypot(gx, gz) || 1;
         const bx = m.ball.pos.x - o.pos.x, bz = m.ball.pos.z - o.pos.z, bl = hypot(bx, bz) || 1;
-        this.go(a, it, o.pos.x + (gx / gl) * 1.5 + (bx / bl) * 1.1, o.pos.z + (gz / gl) * 1.5 + (bz / bl) * 1.1, false, 0.4);
-        it.sprint = dist2d(a.pos, o.pos) > 5 && a.stamina > 0.35;
+        // With a body fewer to go round, marks are held closer, read a step ahead and leaned on harder.
+        const close = this.helping ? 0.65 : 1, lead = this.helping ? 0.3 : 0;
+        this.go(a, it, o.pos.x + o.vx * lead + (gx / gl) * 1.5 * close + (bx / bl) * 1.1 * close, o.pos.z + o.vz * lead + (gz / gl) * 1.5 * close + (bz / bl) * 1.1 * close, false, 0.4);
+        it.sprint = dist2d(a.pos, o.pos) > (this.helping ? 3.5 : 5) && a.stamina > (this.helping ? 0.2 : 0.35);
         this.contestPass(a, it, due);
-        if (due && this.brawl(a, mind, 0.035)) it.tackle = true;
+        if (due && this.brawl(a, mind, this.helping ? 0.1 : 0.035)) it.tackle = true;
         return it;
       }
       case 'cover': {
@@ -264,6 +326,13 @@ export class AiSide {
         return it;
       }
       case 'support': return this.support(a, mind, it, due);
+      case 'escort': {
+        const o = this.danger();
+        if (!o) return this.support(a, mind, it, due);
+        this.go(a, it, o.pos.x + o.vx * 0.25, o.pos.z + o.vz * 0.25, true, 0.3);
+        if (due && this.brawl(a, mind, this.skill.tackle * 0.2)) it.tackle = true;
+        return it;
+      }
     }
   }
 

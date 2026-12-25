@@ -32,13 +32,13 @@ export function settingsScreen(app: App): Screen {
     ],
     Play: () => [
       onOff('Switch for me', get('autoSwitch'), set('autoSwitch'), 'Hand you a nearby defender when the stone is lost'),
-      onOff('Mouse aim', get('mouseAim'), set('mouseAim'), 'Point to aim, left button shoots, right button passes'),
+      onOff('Mouse aim', get('mouseAim'), set('mouseAim'), 'Pass and throw towards the mouse pointer instead of the way you are moving'),
     ],
     Controls: () => [
-      h('p', null, 'Choose a key to change it, then press the new one. Escape always pauses as well.'),
-      h('table', { class: 'keys' }, h('thead', null, h('tr', null, h('th', null, ''), h('th', null, 'Keyboard'), h('th', null, 'Gamepad'))),
+      h('p', null, 'Choose a control to change it, then press the new key, or click the same button with the mouse button you want. Escape always pauses as well.'),
+      h('table', { class: 'keys' }, h('thead', null, h('tr', null, h('th', null, ''), h('th', null, 'Keyboard and mouse'), h('th', null, 'Gamepad'))),
         h('tbody', null, ACTIONS.map((a) => h('tr', null, h('th', { scope: 'row' }, ACTION_NAMES[a]), h('td', null, keyButton(a)), h('td', null, h('kbd', null, PAD_LABELS[a])))))),
-      button('Restore default keys', () => { s.keys = structuredClone(DEFAULT_KEYS); app.applySettings(true); paint(); }),
+      button('Restore default controls', () => { s.keys = structuredClone(DEFAULT_KEYS); app.applySettings(true); paint(); }),
     ],
     'Save data': () => {
       const r = app.store.data.records;
@@ -56,7 +56,9 @@ export function settingsScreen(app: App): Screen {
   };
   const keyButton = (a: Action): HTMLButtonElement => {
     const b: HTMLButtonElement = button(s.keys[a].length ? s.keys[a].map(keyLabel).join(' or ') : 'Not set', () => {
-      b.textContent = 'Press a key'; b.classList.add('listening');
+      // Only one control waits at a time.
+      if (body.querySelector('.listening')) { paint(a); body.querySelector<HTMLElement>(`[data-action="${a}"]`)?.click(); return; }
+      b.textContent = 'Press a key or click here'; b.classList.add('listening');
       app.input.capture = (code) => {
         if (code !== 'Escape' || a === 'pause') { s.keys = rebind(s.keys, a, code); app.applySettings(true); }
         paint(a);

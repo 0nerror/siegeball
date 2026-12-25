@@ -74,7 +74,7 @@ function matchOptions(app: App, versus: boolean, back: () => void): Screen {
     start.disabled = bad;
     warn.textContent = !app.input.gamepads().length ? 'Two players need at least one gamepad. Connect one, press any button on it, then come back to this screen.' : bad ? 'Each player needs their own controller.' : '';
   };
-  const devOpts = [{ v: 'keyboard' as Device, label: 'Keyboard' }, ...pads.map((g, i) => ({ v: g.index as Device, label: `Gamepad ${i + 1}`, hint: g.id }))];
+  const devOpts = [{ v: 'keyboard' as Device, label: 'Keyboard and mouse' }, ...pads.map((g, i) => ({ v: g.index as Device, label: `Gamepad ${i + 1}`, hint: g.id }))];
   const hazardNote = h('p', { class: 'hazard-note' });
   const venues = ARENA_IDS.map((id) => {
     const a = ARENAS[id];
@@ -187,7 +187,7 @@ export function helpScreen(app: App): Screen {
       h('div', { class: 'sheet' }, h('h2', null, 'The rules, such as they are'), h('ul', { class: 'rules' },
         ['Five a side. Each fortress has a gate held shut by three glowing wards.', 'Throw the Siegestone at a ward to smash it. Break any two and the gate flies open for nine seconds.', 'Throw the stone through the open gate for a breach. One breach, one point, both fortresses rebuilt.', 'Miss your chance and the gate slams shut with one ward repaired.',
           'You cannot carry the stone into the ward ring. Throw from outside, or pass to somebody already in there: they get one quick throw.', 'Hold the stone for four seconds and it bursts free.', 'Level at the end? Next breach wins. After a minute both gates jam open.', 'There are no fouls. There is a dodge button.', 'Classic rules, with two and three point goals, are still there under Play.', 'Every hit wears down grit. Run out of grit and you get a short nap.', 'Passes, steals, saves and broken wards fill your momentum. A full bar buys one signature move.'].map((t) => h('li', null, t)))),
-      h('div', { class: 'sheet' }, h('h2', null, 'Controls'), h('table', { class: 'keys' }, h('thead', null, h('tr', null, h('th', null, ''), h('th', null, 'Keyboard'), h('th', null, 'Gamepad'))),
+      h('div', { class: 'sheet' }, h('h2', null, 'Controls'), h('table', { class: 'keys' }, h('thead', null, h('tr', null, h('th', null, ''), h('th', null, 'Keyboard and mouse'), h('th', null, 'Gamepad'))),
         h('tbody', null, ACTIONS.map((a) => h('tr', null, h('th', { scope: 'row' }, ACTION_NAMES[a]), h('td', null, k[a].slice(0, 2).map((c) => h('kbd', null, keyLabel(c)))), h('td', null, h('kbd', null, PAD_LABELS[a]))))))),
       h('div', { class: 'sheet wide' }, h('h2', null, 'Signature moves'), h('dl', { class: 'moves' }, Object.values(TEAMS).map((t) => [h('dt', null, h('span', { html: crestSvg(t.id, 40) }), t.special.name), h('dd', null, `${t.name}. ${t.special.blurb} ${t.special.siege}`)])))));
   return { el, back };

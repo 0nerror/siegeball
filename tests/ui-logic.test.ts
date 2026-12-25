@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Commentary } from '../src/game/commentary';
 import { LINES, type Cue } from '../src/data/commentary';
-import { DEFAULT_KEYS, deadzone, rebind } from '../src/input/input';
+import { DEFAULT_KEYS, deadzone, keyLabel, rebind } from '../src/input/input';
 import { TEAMS } from '../src/data/teams';
 import { Match } from '../src/sim/match';
 import { pickNeighbour, type Box } from '../src/ui/nav';
@@ -42,8 +42,12 @@ describe('commentary', () => {
 describe('input', () => {
   it('moves a key from its old action when rebound', () => {
     const k = rebind(DEFAULT_KEYS, 'pass', 'KeyJ');
-    expect(k.pass).toEqual(['KeyJ']); expect(k.shoot).toEqual([]);
-    expect(DEFAULT_KEYS.pass).toEqual(['Space']);
+    expect(k.pass).toEqual(['KeyJ', 'KeyL']); expect(k.shoot).toEqual(['Mouse2']);
+    expect(DEFAULT_KEYS.pass).toEqual(['Mouse0', 'KeyL']);
+  });
+  it('plays from the mouse and space bar, with no key doing two jobs', () => {
+    expect([DEFAULT_KEYS.pass[0], DEFAULT_KEYS.shoot[0], DEFAULT_KEYS.switch[0], DEFAULT_KEYS.tackle[0]].map((c) => keyLabel(c!))).toEqual(['Left click', 'Right click', 'Middle click', 'Space']);
+    const all = Object.values(DEFAULT_KEYS).flat(); expect(new Set(all).size).toBe(all.length);
   });
   it('keeps the secondary key when rebinding the first', () => { expect(rebind(DEFAULT_KEYS, 'up', 'KeyI').up).toEqual(['KeyI', 'ArrowUp']); });
   it('has a dead zone and reaches full tilt', () => {

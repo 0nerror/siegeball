@@ -25,12 +25,19 @@ describe('save data', () => {
     expect(d.cosmetics.owned).toEqual(['arcane', 'ember']);
     expect(d.records).toMatchObject({ played: 12, won: 5, trophies: 0 });
   });
+  it('moves untouched version 2 controls to the mouse, and leaves changed ones alone', () => {
+    const v2 = { up: ['KeyW', 'ArrowUp'], pass: ['Space'], shoot: ['KeyJ'], tackle: ['KeyK'], switch: ['KeyQ'], special: ['KeyL'] };
+    const k = migrate({ version: 2, settings: { keys: v2 } }).settings.keys;
+    expect([k.pass, k.shoot, k.tackle, k.switch, k.special]).toEqual([['Mouse0'], ['Mouse2', 'KeyJ'], ['Space', 'KeyK'], ['Mouse1', 'KeyQ'], ['KeyL']]);
+    const own = migrate({ version: 2, settings: { keys: { ...v2, pass: ['KeyP'] } } }).settings.keys;
+    expect([own.pass, own.shoot, own.tackle]).toEqual([['KeyP'], ['KeyJ'], ['KeyK']]);
+  });
   it('fills gaps and rejects wrong types', () => {
     const d = migrate({ version: 2, settings: { master: 'loud', quality: 'low', keys: { pass: ['KeyP'], shoot: 3 } }, season: { rounds: 'no' }, career: 5 });
     expect(d.settings.master).toBe(defaultSave().settings.master);
     expect(d.settings.quality).toBe('low');
     expect(d.settings.keys.pass).toEqual(['KeyP']);
-    expect(d.settings.keys.shoot).toEqual(['KeyJ']);
+    expect(d.settings.keys.shoot).toEqual(['Mouse2', 'KeyJ']);
     expect(d.season).toBeNull(); expect(d.career).toBeNull();
   });
   for (const [name, text] of [['truncated JSON', '{"version":2,'], ['a newer version', '{"version":99}'], ['a non-object', '"hello"']] as const) {

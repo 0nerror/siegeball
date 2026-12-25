@@ -89,7 +89,9 @@ export class SiegeSide extends AiSide {
       let want = own.open ? 2 : near > 2 ? 1 : 0;
       if (own.standing === 2 && near > 6 && this.skill.wits > 0.5) want++;
       if (this.protecting) want++;
-      const free = mates.filter((a) => a.role !== 'keeper' && a.state !== 'down' && ['mark', 'cover', 'support'].includes(this.minds[a.slot]!.job));
+      // With a person on the side there is one body fewer to share out, and loose rivals hurt more than a bare ward.
+      if (this.helping) want = own.open ? 1 : Math.max(0, want - 1);
+      const free = mates.filter((a) => a.role !== 'keeper' && a.state !== 'down' && !(this.helping && a.id === m.controlled[this.side]) && ['mark', 'cover', 'support'].includes(this.minds[a.slot]!.job));
       for (let k = 1; k <= want && k < list.length && free.length; k++) {
         const p = m.targetPoint(other(this.side), list[k]!);
         free.sort((u, v) => dist2d(u.pos, p) - dist2d(v.pos, p) - (u.role === 'anchor' ? 4 : 0) + (v.role === 'anchor' ? 4 : 0));
