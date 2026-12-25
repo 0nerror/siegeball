@@ -1,6 +1,12 @@
-# Audio: what the game needs
+# Audio
 
-The repository now includes 17 original generated Ogg recordings for 16 mixer keys (physical effects and crowd), mapped in `public/assets/audio/manifest.json`. Physical impacts, throws and crowd responses are covered; clang, magical abilities, horns, clock, voice and music are still missing. No third-party recordings or synthesized music were added. The sound pack has not yet been tested in the deployed game; verify audio readiness and crowd playback after a real user gesture. Subtitles carry the commentary meanwhile.
+17 original Ogg recordings cover 16 mixer keys (physical effects and crowd), mapped in `public/assets/audio/manifest.json`. All of them decode, and all are used in matches. There are no synthesized sounds, voices or text-to-speech.
+
+## How playback starts
+
+Browsers keep a page silent until the player does something. The game downloads the recordings at launch, then creates and resumes its audio context **inside** the first real click, tap or key press. A crowd loop requested before its file has decoded starts as soon as it is ready. Gamepad buttons do not count as a gesture in every browser, so a pad-only player may need one click or key press.
+
+Pausing silences everything and resuming brings it back. Leaving a match stops its loops. A rematch reuses the one crowd loop.
 
 ## Adding a recording
 
@@ -11,8 +17,7 @@ The repository now includes 17 original generated Ogg recordings for 16 mixer ke
 {
   "clips": {
     "hit.big": { "bus": "sfx", "gain": 0.9, "files": ["hit-big-1.ogg", "hit-big-2.ogg"] },
-    "crowd.bed": { "bus": "crowd", "loop": true, "files": ["crowd-bed.ogg"] },
-    "voice.goal.0.0": { "bus": "voice", "files": ["pip-goal-0.ogg"] }
+    "crowd.bed": { "bus": "crowd", "loop": true, "files": ["crowd-bed.ogg"] }
   }
 }
 ```
@@ -26,16 +31,12 @@ No code changes are needed. Several files under one name are picked at random, a
 | sfx: stone | `stone.drop` `stone.catch` `stone.bounce` `stone.wall` `stone.clang` |
 | sfx: throws | `throw.pass` `throw.lob` `throw.shot` `swoosh` |
 | sfx: contact | `hit.small` `hit.big` `hit.knockout` `hit.save` |
+| sfx: siege | `seal.break` `gate.open` `gate.close` `gate.reject` |
 | sfx: signature moves | `special.earthshaker` `special.fortress` `special.windstep` `special.rocket` `special.stampede` `special.seconddeath` `momentum.full` |
 | sfx: hazards | `hazard.<steam, barriers, wind, mist, bumpers, dustdevil>.<warn, fire>` |
 | sfx: horns | `horn.goal` `horn.period` `horn.final` `clock.warning` |
 | crowd | `crowd.bed` (loop) `crowd.cheer` `crowd.ooh` `crowd.roar` |
-| voice | `voice.<cue>.<line>.<beat>`, numbered from 0 in the order of `src/data/commentary.ts` |
 
-When a voice clip plays, its subtitle stays up for the length of the recording.
+Until the siege clips exist, wards and gates play layers of the real stone and impact recordings at lower pitch. Adding a clip under the right name replaces the layers without code changes. The other missing names stay silent.
 
-The **music** bus and its slider exist, but nothing plays on it yet. Hook a licensed or commissioned track up in `src/app.ts` with `mixer.play('music.menu')`.
-
-## Casting notes
-
-Pip Sprocket is an excitable goblin: fast, bright, one breath from falling out of the box. Brann Copperbeard is a dwarf who would rather be mining: low, dry, never raises his voice. Every line is original to this project.
+What to record next, with lengths and descriptions, is in [V2-REPORT.md](V2-REPORT.md).

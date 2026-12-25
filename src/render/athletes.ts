@@ -100,6 +100,7 @@ export class AthleteView {
   private readonly mat: THREE.ShaderMaterial;
   private readonly shadowMat: THREE.ShaderMaterial;
   private dir8 = 0;
+  private held = 1;
   private card: Dir = 'S';
   private side: 1 | -1 = 1;
   /** A short extra gesture (such as a catch) that plays only when a team has art for it. */
@@ -158,7 +159,10 @@ export class AthleteView {
     if (Math.abs(right) > 0.22) this.side = right > 0 ? 1 : -1;
 
     // 8-way facing with hysteresis so slow turns do not flicker.
-    if (Math.abs(angleDelta(this.dir8 * (Math.PI / 4), ang)) > Math.PI / 8 + 0.14) {
+    // Small corrections straight after a turn wait a moment; a real change of direction never does.
+    this.held += dt;
+    if (Math.abs(angleDelta(this.dir8 * (Math.PI / 4), ang)) > Math.PI / 8 + (this.held < 0.3 ? 0.36 : 0.16)) {
+      this.held = 0;
       this.dir8 = ((Math.round(ang / (Math.PI / 4)) % 8) + 8) % 8;
     }
     // The original kit only has four running headings. Side-on art reads best, so favour it a little.

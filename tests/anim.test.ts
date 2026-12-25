@@ -46,4 +46,10 @@ describe('animation', () => {
     a.tick(s.resolve('idle', 'E'), 0.1); a.sync(s.resolve('throw', 'E'), 0);
     expect(a.index).toBe(0);
   });
+  it('keeps feet planted when only part of a sheet is used', () => {
+    const half: Clip<string> = { loop: true, authored: true, stride: 2, part: 0.5, frames: [0, 1, 2, 3].map((i) => ({ frame: `${i}`, mirror: false, ms: 85 })) };
+    const an = new Animator<string>(), r = { clip: half, mirror: false, action: 'run' as const, dir: 'E' as const };
+    for (let i = 0; i < 15; i++) an.travel(r, 7 / 60, 1 / 60); // 1.75 units at 7 a second
+    expect(an.phase).toBeCloseTo(1.75 / 2, 5);
+  });
 });

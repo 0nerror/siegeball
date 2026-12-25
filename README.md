@@ -23,12 +23,15 @@ Then open the address it prints.
 
 ## What is in it
 
+- **Siege rules**: smash two of the three wards on a fortress and its gate flies open for nine seconds. Hurl the Siegestone through before it slams shut. Four seconds in one pair of hands and the stone goes off
+- **Classic rules**: the original goals-and-arc game, one switch away in match setup
 - **Exhibition**: any two of six teams, six venues, three skill levels, four match lengths, optional arena hazards
 - **Two players** on one screen: two gamepads, or keyboard and gamepad
 - **Championship**: five league rounds, semi-finals, final and a trophy ceremony
 - **Career**: earn gold, sign and train athletes, manage your bench, buy cosmetic stones
-- **Practice**: ten short lessons, or free play with no clock
-- Commentary from Pip Sprocket and Brann Copperbeard, shown as subtitles
+- **Practice**: eleven short lessons, or free play with no clock
+- Commentary from Pip Sprocket and Brann Copperbeard in comic speech bubbles, with back-chat from the athletes
+- Recorded impacts, throws and a crowd that follows the match
 - Rebindable keys, reduced motion, shake and outline toggles, text size, low graphics mode
 
 Progress is saved in the browser on your own device. No accounts, tracking, adverts or purchases.
@@ -39,7 +42,7 @@ Progress is saved in the browser on your own device. No accounts, tracking, adve
 |---|---|---|
 | Move | WASD or arrows | Left stick |
 | Pass (hold to lob), leap without the stone | Space | A |
-| Shoot (hold to charge, release in the gold band) | J | X |
+| Hurl at a ward or the gate (hold to charge, steer to pick a target, release in the gold band) | J | X |
 | Tackle, dodge with the stone | K | B |
 | Sprint | Shift | RT |
 | Switch athlete | Q | LB |
@@ -65,7 +68,7 @@ The approved direction is richly illustrated 2.5D characters in fully 3D Three.j
 | `npm test` | Unit tests: rules, AI, saves, modes, commentary, input |
 | `npm run build` | Type-check and production build into `dist/` |
 | `npm run preview` | Serve that build locally |
-| `npm run test:browser` | Nine play-through scenarios against `dist/` in Chromium. Needs Playwright, see the top of `tests/browser/run.mjs` |
+| `npm run test:browser` | Twelve play-through scenarios against `dist/` in Chromium. Needs Playwright, see the top of `tests/browser/run.mjs` |
 
 GitHub Actions runs all of these on every push. How the code is organised and why: [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md).
 
@@ -77,9 +80,9 @@ The game is published at **https://0nerror.github.io/siegeball/**. To put a new 
 
 ## Known gaps
 
-- **Audio starter pack.** Original throws, impacts and crowd recordings are now in `public/assets/audio`; the deployed build still needs to be rebuilt and tested. Horns, spell, hazard, clock and voice/music cues are not yet included; see [docs/AUDIO.md](docs/AUDIO.md).
+- **Sounds still to record.** Horns, spells, hazards, clock, gate and music. The list is in [docs/AUDIO.md](docs/AUDIO.md).
 - **No touch controls.** Phones and tablets need a gamepad.
-- The atlases contain two or three running poses per direction and no dedicated catch, fall or celebration drawings. The game fills those in with squash, tilt and rotation.
+- Only the Ironjaw Raiders have a drawn run cycle, and parts of it need redrawing. Everything else still uses key poses helped by squash and tilt. What to draw next: [docs/V2-REPORT.md](docs/V2-REPORT.md).
 - No licence has been chosen for the code or artwork. That is the owner's decision.
 
 ## Project documents

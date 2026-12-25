@@ -378,7 +378,7 @@ export class GameView {
         } else if (e.speed > 4) fx.dust(e.pos.x, e.pos.z, th.dust, 3);
         break;
       case 'pass': V(e.who).punch(1.6); break;
-      case 'complete': V(e.who).punch(-1.4); break;
+      case 'complete': V(e.who).punch(-1.4); V(e.who).play('catch'); break;
       case 'intercept': {
         const v = V(e.who); v.punch(-2); v.flash = 0.6;
         fx.word('SNATCH!', v.world.x, v.height + 1.2, v.world.z, { fill: '#c8f4ff', size: 3 });

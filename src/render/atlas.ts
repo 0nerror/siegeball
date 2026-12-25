@@ -117,7 +117,7 @@ async function loadPack(set: AnimSet<Frame>, pack: AnimationPack) {
       const all = c.frames.map((_, i) => i), used = (!packOptions.everyFrame && pack.only?.[dir]) || all;
       const stride = c.stride ?? pack.strides?.[dir] ?? pack.stride;
       set.add(action, dir, {
-        loop: c.loop, authored: true, stride: stride && (stride * used.length) / all.length,
+        loop: c.loop, authored: true, part: used.length / all.length, stride: stride && (stride * used.length) / all.length,
         frames: used.map((i) => ({ f: c.frames[i]!, i })).map(({ f, i }) => ({ frame: toFrame(im, f, m.pixelsPerUnit), mirror: false, ms: f.durationMs ?? m.defaultFrameDurationMs ?? 85, events: f.events ?? pack.events?.[i] })),
       });
     } catch (e) { console.warn(`Animation ${pack.folder}/${key} is unavailable, using key poses.`, e); }

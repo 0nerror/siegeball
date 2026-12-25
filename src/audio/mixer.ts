@@ -237,5 +237,5 @@ export class Mixer {
   }
 
   /** The stands get louder as things get closer to breaking. `heat` is 0..1. */
-  mood(heat: number) { if (this.wanted.has('crowd.bed')) { const v = Math.round((0.7 + heat * 0.8) * 10) / 10; if (v !== this.wanted.get('crowd.bed')) this.setLoopGain('crowd.bed', v); } }
+  mood(heat: number) { if (this.wanted.has('crowd.bed')) { const v = Math.round((1.5 + heat * 1.2) * 10) / 10; if (v !== this.wanted.get('crowd.bed')) this.setLoopGain('crowd.bed', v); } }
 }

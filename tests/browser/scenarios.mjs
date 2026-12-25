@@ -56,6 +56,20 @@ export const scenarios = {
     log('two wards, one gate, one breach, all thrown with the keyboard');
   },
 
+  /** The original rules still play through, with the gate mouths always open and no wards. */
+  async classic({ page: p, url, shot, log }) {
+    await open(p, url); await press(p, 'Enter'); await p.waitForSelector('.picker');
+    await press(p, 'Enter'); await frames(p); await press(p, 'ArrowRight', 'Enter'); await p.waitForSelector('.setup');
+    await p.getByRole('radio', { name: /^Classic/ }).click(); await p.getByRole('radio', { name: '1 min' }).click();
+    await p.getByRole('button', { name: 'Kick off' }).click(); await inMatch(p);
+    await fast(p, 8, 'm.phase==="play"'); await frames(p, 4); await shot('play');
+    assert.equal(await p.evaluate(() => siegeball.debug.match.siege), false);
+    assert.equal(await p.locator('.wards i').count(), 0);
+    await fast(p, 200, 'm.phase==="halftime"'); await press(p, 'Space'); await fast(p, 900, 'm.phase==="finished"');
+    const end = await state(p); assert.equal(end.phase, 'finished'); log(`classic final ${end.score.join(' to ')}`);
+    await fast(p, 4); await p.waitForSelector('.results');
+  },
+
   /** Sound starts from a real key press, is audible, and never outlives the match. */
   async sound({ page: p, url, log }) {
     await open(p, url);
@@ -68,12 +82,15 @@ export const scenarios = {
     await p.waitForSelector('.picker'); await press(p, 'Enter'); await frames(p); await press(p, 'ArrowRight', 'Enter');
     await p.getByRole('button', { name: 'Kick off' }).click(); await inMatch(p);
     await p.waitForFunction(() => siegeball.debug.mixer.activeLoops === 1, null, { timeout: 10000 });
-    await p.waitForTimeout(1000);
-    const bed = await loud(); assert.ok(bed > 0.002, `crowd audible (${bed.toFixed(4)})`);
     await fast(p, 6, 'm.phase==="play"');
+    // Hold play still and let the kickoff cheer fade, so only the crowd bed is left.
+    await p.evaluate(() => { const m = siegeball.debug.match; window.__step = m.step; m.step = () => {}; });
+    await p.waitForTimeout(6000);
+    const bed = await loud(); assert.ok(bed > 0.002, `crowd audible (${bed.toFixed(4)})`);
     // The heaviest tackle in the game against a quiet moment.
     await p.evaluate(() => { const { match: m, session: s } = siegeball.debug; s.hooks.onEvent({ type: 'hit', who: 1, target: 6, big: true, dislodged: true }); s.hooks.onEvent({ type: 'knockout', who: 1, target: 6 }); void m; });
     const hit = await loud(); assert.ok(hit > bed * 1.8, `big hit (${hit.toFixed(3)}) stands out from the crowd (${bed.toFixed(3)})`);
+    await p.evaluate(() => { delete siegeball.debug.match.step; });
     await press(p, 'Escape'); await p.waitForSelector('.pause'); await p.waitForTimeout(700);
     const paused = await loud(); assert.ok(paused < 0.0005, `paused is quiet (${paused})`);
     await menu(p, 'Settings'); await p.getByRole('tab', { name: 'Sound' }).click();

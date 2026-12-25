@@ -21,6 +21,8 @@ export interface Clip<F> {
   loop: boolean;
   /** Ground covered by one full cycle, in world units. Set for locomotion so feet can grip the pitch. */
   stride?: number;
+  /** How much of a full two-step cycle these frames cover, when only some of a sheet is used. Default 1. */
+  part?: number;
   /** Drawn motion: the renderer must not add bobbing, stretching or tilting of its own. */
   authored: boolean;
 }
@@ -74,7 +76,7 @@ export class AnimSet<F> {
   }
 }
 
-/** Slowest and fastest a drawn cycle may be played, in cycles per second. */
+/** Slowest and fastest a drawn two-step cycle may be played, in cycles per second. */
 const CADENCE: [number, number] = [0.7, 2.3];
 
 /** Plays clips for one character. Phase is a fraction of the cycle, so swapping direction never restarts it. */
@@ -90,7 +92,8 @@ export class Animator<F> {
   /** Advance a movement cycle by ground covered. */
   travel(r: Resolved<F>, distance: number, dt: number) {
     const speed = dt > 0 ? distance / dt : 0;
-    const rate = r.clip.stride ? Math.min(CADENCE[1], Math.max(CADENCE[0], speed / r.clip.stride)) : 1000 / clipMs(r.clip);
+    const part = r.clip.part ?? 1;
+    const rate = r.clip.stride ? Math.min(CADENCE[1] / part, Math.max(CADENCE[0] / part, speed / r.clip.stride)) : 1000 / clipMs(r.clip);
     return this.advance(r, rate * dt);
   }
   /** Advance by time at the clip's own speed. */

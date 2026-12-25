@@ -5,6 +5,9 @@ Original browser arcade sport | Three.js | Game design and implementation brief
 ### Creative mandate
 Build a responsive, hilarious, physical fantasy sport with a cel-shaded cartoon look. Prioritize fast matches, satisfying ball handling, readable action and comedy over realism. The tone is a medieval sporting spectacle where the crowd cheers for both a good shot and a ridiculous pratfall. Use original characters, uniforms, arena layouts, rules, branding and artwork. Do not recreate another game's specific assets or rules.
 
+### Siege rules (v2, the main game)
+The sport is now about breaking into a fortress. Full design: [SIEGE-REVISION-PROPOSAL.md](SIEGE-REVISION-PROPOSAL.md); how it was built and tuned: [IMPLEMENTATION.md](IMPLEMENTATION.md) and [V2-REPORT.md](V2-REPORT.md). The match rules below are kept as the optional Classic mode.
+
 ### Match rules
 - Five athletes per team, two teams. All athletes are active; the user controls one and can switch. Teammate AI handles support, defense and positioning.
 - A glowing magical Siegestone spawns at midfield. Carry it, pass it, lob it or launch it into the opponent's elevated fortress gate.

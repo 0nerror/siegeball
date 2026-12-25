@@ -184,7 +184,7 @@ export class App {
       this.resultsIn = -1; this.scale = 1; this.frames = this.slowFrames = 0;
       this.play();
       this.resize();
-      this.mixer.loop('crowd.bed', 0.8);
+      this.mixer.loop('crowd.bed', 1.5);
     } catch (err) {
       if (token !== this.token) return;
       console.error(err);
