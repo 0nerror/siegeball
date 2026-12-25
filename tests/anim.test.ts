@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AnimSet, Animator, DIRS, clipMs, frameAt, type Clip } from '../src/render/anim';
+import { AnimSet, Animator, DIRS, clipMs, frameAt, phaseOf, tackleStages, type Clip } from '../src/render/anim';
 
 const clip = (id: string, ms: number[], over: Partial<Clip<string>> = {}): Clip<string> => ({ loop: true, authored: true, frames: ms.map((m, i) => ({ frame: `${id}${i}`, mirror: false, ms: m })), ...over });
 const kit = () => { const s = new AnimSet<string>(); for (const d of DIRS) s.add('idle', d, clip(`idle${d}`, [1000], { authored: false })); for (const d of ['E', 'W', 'S', 'N'] as const) s.add('run', d, clip(`key${d}`, [100, 100], { authored: false })); return s.add('windup', 'E', clip('wind', [100], { authored: false })); };
@@ -51,5 +51,25 @@ describe('animation', () => {
     const an = new Animator<string>(), r = { clip: half, mirror: false, action: 'run' as const, dir: 'E' as const };
     for (let i = 0; i < 15; i++) an.travel(r, 7 / 60, 1 / 60); // 1.75 units at 7 a second
     expect(an.phase).toBeCloseTo(1.75 / 2, 5);
+  });
+  it('lets drawn motion stand in only for its own kind of action', () => {
+    const s = kit().add('windup', 'E', clip('drawnWind', [50, 50, 50, 50], { loop: false })).add('throw', 'E', clip('drawnThrow', [50, 50], { loop: false }));
+    expect(s.resolve('windup', 'E').clip.frames[0]!.frame).toBe('drawnWind0');
+    expect(s.resolve('pass', 'E').clip.frames[0]!.frame).toBe('drawnThrow0');
+    for (const a of ['leap', 'celebrate', 'special'] as const) expect(s.resolve(a, 'E').clip.frames[0]!.frame).toBe('wind0');
+  });
+  it('never flips lopsided art, and keeps the old pose for that side', () => {
+    const s = kit().add('windup', 'E', clip('drawn', [50, 50], { loop: false, oneSided: true }));
+    expect(s.resolve('windup', 'E')).toMatchObject({ mirror: false, clip: { authored: true } });
+    expect(s.resolve('windup', 'NW', 'W', -1)).toMatchObject({ mirror: true, clip: { authored: false } });
+  });
+  it('lines the drawn impact up with the real one', () => {
+    const c = clip('t', Array(8).fill(75), { loop: false }); c.frames[4]!.events = ['contact'];
+    const g = tackleStages(c);
+    expect([g.windup, g.hit, g.lunge]).toEqual([0.375, 0.5, 0.625]);
+    expect(phaseOf(c, 4)).toBe(0.5);
+    const a = new Animator<string>(), r = { clip: c, mirror: false, action: 'tackle' as const, dir: 'E' as const };
+    a.sync(r, g.windup + 0.02); expect(a.index).toBe(3);
+    a.sync(r, g.hit); expect(a.index).toBe(4); // caught someone early in the lunge
   });
 });

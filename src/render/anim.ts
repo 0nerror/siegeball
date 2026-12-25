@@ -25,6 +25,26 @@ export interface Clip<F> {
   part?: number;
   /** Drawn motion: the renderer must not add bobbing, stretching or tilting of its own. */
   authored: boolean;
+  /** Lopsided armour: never flip this drawing for the opposite heading. */
+  oneSided?: boolean;
+  /** Quickest this cycle may be played, in full cycles per second. */
+  maxRate?: number;
+  /** Where the throwing hand is on each frame: world units ahead of and above the feet. */
+  hand?: [number, number][];
+}
+
+/** Cycle phase at which a frame starts. */
+export function phaseOf(c: Clip<unknown>, index: number): number {
+  let t = 0;
+  for (let i = 0; i < Math.min(index, c.frames.length); i++) t += c.frames[i]!.ms;
+  return t / clipMs(c);
+}
+
+/** Progress ranges for the three stages of a tackle, taken from where the drawing makes contact. */
+export function tackleStages(c: Clip<unknown>): { windup: number; lunge: number; hit: number } {
+  const k = c.frames.findIndex((f) => f.events?.includes('contact'));
+  if (k < 1 || k >= c.frames.length - 1) return { windup: 0.3, lunge: 0.65, hit: 0.65 };
+  return { windup: phaseOf(c, k - 1), lunge: phaseOf(c, k + 1), hit: phaseOf(c, k) };
 }
 
 export const clipMs = (c: Clip<unknown>) => c.frames.reduce((n, f) => n + f.ms, 0);
@@ -41,6 +61,7 @@ const FALLBACK: Partial<Record<Action, Action>> = {
   sprint: 'run', carry: 'run', pass: 'throw', throw: 'windup', catch: 'idle', leap: 'windup', dodge: 'idle',
   fall: 'stagger', knockout: 'fall', getup: 'knockout', celebrate: 'windup', sulk: 'idle', special: 'windup', run: 'idle',
 };
+const MOVING = new Set<Action>(['run', 'sprint', 'carry']);
 const CARDINAL: Record<Dir, Dir> = { S: 'S', SE: 'E', E: 'E', NE: 'E', N: 'N', NW: 'W', W: 'W', SW: 'W' };
 const FLIP: Record<Dir, Dir> = { S: 'S', SE: 'SW', E: 'W', NE: 'NW', N: 'N', NW: 'NE', W: 'E', SW: 'SE' };
 
@@ -48,26 +69,31 @@ export interface Resolved<F> { clip: Clip<F>; mirror: boolean; action: Action; d
 
 /** All the clips one character type owns. */
 export class AnimSet<F> {
-  private clips = new Map<string, Clip<F>>();
-  add(action: Action, dir: Dir, clip: Clip<F>) { if (clip.frames.length) this.clips.set(`${action}:${dir}`, clip); return this; }
-  get(action: Action, dir: Dir) { return this.clips.get(`${action}:${dir}`); }
+  private drawn = new Map<string, Clip<F>>();
+  /** The original key poses stay underneath, for headings and actions that have nothing better. */
+  private poses = new Map<string, Clip<F>>();
+  add(action: Action, dir: Dir, clip: Clip<F>) { if (clip.frames.length) (clip.authored ? this.drawn : this.poses).set(`${action}:${dir}`, clip); return this; }
+  get(action: Action, dir: Dir, posesOnly = false) { const k = `${action}:${dir}`; return (posesOnly ? undefined : this.drawn.get(k)) ?? this.poses.get(k); }
   /** True when there is dedicated drawn motion for this action, not a stand-in. */
   has(action: Action, dir: Dir) { return !!this.get(action, dir)?.authored; }
-  *all() { yield* this.clips.values(); }
+  *all() { yield* this.drawn.values(); yield* this.poses.values(); }
 
   /**
    * Best clip for an action and heading. Order: exact, the four-way heading the caller prefers, side art
-   * (mirrored when `side` is left), then the same search on the next-best action.
+   * (mirrored when `side` is left), then the same search on the next-best action. Drawn motion only stands in
+   * for its own kind: a leap borrows the old arms-up pose, not the start of a throw.
    */
   resolve(action: Action, dir: Dir, card: Dir = CARDINAL[dir], side: 1 | -1 = 1): Resolved<F> {
     for (let a: Action | undefined = action, guard = 0; a && guard < 8; a = FALLBACK[a], guard++) {
-      const exact = this.get(a, dir);
+      const poses = !(a === action || MOVING.has(a) || (action === 'pass' && a === 'throw'));
+      const exact = this.get(a, dir, poses);
       if (exact) return { clip: exact, mirror: false, action: a, dir };
-      const four = this.get(a, card);
+      const four = this.get(a, card, poses);
       if (four) return { clip: four, mirror: false, action: a, dir: card };
-      const s: Dir = side > 0 ? 'E' : 'W', flat = this.get(a, s);
+      const s: Dir = side > 0 ? 'E' : 'W', flat = this.get(a, s, poses);
       if (flat) return { clip: flat, mirror: false, action: a, dir: s };
-      const other = this.get(a, FLIP[s]);
+      let other = this.get(a, FLIP[s], poses);
+      if (other?.oneSided) other = this.get(a, FLIP[s], true);
       if (other) return { clip: other, mirror: true, action: a, dir: s };
     }
     const idle = this.get('idle', dir) ?? this.get('idle', 'S');
@@ -93,7 +119,7 @@ export class Animator<F> {
   travel(r: Resolved<F>, distance: number, dt: number) {
     const speed = dt > 0 ? distance / dt : 0;
     const part = r.clip.part ?? 1;
-    const rate = r.clip.stride ? Math.min(CADENCE[1] / part, Math.max(CADENCE[0] / part, speed / r.clip.stride)) : 1000 / clipMs(r.clip);
+    const rate = r.clip.stride ? Math.min((r.clip.maxRate ?? CADENCE[1]) / part, Math.max(CADENCE[0] / part, speed / r.clip.stride)) : 1000 / clipMs(r.clip);
     return this.advance(r, rate * dt);
   }
   /** Advance by time at the clip's own speed. */
@@ -106,8 +132,7 @@ export class Animator<F> {
 
   private enter(r: Resolved<F>) {
     if (r.action !== this.action) {
-      const moving = (a: Action | null) => a === 'run' || a === 'sprint' || a === 'carry';
-      if (!(moving(r.action) && moving(this.action))) this.phase = 0;
+      if (!(MOVING.has(r.action) && this.action && MOVING.has(this.action))) this.phase = 0;
       this.action = r.action; this.done = false; this.index = -1;
     }
     this.clip = r.clip;
