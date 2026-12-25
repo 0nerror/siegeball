@@ -97,7 +97,7 @@ Two style notes, no redraw needed: Scrapheap stands with feet together when thro
 
 Same cell sizes, scale, feet position and file layout as now.
 
-1. **One parts sheet for one more team, once Chris picks it.** Graveyard is the best choice. Use the changes listed in [JOINTED-ANIMATION.md](JOINTED-ANIMATION.md).
+1. **One parts sheet for Graveyard.** Everything needed is in [GRAVEYARD-JOINTED-BRIEF.md](GRAVEYARD-JOINTED-BRIEF.md).
 2. **Fall, knocked out, stagger, get up.** Every good tackle still ends in an old single pose, so this matters more than item 3. Sizes and timings are in V2-REPORT.md, section 5.
 3. **Throws and tackles toward (S) and away from (N) the viewer.** About a quarter of tackles go straight up or down the screen and still show no tackle drawing.
 
