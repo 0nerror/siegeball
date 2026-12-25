@@ -1,0 +1,307 @@
+{
+  "version": 1,
+  "team": "redhorn",
+  "direction": "E",
+  "image": "redhorn-e-parts.png",
+  "imageSize": [
+    1280,
+    864
+  ],
+  "pixelsPerMetre": 206,
+  "nominalCharacterHeightMetres": 3.3,
+  "coordinateConvention": "All rects are x,y,width,height in atlas pixels. Joints and opaqueBounds use local crop coordinates measured from the top-left of each rect; x right, y down.",
+  "jointQuality": "Hand-estimated starting pivots, tune in baker. Guide is painted reference only; not a baked pose.",
+  "parts": {
+    "torso_a": {
+      "rect": [
+        32,
+        32,
+        397,
+        382
+      ],
+      "opaqueBounds": [
+        11,
+        11,
+        375,
+        360
+      ],
+      "joints": {
+        "nearShoulder": [
+          90,
+          197
+        ],
+        "farShoulder": [
+          301,
+          196
+        ],
+        "waist": [
+          168,
+          350
+        ],
+        "nearHip": [
+          162,
+          360
+        ],
+        "farHip": [
+          190,
+          360
+        ]
+      }
+    },
+    "torso_b": {
+      "rect": [
+        464,
+        32,
+        399,
+        382
+      ],
+      "opaqueBounds": [
+        11,
+        11,
+        377,
+        360
+      ],
+      "joints": {
+        "nearShoulder": [
+          156,
+          203
+        ],
+        "farShoulder": [
+          284,
+          190
+        ],
+        "waist": [
+          177,
+          351
+        ],
+        "nearHip": [
+          170,
+          361
+        ],
+        "farHip": [
+          198,
+          361
+        ]
+      }
+    },
+    "guide": {
+      "rect": [
+        912,
+        32,
+        302,
+        361
+      ],
+      "opaqueBounds": [
+        11,
+        10,
+        280,
+        340
+      ],
+      "referenceOnly": true,
+      "nominalScale": 0.5
+    },
+    "skirt": {
+      "rect": [
+        32,
+        456,
+        282,
+        194
+      ],
+      "opaqueBounds": [
+        11,
+        10,
+        261,
+        174
+      ],
+      "joints": {
+        "waist": [
+          164,
+          20
+        ]
+      }
+    },
+    "near_upper_arm": {
+      "rect": [
+        346,
+        456,
+        129,
+        225
+      ],
+      "opaqueBounds": [
+        10,
+        10,
+        109,
+        205
+      ],
+      "joints": {
+        "shoulder": [
+          66,
+          52
+        ],
+        "elbow": [
+          53,
+          193
+        ]
+      }
+    },
+    "near_forearm": {
+      "rect": [
+        510,
+        456,
+        93,
+        200
+      ],
+      "opaqueBounds": [
+        10,
+        10,
+        73,
+        180
+      ],
+      "joints": {
+        "elbow": [
+          45,
+          46
+        ],
+        "grip": [
+          53,
+          166
+        ]
+      }
+    },
+    "far_upper_arm": {
+      "rect": [
+        638,
+        456,
+        115,
+        213
+      ],
+      "opaqueBounds": [
+        10,
+        10,
+        95,
+        193
+      ],
+      "joints": {
+        "shoulder": [
+          59,
+          50
+        ],
+        "elbow": [
+          50,
+          182
+        ]
+      }
+    },
+    "far_forearm": {
+      "rect": [
+        790,
+        456,
+        87,
+        189
+      ],
+      "opaqueBounds": [
+        10,
+        10,
+        67,
+        169
+      ],
+      "joints": {
+        "elbow": [
+          44,
+          43
+        ],
+        "grip": [
+          47,
+          154
+        ]
+      }
+    },
+    "thigh": {
+      "rect": [
+        912,
+        456,
+        140,
+        226
+      ],
+      "opaqueBounds": [
+        10,
+        10,
+        120,
+        206
+      ],
+      "joints": {
+        "hip": [
+          70,
+          47
+        ],
+        "knee": [
+          72,
+          192
+        ]
+      }
+    },
+    "shin": {
+      "rect": [
+        1090,
+        456,
+        103,
+        212
+      ],
+      "opaqueBounds": [
+        10,
+        10,
+        83,
+        192
+      ],
+      "joints": {
+        "knee": [
+          56,
+          46
+        ],
+        "ankle": [
+          51,
+          185
+        ]
+      }
+    },
+    "hoof": {
+      "rect": [
+        32,
+        688,
+        139,
+        115
+      ],
+      "opaqueBounds": [
+        10,
+        10,
+        119,
+        95
+      ],
+      "joints": {
+        "ankle": [
+          50,
+          38
+        ],
+        "ground": [
+          70,
+          105
+        ]
+      }
+    }
+  },
+  "layering": [
+    "far arm",
+    "far leg (darkened at bake)",
+    "near leg",
+    "skirt",
+    "torso",
+    "near arm; torso shoulder-pad overlay if needed"
+  ],
+  "notes": [
+    "Torso contains head, horns, cuirass, shoulder pads and belt. Both versions share the same character design.",
+    "Skirt contains waistband; tuck it underneath belt without doubling belt height.",
+    "Use the same thigh, shin and hoof for each leg; shade far leg in the bake.",
+    "Joint caps intentionally overlap adjacent parts. Do not trim to the visible portion at the current angle.",
+    "No baked animation frames included."
+  ]
+}

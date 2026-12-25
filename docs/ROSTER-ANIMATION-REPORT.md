@@ -2,11 +2,22 @@
 
 Covers the packs in [ROSTER-ANIMATION-PACK.md](ROSTER-ANIMATION-PACK.md) and the follow-up art in [ANIMATION-FOLLOWUP.md](ANIMATION-FOLLOWUP.md) and [ANIMATION-RUN-PASS.md](ANIMATION-RUN-PASS.md).
 
-**In short:** every drawing supplied so far is in the game, except the frames listed as "not shown" below. Every team throws and tackles with new art in both directions. Front and rear runs land on the correct foot. Redhorn SE and SW are the first diagonal runs whose legs truly alternate. For the other side and diagonal runs, see [JOINTED-ANIMATION.md](JOINTED-ANIMATION.md): **bake them from jointed parts instead of drawing every frame.**
+**In short:** every drawing supplied so far is in the game, except the frames listed as "not shown" below. Every team throws and tackles with new art in both directions. Front and rear runs land on the correct foot. Redhorn SE and SW are the first diagonal runs whose legs truly alternate. **New: Redhorn's run to the right (E) is now baked from jointed parts.** See below.
 
 Rules, computer players, balance and sound are untouched.
 
-## Latest pass: Redhorn pilot and repairs
+## Jointed Redhorn E run: approved and in the game
+
+![Old run on the left, jointed run on the right](images/redhorn-jointed-loop.webp)
+
+- **It works.** Eight poses baked from ten painted parts, with legs that alternate and a costume that never changes.
+- **Better than the old run:** about half the foot sliding (8% of ground covered, against 16%) and smaller jumps between frames.
+- **Worse than the old run:** single poses are less powerful, and the limbs look lumpier up close.
+- **Other teams:** suitable for all their side runs. Graveyard is the best next choice and Silverwind the hardest. Diagonals are untested.
+
+Full results, films and the changes needed in the next parts sheet are in [JOINTED-ANIMATION.md](JOINTED-ANIMATION.md).
+
+## Previous pass: Redhorn diagonals and repairs
 
 | Art | Verdict |
 |---|---|
@@ -75,9 +86,8 @@ The files are clean: no clipped limbs, consistent feet position, and the frames 
 |---|---|---|
 | Scrapheap | NE 0–1, W 2, SW 2 | Bracer on the wrong arm. Not shown |
 | Redhorn | W 2–3 | Chest turns away. Not shown |
-| Redhorn | E | Chest twists on every step |
 | Ironjaw | E, W, NW fully; NE, SW, SE 4–7 | As listed in [V2-REPORT.md](V2-REPORT.md) |
-| All five newer teams | E, SE, NE, W, SW, NW (Redhorn: E, NE, W, NW) | Only four poses, and the same leg leads both steps |
+| All five newer teams | E, SE, NE, W, SW, NW (Redhorn: only NE, W, NW) | Only four poses, and the same leg leads both steps |
 
 Nice to have: an in-between after throw frame 1 for Ironjaw and Redhorn facing right, and a steadier back foot in Stonewall tackle frame 5.
 
@@ -87,7 +97,7 @@ Two style notes, no redraw needed: Scrapheap stands with feet together when thro
 
 Same cell sizes, scale, feet position and file layout as now.
 
-1. **One sheet of separate body parts: Redhorn facing right (E).** The exact list is in [JOINTED-ANIMATION.md](JOINTED-ANIMATION.md). If the result is good, do the same for the other side and diagonal runs.
+1. **One parts sheet for one more team, once Chris picks it.** Graveyard is the best choice. Use the changes listed in [JOINTED-ANIMATION.md](JOINTED-ANIMATION.md).
 2. **Fall, knocked out, stagger, get up.** Every good tackle still ends in an old single pose, so this matters more than item 3. Sizes and timings are in V2-REPORT.md, section 5.
 3. **Throws and tackles toward (S) and away from (N) the viewer.** About a quarter of tackles go straight up or down the screen and still show no tackle drawing.
 
@@ -105,6 +115,8 @@ Baked or drawn, runs should follow this order, so nothing needs rearranging:
 | 5 | Body passes over the right foot |
 | 6 | Right foot pushes off behind, left knee drives forward |
 | 7 | In the air, **left** foot reaching forward |
+
+The feet may be swapped, but start on the same foot as that team's front run. Redhorn starts on the right.
 
 Then check four things: the foot reaching in frame 3 is the foot landing in frame 4; the same for 7 and 0; the head is the same size in all eight; and the chest faces the same way throughout.
 
@@ -129,8 +141,8 @@ Full computer matches with every team playing, repeated after the latest pass fo
 
 ## Performance and tests
 
-- Graphics memory: about 50 MB a team, 58 MB for Scrapheap, 71 MB for Redhorn, 111 MB for Ironjaw. Only the two teams playing are kept.
+- Graphics memory: about 50 MB a team, 58 MB for Scrapheap, about 75 MB for Redhorn, 111 MB for Ironjaw. Only the two teams playing are kept.
 - Scene update: under 0.1 ms a frame on average. Frame rate on a real graphics card is not measured.
-- 85 unit tests and 13 browser play-throughs pass. New checks cover separate left and right art, a hand position for every wind-up, and two landings in every full run.
+- 87 unit tests and 13 browser play-throughs pass. One two-player check failed now and then, on the old version too: it read a player's speed just as control passed to a teammate. It now waits a moment. Other checks cover separate left and right art, a hand position for every wind-up, and two landings in every full run.
 - All clips also ran in `anim.html` at normal and quarter speed without errors. Its "Every drawn frame" box shows sheets in their original order.
 - Motion was judged from film strips and measurements, not by watching it live.

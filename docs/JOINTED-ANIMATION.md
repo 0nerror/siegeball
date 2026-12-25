@@ -1,74 +1,98 @@
-# Jointed (layered skeletal) animation: is it worth it?
+# Jointed animation: Redhorn pilot result
 
-**Yes, for side and diagonal runs, if the joints are used to make the frames and not to draw them live.** Build each character once from separate painted parts, pose the parts with a skeleton, then save eight flat frames in the sheet format the game already uses. The painted style stays, the costume cannot change between frames, and the correct foot lands every time.
+**The method works, and it suits side-on runs for every team.** Redhorn now has an eight-pose run facing right (E), baked from ten painted parts. It moves better than the current run, but its single poses are less powerful. **Chris approved it, and the game now uses it.** The old drawings are kept.
 
-## What was tested
+## See it
 
-I cut one existing Redhorn drawing into thigh, shin and boot, jointed them, and used the same leg for both sides. Two existing drawings supplied the upper body, one for each arm swing. No new art was made.
+At match speed. The left shows the old run, the right shows the jointed run. (The labels in these films were made before approval.)
 
-![Top: jointed test. Middle: the run in the game now. Bottom: the test in a real match](images/jointed-run-test.jpg)
+![Both runs at match speed](images/redhorn-jointed-loop.webp)
 
-| Question | Result |
-|---|---|
-| Do the legs alternate? | Yes, in all eight frames |
-| Does it keep the painted look? | Yes. Every pixel comes from the existing art |
-| Does the game need renderer changes? | No. The sheet ran in a real match with none |
-| Is it good enough to ship? | No. Knee, ankle and hip seams show up close |
+At quarter speed:
 
-The seams come from missing art, not from the method. When a leg bends, it uncovers areas that were never painted, such as the top of the thigh under the skirt. A proper parts sheet fixes that.
+![Both runs at quarter speed](images/redhorn-jointed-slow.webp)
 
-The test is an experiment only. The game does not use it. To repeat it, run `scripts/jointed-run-test.py`.
+The same moments of the same match, played with each run:
 
-## Two ways to use it
+![Both runs in a real match](images/redhorn-jointed-match.webp)
 
-| | Bake to flat frames (recommended) | Animate live in Three.js |
+All frames, with the current four at the bottom:
+
+![Eight baked frames above the four current drawings](images/redhorn-jointed-frames.jpg)
+
+## Comparison
+
+| | Old run | Jointed run |
 |---|---|---|
-| Changes to the game | None | New rig loader, poser and part renderer |
-| Outline, shadow, hit flash, afterimages | Work as they do now | Must first combine the parts into one picture per player, every frame |
-| Speed | Same as now | About 10 more off-screen drawings a frame, on top of roughly 100 draw calls |
-| Graphics memory | About 4–8 MB for each eight-frame direction | Lower for each direction, plus about 10 MB for the combined pictures |
-| Smoothness | 8 frames, or 12 if wanted | Perfectly smooth, but can look like a paper puppet beside hand-drawn frames |
-| Risk | Low | Medium |
+| Legs | Same leg leads both steps | **Alternate properly** |
+| Poses in a cycle | 4 | **8** |
+| Planted foot slides, as a share of ground covered | About 16% | **About 8%** |
+| Outline of head, chest and arms changes, per frame | 26–35% | **12–24%**, partly because there are twice as many frames |
+| Costume | Boots; pads vary between drawings | **Same parts in every frame**, split hooves as in S and N |
+| Power of each pose | **Deeper lunge, heavier limbs** | More upright, limbs look lumpier |
+| Colour and brightness | Reference | Very close, slightly richer |
+| Download | 4 cells of a shared 1.5 MB sheet | 0.25 MB more |
+| Graphics memory | About 4 MB | About 8 MB |
 
-The live costs are estimates, not measurements. Baking also leaves the door open: the same parts and skeleton could be animated live later.
+In two full matches played with each run, scores, turns and player movement were identical. The stride never restarted in about 7,900 Redhorn turns. Turns into and out of SE, NE and S look right in film strips.
 
-## Where it fits
+## What I tuned
 
-| Motion | Method |
-|---|---|
-| Runs: E and W | Jointed. Best fit, since limbs swing flat across the picture |
-| Runs: SE, SW, NE, NW | Jointed, with its own parts for each view. Try it after E works. Redhorn SE and SW are already good |
-| Runs: S and N | Keep the drawings. Limbs point at the viewer, which flat parts cannot show |
-| Throws and tackles | Keep the drawings. They are already the strongest art |
-| Falls, knockouts, getting up | Draw the key poses. Joints could add in-betweens later |
+- **Limbs were widened** by 22–46%, but lengthened by only 4–20%. The painted parts are much slimmer than the current Redhorn.
+- **Elbows and knees:** each rounded joint end is cut to the limb beneath it, which removed the "ball joint" look.
+- **Shoulder:** the pad is cut from the chest and drawn again over the arm. It slides forward and back as the arm swings, which softens the change between the two chest drawings.
+- **Head:** enlarged 14% and tipped back, so he looks ahead while the body leans 18 degrees.
+- **Skirt:** drapes over whichever thigh is lifted.
+- **Feet:** posed for exactly 5.2 m a stride, the same as the current run. He starts on the right foot, like the front run.
+- **Brightness:** raised about 9% to match the other sheets.
 
-Ironjaw and Scrapheap need separate parts for left and right, because of their armour. The other four can be mirrored.
+## Faults that remain
 
-## Brief for ChatGPT: the first parts sheet
+- The two chest drawings differ most in the fur on his back, so the hump grows and shrinks once a stride.
+- Upper arms and thighs look knobbly up close. That is in the painted parts.
+- Hooves here do not match the boots in the SE, SW, NE, NW and W runs.
+- Motion was judged from film strips and measurements, not by watching it live.
 
-**Redhorn, facing right (E).** One transparent image, matching the current E drawing in style, light and colour. Parts must not touch. Each is painted whole, **including the areas other parts normally hide**.
+## Is it suitable for the other teams?
 
-| Part | Notes |
-|---|---|
-| Upper body A | Head, horns, chest, shoulder pads and belt. No arms, no skirt. Chest as in E frame 0 |
-| Upper body B | The same, chest turned as in E frame 1 |
-| Skirt | On its own, with the full waistband |
-| Near upper arm, near forearm with fist | Round, fully painted shoulder and elbow ends |
-| Far upper arm, far forearm with fist | The same |
-| Thigh | Straight, hanging down. Hip end painted well past where the skirt covers it |
-| Shin with greave | Straight. Round, furry knee end that overlaps the thigh |
-| Hoof | Flat on the ground, with a round ankle end. Split hoof, not a boot |
+**Yes, for side runs (E and W).** Diagonals should work with their own parts, but nobody has tested one yet. Front and rear runs should stay drawn, because flat parts cannot point at the viewer. So should throws, tackles and falls.
 
-- One thigh, shin and hoof serve both legs. The game darkens the far one.
-- Scale: 206 pixels a metre, twice the current sheets, so rotating stays sharp. Redhorn is 3.3 m tall, so about 680 pixels.
-- Paint limbs straight and side-on, with no shadows from other parts.
-- Leave at least 20 clear pixels between parts, and clean the edges: no pale halo.
-- Include a small picture of the assembled character as a guide.
+| Team | Fit | Why |
+|---|---|---|
+| Graveyard | Best | Knee guards and bracers hide the joints. The cape needs its own part |
+| Stonewall | Very good | Knee guards, wraps and boots cover most joints |
+| Scrapheap | Very good | A bracer fixed to one arm ends the wrong-arm fault. Needs separate left and right parts |
+| Ironjaw | Good, and needs it most | Side runs can show only half their frames today. Needs separate left and right parts |
+| Silverwind | Hardest | Long, smooth, slim limbs show every joint. Do this team last |
 
-## Suggested plan
+These are judgements from the current art. Only Redhorn has been tested.
 
-1. ChatGPT paints the Redhorn E parts sheet: 10 parts, plus the guide picture.
-2. I build the baking tool, pose the eight frames, and test them in matches beside the current run.
-3. If you like it, repeat for the other teams' E, then NE and SE, mirroring where possible.
+## Changes to the parts sheet for the next team
 
-If step 2 disappoints, the only cost is one sheet of art. Nothing in the game changes until you approve it.
+1. **Paint limbs at their final thickness.** Lay them over the current run drawing to check.
+2. **Give the shoulder pad its own part.** Do the same for knee guards.
+3. **Give the head its own part**, with a full neck, so it can stay level.
+4. **Add a third chest**, halfway between A and B, and keep the back and belt the same outline in all three.
+5. **Fade out the outline on rounded joint ends**, and paint smoother muscle.
+6. **Match the brightness** of the current sheets.
+
+Keep the scale, the spacing, the clean edges and the joint list exactly as they were. Those were all correct.
+
+## Next steps
+
+1. **Done:** the sheet is in the game, in `animation-jointed/redhorn`.
+2. **Needs Chris's approval:** mirror it for W, where only two of the four drawings are shown today.
+3. **Needs Chris's approval:** order parts for one more team, ideally Graveyard.
+
+**To go back to the old run,** open `src/data/animations.ts` and delete two lines under `redhorn`: the `skip` line and the `animation-jointed/redhorn` line.
+
+## Using the tools
+
+- `python3 scripts/bake-jointed.py` rebuilds the sheet in about 8 seconds. Poses, sizes and lean are tables near the middle of the file. It needs Python with Pillow and NumPy.
+- `npm run dev`, then open `anim.html?team=redhorn` for the viewer, or `dev.html?home=redhorn` for a match.
+- To test new art before approval, list it under `TRIAL_PACKS` in `src/data/animations.ts` and add `&trial` to either address.
+- Loose parts and trial art are left out of the published game.
+
+## Why bake instead of animating live?
+
+Baked frames are ordinary pictures, so outlines, shadows, hit flashes and speed need no new code. Animating the parts live would need a new renderer and about 10 more off-screen drawings a frame. The same parts could still be used that way later.

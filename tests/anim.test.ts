@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
-import { ANIMATION_PACKS } from '../src/data/animations';
+import { ANIMATION_PACKS, TRIAL_PACKS } from '../src/data/animations';
 import { AnimSet, Animator, DIRS, clipMs, frameAt, phaseOf, tackleStages, type Clip } from '../src/render/anim';
 
 const clip = (id: string, ms: number[], over: Partial<Clip<string>> = {}): Clip<string> => ({ loop: true, authored: true, frames: ms.map((m, i) => ({ frame: `${id}${i}`, mirror: false, ms: m })), ...over });
@@ -101,5 +101,17 @@ describe('animation packs on disk', () => {
       if (act === 'throw') expect(c.frames[0]!.events).toContain('release');
       if (act === 'tackle') expect(c.frames[4]!.events).toContain('contact');
     }
+  });
+  it('keeps art on trial out of the game', () => {
+    const live = new Set(packs.map(({ p }) => p.folder));
+    for (const p of Object.values(TRIAL_PACKS).flat()) {
+      expect(live.has(p!.folder)).toBe(false);
+      expect(existsSync(new URL(`${p!.folder}/atlas.json`, root))).toBe(true);
+    }
+  });
+  it('runs Redhorn to the right on the eight jointed poses alone', () => {
+    const runs = packs.filter(({ team, p, clips }) => team === 'redhorn' && p.action === 'run' && clips.E && !p.skip?.E);
+    expect(runs.map(({ p }) => p.folder)).toEqual(['animation-jointed/redhorn']);
+    expect(runs[0]!.clips.E!.frames.map((f) => !!f.events?.includes('step'))).toEqual([true, false, false, false, true, false, false, false]);
   });
 });
