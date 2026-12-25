@@ -109,14 +109,14 @@ describe('animation packs on disk', () => {
       expect(existsSync(new URL(`${p!.folder}/atlas.json`, root))).toBe(true);
     }
   });
-  it('runs Redhorn to the right on the eight jointed poses alone', () => {
-    const runs = packs.filter(({ team, p, clips }) => team === 'redhorn' && p.action === 'run' && clips.E && !p.skip?.E);
-    expect(runs.map(({ p }) => p.folder)).toEqual(['animation-jointed/redhorn']);
+  it.each(['redhorn', 'graveyard'] as const)('runs %s to the right on the eight jointed poses alone', (id) => {
+    const runs = packs.filter(({ team, p, clips }) => team === id && p.action === 'run' && clips.E && !p.skip?.E);
+    expect(runs.map(({ p }) => p.folder)).toEqual([`animation-jointed/${id}`]);
     expect(runs[0]!.clips.E!.frames.map((f) => !!f.events?.includes('step'))).toEqual([true, false, false, false, true, false, false, false]);
   });
-  it('runs Redhorn to the left on the same art, mirrored, with the same foot leading', () => {
-    expect(ANIMATION_PACKS.redhorn!.filter((p) => p.flip).map((p) => p.folder)).toEqual(['animation-jointed/redhorn']);
-    expect(ANIMATION_PACKS.redhorn![0]!.skip?.W).toBeTruthy();
+  it.each(['redhorn', 'graveyard'] as const)('runs %s to the left on the same art, mirrored, with the same foot leading', (id) => {
+    expect(ANIMATION_PACKS[id]!.filter((p) => p.flip).map((p) => p.folder)).toEqual([`animation-jointed/${id}`]);
+    expect(ANIMATION_PACKS[id]![0]!.skip?.W).toBeTruthy();
     const e = clip('e', Array(8).fill(95), { stride: 5.2 }); e.frames[0]!.events = e.frames[4]!.events = ['step'];
     const w = mirrored(e);
     expect(w.frames.map((f) => f.frame)).toEqual(['e4', 'e5', 'e6', 'e7', 'e0', 'e1', 'e2', 'e3']);

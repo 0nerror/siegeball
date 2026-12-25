@@ -81,7 +81,13 @@ export const ANIMATION_PACKS: Partial<Record<TeamId, AnimationPack[]>> = {
   // Baked by scripts/bake-jointed.py. The feet are posed for exactly this stride. See docs/JOINTED-ANIMATION.md.
   { folder: 'animation-jointed/redhorn', action: 'run', stride: 5.2, flip: true },
   actions('redhorn', [[-0.09, 1.72], [-0.39, 2.22], [-0.77, 2.71], [-0.47, 3.13]])],
-  graveyard: [{ folder: 'animation-roster/graveyard', action: 'run', stride: 5, only: { S: [0, 1, 6, 7, 4, 5, 3, 2] } },
+  // N is drawn left foot first; start on the right, as S and the side runs do, so a turn keeps its feet.
+  graveyard: [{
+    folder: 'animation-roster/graveyard', action: 'run', stride: 5, only: { S: [0, 1, 6, 7, 4, 5, 3, 2], N: [4, 5, 6, 7, 0, 1, 2, 3] },
+    skip: { E: 'Replaced by the jointed run below. To go back, remove this line and that pack.', W: 'The same run, mirrored.' },
+  },
+  // Baked by scripts/bake-graveyard.py. The feet are posed for exactly this stride.
+  { folder: 'animation-jointed/graveyard', action: 'run', stride: 5, flip: true },
     actions('graveyard', [[0.15, 1.8], [-0.67, 1.85], [-0.65, 2.49], [-0.51, 2.64]])],
 };
 

@@ -2,7 +2,7 @@
 
 Covers the packs in [ROSTER-ANIMATION-PACK.md](ROSTER-ANIMATION-PACK.md) and the follow-up art in [ANIMATION-FOLLOWUP.md](ANIMATION-FOLLOWUP.md) and [ANIMATION-RUN-PASS.md](ANIMATION-RUN-PASS.md).
 
-**In short:** every drawing supplied so far is in the game, except the frames listed as "not shown" below. Every team throws and tackles with new art in both directions. Front and rear runs land on the correct foot. Redhorn SE and SW are the first diagonal runs whose legs truly alternate. **New: Redhorn's runs to the right (E) and left (W) are now baked from jointed parts.** See below.
+**In short:** every drawing supplied so far is in the game, except the frames listed as "not shown" below. Every team throws and tackles with new art in both directions. Front and rear runs land on the correct foot. Redhorn SE and SW are the first diagonal runs whose legs truly alternate. **New: Redhorn's runs to the right (E) and left (W) are now baked from jointed parts.** See below. **Graveyard's are too**; see [JOINTED-ANIMATION.md](JOINTED-ANIMATION.md).
 
 Rules, computer players, balance and sound are untouched.
 
@@ -57,7 +57,7 @@ The game now plays the existing frames in a corrected order. No art was changed.
 | Silverwind | 0 1 **7 6** 4 5 **2 3** | 0 1 2 **7** 4 5 6 **3** |
 | Scrapheap | 0 1 **6 7** 4 5 **2 3** | 0 **5 6 7** 4 **1 2 3** |
 | Redhorn | 0 1 **7 6** 4 5 **3 2** | 0 **5 6 7** 4 **1 2 3** |
-| Graveyard | 0 1 **6 7** 4 5 **3 2** | As drawn |
+| Graveyard | 0 1 **6 7** 4 5 **3 2** | **4 5 6 7 0 1 2 3**, to start on the same foot as S |
 
 ![Front runs in playing order; the last picture is the first again](images/run-front-order.jpg)
 ![Rear runs in playing order](images/run-rear-order.jpg)
@@ -87,7 +87,7 @@ The files are clean: no clipped limbs, consistent feet position, and the frames 
 |---|---|---|
 | Scrapheap | NE 0–1, W 2, SW 2 | Bracer on the wrong arm. Not shown |
 | Ironjaw | E, W, NW fully; NE, SW, SE 4–7 | As listed in [V2-REPORT.md](V2-REPORT.md) |
-| All five newer teams | E, SE, NE, W, SW, NW (Redhorn: only NE, NW) | Only four poses, and the same leg leads both steps |
+| All five newer teams | E, SE, NE, W, SW, NW (Redhorn: only NE, NW. Graveyard: only the diagonals) | Only four poses, and the same leg leads both steps |
 
 Nice to have: an in-between after throw frame 1 for Ironjaw and Redhorn facing right, and a steadier back foot in Stonewall tackle frame 5.
 
@@ -97,7 +97,7 @@ Two style notes, no redraw needed: Scrapheap stands with feet together when thro
 
 Same cell sizes, scale, feet position and file layout as now.
 
-1. **One parts sheet for Graveyard.** Everything needed is in [GRAVEYARD-JOINTED-BRIEF.md](GRAVEYARD-JOINTED-BRIEF.md).
+1. **One parts sheet for the next team, once Chris picks it.** Graveyard's is done. Stonewall is the suggested next, using a brief like [GRAVEYARD-JOINTED-BRIEF.md](GRAVEYARD-JOINTED-BRIEF.md) with its own measurements.
 2. **Fall, knocked out, stagger, get up.** Every good tackle still ends in an old single pose, so this matters more than item 3. Sizes and timings are in V2-REPORT.md, section 5.
 3. **Throws and tackles toward (S) and away from (N) the viewer.** About a quarter of tackles go straight up or down the screen and still show no tackle drawing.
 
