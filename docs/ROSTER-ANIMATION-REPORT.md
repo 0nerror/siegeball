@@ -98,8 +98,7 @@ Two style notes, no redraw needed: Scrapheap stands with feet together when thro
 Same cell sizes, scale, feet position and file layout as now.
 
 1. **Done: jointed side runs for all six teams.** See [JOINTED-ANIMATION.md](JOINTED-ANIMATION.md).
-2. **Fall, knocked out, stagger, get up.** Every good tackle still ends in an old single pose, so this matters more than item 3. Sizes and timings are in V2-REPORT.md, section 5.
-3. **Throws and tackles toward (S) and away from (N) the viewer.** About a quarter of tackles go straight up or down the screen and still show no tackle drawing.
+2. **Hits, falls, winning, losing and the missing moves,** for all six teams. Everything needed is in [REACTIONS-BRIEF.md](REACTIONS-BRIEF.md), which also covers throws and tackles toward (S) and away from (N) the viewer.
 
 ### Frame order for every new run
 
