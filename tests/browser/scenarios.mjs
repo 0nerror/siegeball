@@ -273,14 +273,14 @@ export const scenarios = {
     await open(p, url);
     await menu(p, 'Practice'); await p.waitForSelector('.poster'); await shot('choose'); await p.locator('.poster').first().click(); await inMatch(p);
     await fast(p, 5, 'm.phase==="play"');
-    assert.match(await text(p, '.lesson'), /Lesson 1 of 10/i); await shot('lesson');
+    assert.match(await text(p, '.lesson'), /Lesson 1 of 11/i); await shot('lesson');
     await p.keyboard.down('KeyD'); await fast(p, 4, 'siegeball.debug.tutorial.index>0');
     await p.keyboard.down('ShiftLeft'); await fast(p, 4, 'siegeball.debug.tutorial.index>1'); await p.keyboard.up('ShiftLeft'); await p.keyboard.up('KeyD');
     assert.equal(await p.evaluate(() => siegeball.debug.tutorial.index), 2);
     await press(p, 'Digit3'); assert.equal(await p.evaluate(() => siegeball.debug.tutorial.index), 3);
     await press(p, 'Digit2'); assert.equal(await p.evaluate(() => siegeball.debug.match.momentum[0]), 100);
     await press(p, 'Digit1'); assert.ok(await p.evaluate(() => siegeball.debug.match.ball.holder >= 0));
-    for (let i = 0; i < 7; i++) await press(p, 'Digit3');
+    for (let i = 0; i < 8; i++) await press(p, 'Digit3');
     await frames(p); assert.match(await text(p, '.lesson'), /Fully trained/);
     assert.equal(await p.evaluate(() => JSON.parse(localStorage['siegeball.save']).tutorialDone), true);
     await press(p, 'Escape'); await p.waitForSelector('.pause'); await menu(p, 'Finish practice'); await p.waitForSelector('.screen.title');

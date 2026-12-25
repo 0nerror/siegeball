@@ -902,7 +902,7 @@ export class Match {
     let near = 9;
     for (const e of this.side(other(a.side))) if (e.state !== 'down') near = Math.min(near, dist2d(e.pos, a.pos));
     const spread = (0.6 + (10 - R.accuracy) * 0.12) * (0.35 + dist / 12)
-      * (sweet ? 0.35 : 0.85 + c * 0.7) * (near < 2 ? 1.3 : 1) * this.brains[a.side].aimError(a);
+      * (sweet ? 0.35 : 0.85 + c * 0.7) * (near < 2 ? 1.3 : 1) * SIEGE.spread[a.team.id] * this.brains[a.side].aimError(a);
     const tx = clamp(p.x + this.rng.bell() * spread * 1.7, -14, 14), ty = Math.max(0.5, p.y + this.rng.bell() * spread * 0.7);
     this.release(a, 'shot');
     b.lob = false; b.rocket = rocket; b.receiver = -1;

@@ -125,7 +125,9 @@ export const SIEGE = {
   jamAfter: 60,
   quakeBonus: 3,
   /** How quickly each signature move charges. The side with the frailest players gets to use its toys most. */
-  charge: { earthshaker: 0.95, fortress: 0.8, windstep: 0.95, rocket: 2.2, stampede: 2, seconddeath: 0.68 },
+  charge: { earthshaker: 1.05, fortress: 0.82, windstep: 0.75, rocket: 2.5, stampede: 2.3, seconddeath: 0.45 },
+  /** Throw spread at fortress targets by team, set from AI-vs-AI results. Below 1 is steadier. */
+  spread: { ironjaw: 0.88, stonewall: 1, silverwind: 1.22, scrapheap: 0.8, redhorn: 0.62, graveyard: 1.25 },
   /** Defenders this close are knocked back when their gate blows open. */
   blast: 7,
 } as const;
