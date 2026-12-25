@@ -92,7 +92,6 @@ export class App {
   applySettings(save = false) {
     const s = this.settings;
     this.input.keys = s.keys;
-    this.input.mouseButtons = s.mouseAim;
     this.talk.enabled = s.commentary;
     if (!s.commentary) this.talk.clear();
     this.mixer.apply();
@@ -128,7 +127,7 @@ export class App {
     if (!s) {
       if (!this.session || e.repeat) return;
       if (this.input.keys.pause.includes(e.code) || e.code === 'Escape') { e.preventDefault(); this.pause(); }
-      else if (this.input.keys.pass.includes(e.code) || e.code === 'Enter') this.session.match.skip();
+      else if (this.input.keys.pass.includes(e.code) || e.code === 'Space' || e.code === 'Enter') this.session.match.skip();
       else this.practiceKey(e.code);
       return;
     }

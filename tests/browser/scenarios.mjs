@@ -56,6 +56,29 @@ export const scenarios = {
     log('two wards, one gate, one breach, all thrown with the keyboard');
   },
 
+  /** The default layout: left click passes, right click throws, middle click switches, space tackles. */
+  async mouse({ page: p, url, shot }) {
+    await open(p, url); await press(p, 'Enter', 'Enter', 'Enter', 'Enter'); await inMatch(p);
+    await fast(p, 6, 'm.phase==="play"');
+    await p.evaluate(() => { window.menus = 0; window.addEventListener('contextmenu', (e) => { if (!e.defaultPrevented) window.menus++; }); });
+    await p.mouse.move(480, 300);
+    // Our side only, so nobody interferes.
+    const alone = (id) => p.evaluate((id) => { const m = siegeball.debug.match; for (const a of m.athletes) if (a.side === 1) m.out.add(a.id); const a = m.athletes[id]; a.state = 'move'; a.noCatchUntil = 0; m.controlled[0] = id; m.gift(id); }, id);
+    await alone(4); await frames(p, 4); assert.match(await text(p, '.prompts'), /Left click\s*Pass.*Right click\s*Hold to throw.*Space\s*Dodge/s); await shot('prompts');
+    await p.mouse.click(480, 300); await p.waitForFunction(() => siegeball.debug.match.ball.holder !== 4, null, { timeout: 5000 });
+    assert.equal(await p.evaluate(() => siegeball.debug.match.ball.thrower), 4, 'left click passes');
+    await fast(p, 3, 'm.ball.holder>=0'); await alone(4);
+    await p.mouse.down({ button: 'right' }); await p.waitForFunction(() => siegeball.debug.match.athletes[4].state === 'charge' && siegeball.debug.match.athletes[4].charge > 0.3, null, { timeout: 15000 });
+    await p.mouse.up({ button: 'right' }); await p.waitForFunction(() => siegeball.debug.match.ball.holder < 0, null, { timeout: 15000 });
+    assert.equal(await p.evaluate(() => window.menus), 0, 'no browser menu over the pitch');
+    // Give the stone to the other side, far away, then swap and tackle.
+    await p.evaluate(() => { const m = siegeball.debug.match; m.out.delete(9); const h = m.athletes[9]; h.state = 'move'; h.noCatchUntil = 0; m.gift(9); m.controlled[0] = 1; for (const a of m.side(0)) a.state = 'move'; });
+    await p.mouse.click(480, 300, { button: 'middle' }); await p.waitForFunction(() => siegeball.debug.match.controlled[0] !== 1, null, { timeout: 5000 });
+    await p.evaluate(() => { const m = siegeball.debug.match, a = m.athletes[m.controlled[0]]; a.state = 'move'; window.swung = false; const e = m.emit.bind(m); m.emit = (x) => { if (x.type === 'windup' && x.who === m.controlled[0]) window.swung = true; e(x); }; });
+    await p.keyboard.down('Space'); await p.waitForFunction(() => window.swung, null, { timeout: 5000 }); await p.keyboard.up('Space');
+    assert.equal(await p.locator('.pause').count(), 0);
+  },
+
   /** Every team's drawn motion reaches a real match, and the match survives without it. */
   async art({ page: p, url, ctx, shot, log }) {
     const start = async (home, away) => {
@@ -179,8 +202,16 @@ export const scenarios = {
     await row('Reduced motion').getByRole('radio', { name: 'On' }).click();
     await row('Graphics').getByRole('radio', { name: 'Low' }).click();
     await p.getByRole('tab', { name: 'Controls' }).click(); await shot('controls');
+    assert.deepEqual([await text(p, '[data-action=pass]'), await text(p, '[data-action=shoot]'), await text(p, '[data-action=switch]')], ['Left click or L', 'Right click or J', 'Middle click or Q']);
+    // Mouse buttons can be bound too, and the click that binds one must not start listening again.
+    const special = p.locator('[data-action=special]');
+    await special.click(); assert.match(await special.innerText(), /Press a key/); await special.click({ button: 'middle' }); await p.waitForTimeout(120);
+    assert.equal(await special.innerText(), 'Middle click'); assert.equal(await text(p, '[data-action=switch]'), 'Q');
+    await special.click(); await special.click(); await p.waitForTimeout(120);
+    assert.equal(await special.innerText(), 'Left click');
+    await p.getByRole('button', { name: 'Restore default controls' }).click(); assert.equal(await special.innerText(), 'E');
     await p.locator('[data-action=tackle]').click(); await press(p, 'KeyL');
-    assert.equal(await text(p, '[data-action=tackle]'), 'L');
+    assert.equal(await text(p, '[data-action=tackle]'), 'L or K');
     await press(p, 'Escape'); await p.waitForSelector('.screen.title'); await p.waitForTimeout(100);
     await p.reload(); await p.waitForSelector('.screen.title');
     const s = await p.evaluate(() => siegeball.settings);
@@ -189,7 +220,7 @@ export const scenarios = {
     await press(p, 'Enter', 'Enter', 'Enter', 'Enter'); await inMatch(p);
     assert.equal(await p.evaluate(() => siegeball.debug.view.timeScale), 1);
     await fast(p, 6, 'm.phase==="play"'); await frames(p);
-    assert.match(await text(p, '.prompts'), /L\s*Tackle|Space/);
+    assert.match(await text(p, '.prompts'), /L\s*Tackle|Left click/);
     await p.setViewportSize({ width: 720, height: 900 }); await frames(p);
     const c = await p.evaluate(() => { const b = document.querySelector('.stage').getBoundingClientRect(); return [b.width, b.height, siegeball.debug.view.camera.aspect]; });
     assert.deepEqual([c[0], c[1]], [720, 900]); assert.ok(Math.abs(c[2] - 0.8) < 0.01); await shot('portrait');
@@ -212,7 +243,7 @@ export const scenarios = {
     assert.equal(await p.evaluate(() => siegeball.settings.master), 0.4);
     await menu(p, 'Settings'); await p.getByRole('tab', { name: 'Save data' }).click();
     await menu(p, 'Erase progress'); await menu(p, 'Erase everything');
-    assert.deepEqual(await p.evaluate(() => { const d = JSON.parse(localStorage['siegeball.save']); return [d.version, d.records.played, d.settings.master]; }), [2, 0, 0.4]);
+    assert.deepEqual(await p.evaluate(() => { const d = JSON.parse(localStorage['siegeball.save']); return [d.version, d.records.played, d.settings.master]; }), [3, 0, 0.4]);
   },
 
   /** Whole menu path by gamepad, then a pulled cable. */
@@ -245,9 +276,9 @@ export const scenarios = {
     // Control may pass to a better-placed teammate who is still running the other way, so allow a moment to turn.
     await p.waitForFunction(() => { const m = siegeball.debug.match, [a, b] = m.controlled.map((id) => m.athletes[id].vx); return a < -0.5 && b > 0.5; }, null, { timeout: 4000 });
     await shot('match'); await p.keyboard.up('KeyW');
-    assert.match(await text(p, '.athlete.s0 .prompts'), /[KJ]/); assert.match(await text(p, '.athlete.s1 .prompts'), /[ABX]/);
+    assert.match(await text(p, '.athlete.s0 .prompts'), /Space|click/); assert.match(await text(p, '.athlete.s1 .prompts'), /[ABX]/);
     // Nobody wants to watch two idle athletes, so mash both controllers.
-    const keys = ['KeyA', 'KeyD', 'KeyW', 'KeyS', 'KeyJ', 'Space', 'KeyK'];
+    const keys = ['KeyA', 'KeyD', 'KeyW', 'KeyS', 'KeyJ', 'Space', 'KeyL'];
     for (let i = 0; i < 60 && (await state(p)).phase !== 'finished'; i++) {
       const k = keys[(i * 5) % 7]; await p.keyboard.down(k); await p.evaluate((n) => __pad(0, [Math.sin(n * 2), Math.cos(n * 3)], n % 3 ? [n % 4] : []), i);
       await fast(p, 6, 'm.phase==="finished"'); await p.keyboard.up(k);

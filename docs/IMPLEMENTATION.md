@@ -63,3 +63,9 @@ gives both sides the same athletes and different brains, to check skill levels.
 `anim.html` (with `npm run dev`) plays any team's clips in all eight directions: speed, slow motion, frame stepping, and a switch for the original key poses.
 
 `dev.html` with `scripts/shot.mjs` renders any venue and match-up at a chosen second, for art checks. None of these are part of the build.
+
+## A player's team mates
+
+When a person is on a side, the athlete they steer gets no job, because nobody can make them do it. The other four share out everything: one always goes for a loose stone, one always presses the carrier, the rest mark man to man in stable pairs, and one runs interference when the side has the stone. They mark closer and hit marks more often than the computer's team because they are a body short. The computer's own team, computer-only matches and practice are unchanged. The signature move stays the player's to spend.
+
+`npx vitest run --config vitest.balance.config.ts mates` compares both sides, with a simple stand-in at the pad (`DIFF=legend` for another level, `STILL=1` for a player who only moves with the stone).

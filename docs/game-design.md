@@ -29,7 +29,7 @@ Suggested starting balance, tune through playtesting:
 - A team Momentum meter grows from passes, interceptions, saves and goals. At full meter, the active athlete can perform a signature move; only one special can be underway per team at once. Ordinary tackling alone cannot farm momentum.
 
 ### Controls (rebindable)
-Keyboard: WASD or arrows movement; Space pass; J hold/release shot; K tackle; Shift sprint; Q switch athlete; E signature move; Esc pause. Offer aim assistance using movement direction and plausible targets, with mouse aim as an optional setting.
+Keyboard and mouse: WASD or arrows movement; left click pass; right click hold/release shot; Space tackle; middle click switch athlete; Shift sprint; (L, J, K and Q do the same without a mouse); E signature move; Esc pause. Offer aim assistance using movement direction and plausible targets, with mouse aim as an optional setting.
 Gamepad: left stick movement; A pass; X shot (hold/release); B tackle; right trigger sprint; left bumper switch; Y special. Add input abstraction and in-game prompts matching active controller.
 Local two-player: separate gamepads or keyboard plus gamepad. Single-player AI is mandatory first. Mobile is a separate milestone, not an implied promise; offer touch controls only if tested.
 

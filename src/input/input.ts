@@ -1,4 +1,4 @@
-/** Keyboard, mouse-aim and gamepad input mapped to abstract actions. Fully rebindable. */
+/** Keyboard, mouse and gamepad input mapped to abstract actions. Fully rebindable. */
 import type { PadState } from '../sim/types';
 import { emptyPad } from '../sim/types';
 
@@ -11,9 +11,10 @@ export const ACTION_NAMES: Record<Action, string> = {
 };
 export type Bindings = Record<Action, string[]>;
 
+/** Left hand moves, right hand on the mouse. J, K, L and Q do the same jobs for anyone without a mouse. */
 export const DEFAULT_KEYS: Bindings = {
   up: ['KeyW', 'ArrowUp'], down: ['KeyS', 'ArrowDown'], left: ['KeyA', 'ArrowLeft'], right: ['KeyD', 'ArrowRight'],
-  pass: ['Space'], shoot: ['KeyJ'], tackle: ['KeyK'], sprint: ['ShiftLeft', 'ShiftRight'], switch: ['KeyQ'], special: ['KeyE'], pause: ['Escape'],
+  pass: ['Mouse0', 'KeyL'], shoot: ['Mouse2', 'KeyJ'], tackle: ['Space', 'KeyK'], sprint: ['ShiftLeft', 'ShiftRight'], switch: ['Mouse1', 'KeyQ'], special: ['KeyE'], pause: ['Escape'],
 };
 /** Standard gamepad mapping button indices. */
 export const PAD_BUTTONS: Record<Exclude<Action, 'up' | 'down' | 'left' | 'right'>, number[]> = {
@@ -29,6 +30,7 @@ export type Device = 'keyboard' | 'auto' | number;
 
 export function keyLabel(code: string): string {
   const named: Record<string, string> = {
+    Mouse0: 'Left click', Mouse1: 'Middle click', Mouse2: 'Right click',
     Space: 'Space', ShiftLeft: 'Shift', ShiftRight: 'R-Shift', Escape: 'Esc', ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→',
     ControlLeft: 'Ctrl', ControlRight: 'R-Ctrl', AltLeft: 'Alt', AltRight: 'R-Alt', Enter: 'Enter', Tab: 'Tab', Backspace: 'Bksp',
     Semicolon: ';', Comma: ',', Period: '.', Slash: '/', Quote: "'", BracketLeft: '[', BracketRight: ']', Backslash: '\\', Minus: '-', Equal: '=', Backquote: '`',
@@ -54,12 +56,11 @@ export class Input {
   onDeviceChange: (() => void) | null = null;
   onGamepadLost: ((index: number) => void) | null = null;
   onGamepadFound: ((index: number) => void) | null = null;
-  /** When set, the next key press is captured instead of played (rebinding). */
+  /** When set, the next key press, or click on the waiting button, is captured instead of played (rebinding). */
   capture: ((code: string) => void) | null = null;
   enabled = true;
-  /** With mouse aim on, left button shoots and right button passes. */
-  mouseButtons = false;
-  private buttons = new Set<number>();
+  /** A right press that began in play must not open the browser menu when it is let go. */
+  private swallowMenu = false;
   /** Gamepads whose buttons are ignored until let go, so a menu press never becomes a pass. */
   private muted = new Set<number>();
   private uiPrev: boolean[] = [];
@@ -76,11 +77,33 @@ export class Input {
     // Losing focus must never leave a key stuck down.
     target.addEventListener('blur', () => this.reset());
     target.addEventListener('mousemove', (e) => { this.mouse.x = e.clientX; this.mouse.y = e.clientY; this.mouse.moved = true; });
-    target.addEventListener('mousedown', (e) => { if (!isTyping(e.target)) { this.buttons.add(e.button); this.touch('keyboard'); } });
-    target.addEventListener('mouseup', (e) => this.buttons.delete(e.button));
-    target.addEventListener('contextmenu', (e) => { if (this.mouseButtons && this.enabled) e.preventDefault(); });
+    // Mouse buttons are bound like keys, under the names Mouse0 (left), Mouse1 (middle) and Mouse2 (right).
+    target.addEventListener('mousedown', (e) => {
+      const code = `Mouse${e.button}`;
+      if (this.capture) { this.captureClick(e, code); return; }
+      if (isTyping(e.target)) return;
+      this.touch('keyboard');
+      if (!this.enabled || e.button > 2) return;
+      e.preventDefault(); // no middle-button scrolling, no dragging
+      this.swallowMenu = e.button === 2;
+      this.down.add(code); this.tapped.add(code);
+    }, { capture: true });
+    target.addEventListener('mouseup', (e) => this.down.delete(`Mouse${e.button}`));
+    target.addEventListener('contextmenu', (e) => { if (this.enabled || this.swallowMenu) e.preventDefault(); this.swallowMenu = false; });
     target.addEventListener('gamepadconnected', (e) => this.onGamepadFound?.(e.gamepad.index));
     target.addEventListener('gamepaddisconnected', (e) => this.onGamepadLost?.(e.gamepad.index));
+  }
+
+  /** While rebinding, a click on the waiting button binds that mouse button; a click anywhere else is just a click. */
+  private captureClick(e: MouseEvent, code: string) {
+    if (e.button > 2 || !(e.target instanceof Element) || !e.target.closest('.listening')) return;
+    e.preventDefault(); e.stopPropagation();
+    // Swallow what the browser sends next, or the click would start listening all over again.
+    const eat = (x: Event) => { x.preventDefault(); x.stopPropagation(); };
+    const w = window, kinds = ['click', 'auxclick', 'contextmenu'];
+    for (const k of kinds) w.addEventListener(k, eat, true);
+    w.addEventListener('mouseup', () => setTimeout(() => { for (const k of kinds) w.removeEventListener(k, eat, true); }, 50), { once: true });
+    const c = this.capture!; this.capture = null; c(code);
   }
 
   private touch(d: 'keyboard' | 'gamepad') {
@@ -89,7 +112,7 @@ export class Input {
     this.onDeviceChange?.();
   }
   private isBound(code: string) { return ACTIONS.some((a) => this.keys[a].includes(code)); }
-  reset() { this.down.clear(); this.tapped.clear(); this.buttons.clear(); for (const g of this.gamepads()) this.muted.add(g.index); }
+  reset() { this.down.clear(); this.tapped.clear(); for (const g of this.gamepads()) this.muted.add(g.index); }
   /** Forget sub-frame taps once a simulation step has consumed them. */
   endSample() { this.tapped.clear(); }
 
@@ -122,7 +145,6 @@ export class Input {
     if (p.x && p.y) { p.x *= Math.SQRT1_2; p.y *= Math.SQRT1_2; }
     p.pass = this.held('pass'); p.shoot = this.held('shoot'); p.tackle = this.held('tackle');
     p.sprint = this.held('sprint'); p.switch = this.held('switch'); p.special = this.held('special');
-    if (this.mouseButtons) { p.shoot ||= this.buttons.has(0); p.pass ||= this.buttons.has(2); }
     return p;
   }
 
@@ -175,4 +197,4 @@ export function rebind(keys: Bindings, action: Action, code: string): Bindings {
   return out;
 }
 
-const isTyping = (t: EventTarget | null) => t instanceof HTMLElement && (t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.tagName === 'TEXTAREA' || t.tagName === 'BUTTON');
+const isTyping = (t: EventTarget | null) => t instanceof Element && !!t.closest('input, select, textarea, button');

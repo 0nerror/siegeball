@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { TEAMS } from '../src/data/teams';
 import { DT, PITCH, SIEGE } from '../src/sim/constants';
 import { Fortress } from '../src/sim/fortress';
+import { Match } from '../src/sim/match';
 import { Rng } from '../src/sim/math';
+import { other } from '../src/sim/rules';
 import { emptyPad, type SimEvent } from '../src/sim/types';
 import { makeMatch, runUntil, toPlay } from './helpers';
 
@@ -113,4 +116,35 @@ describe('siege rules', () => {
       expect(ev.some((e) => e.type === 'gateopen')).toBe(true);
     }
   });
+});
+
+describe('a player\'s team mates', () => {
+  /** The person at the pad does nothing at all and is left out of every count. Rates are per defender per minute of defending. */
+  const idle = () => {
+    const gap = [0, 0], marking = [0, 0], swings = [0, 0], time = [0, 0]; let chasing = 0, loose = 0;
+    for (const seed of [3, 11, 27, 42, 58, 73]) {
+      const m = new Match({ teams: [TEAMS.ironjaw, TEAMS.ironjaw], humans: [true, false], difficulty: 'pro', halfSeconds: 90, hazard: null, seed, rules: 'siege' });
+      for (let i = 0; i < 60 * 180 && m.phase !== 'finished'; i++) {
+        m.step([emptyPad(), null]);
+        const me = m.controlled[0]!, poss = m.inPossession;
+        for (const e of m.drain()) if (e.type === 'windup' && e.who !== me && poss === other(m.athletes[e.who]!.side)) swings[other(poss)]!++;
+        if (m.phase !== 'play') continue;
+        if (poss === null) { loose++; if (m.side(0).some((a) => a.id !== me && m.brains[0].jobOf(a) === 'chase')) chasing++; continue; }
+        const d = other(poss), minds = (m.brains[d] as unknown as { minds: { mark: number }[] }).minds;
+        for (const a of m.side(d)) {
+          if (a.id === me || a.role === 'keeper') continue;
+          time[d]! += DT / 60;
+          // The computer's anchor never marks anybody, so anchors are left out to compare like with like.
+          if (m.brains[d].jobOf(a) !== 'mark' || a.role === 'anchor') continue;
+          const o = m.athletes[minds[a.slot]!.mark]!;
+          marking[d]!++; gap[d]! += Math.hypot(o.pos.x - a.pos.x, o.pos.z - a.pos.z);
+        }
+      }
+    }
+    return { gap: gap.map((g, i) => g / marking[i]!), swings: swings.map((x, i) => x / time[i]!), chasing: chasing / loose };
+  };
+  const r = idle();
+  it('go for a loose stone without waiting for the player', () => { expect(r.chasing).toBeGreaterThan(0.95); });
+  it('mark as tightly as the computer\'s team', () => { expect(r.gap[0]!).toBeLessThan(r.gap[1]! * 1.2); });
+  it('tackle as readily as the computer\'s team when defending', () => { expect(r.swings[0]!).toBeGreaterThan(r.swings[1]! * 0.85); });
 });
