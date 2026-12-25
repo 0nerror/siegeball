@@ -64,7 +64,8 @@ export const scenarios = {
       await p.waitForSelector('.setup');
       await p.getByRole('button', { name: 'Kick off' }).click(); await inMatch(p); await fast(p, 6, 'm.phase==="play"'); await frames(p, 6);
     };
-    const drawn = () => p.evaluate(() => { const { view, match } = siegeball.debug; return [0, 5].map((i) => { const s = view.athletes[i].sprites.anims; return [match.cfg.teams[i ? 1 : 0].id, ['run', 'windup', 'throw', 'tackle'].filter((a) => s.has(a, 'E')).length]; }); });
+    const drawn = () => p.evaluate(() => { const { view, match } = siegeball.debug; return [0, 5].map((i) => { const s = view.athletes[i].sprites.anims; const id = match.cfg.teams[i ? 1 : 0].id, own = ['ironjaw', 'scrapheap'].includes(id); // lopsided armour: both sides drawn
+      return [id, ['run', 'windup', 'throw', 'tackle'].filter((a) => s.has(a, 'E') && (!own || a === 'run' || (s.has(a, 'W') && !s.resolve(a, 'W', 'W', -1).mirror))).length]; }); });
     const seen = {};
     for (const [h, a] of [[0, 1], [2, 3], [4, 5]]) { await start(h, a); for (const [t, n] of await drawn()) seen[t] = n; await shot(`${h}${a}`); }
     assert.equal(Object.keys(seen).length, 6); assert.ok(Object.values(seen).every((n) => n === 4), JSON.stringify(seen));

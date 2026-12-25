@@ -216,7 +216,7 @@ export class AthleteView {
         if (pose('windup', a.charge)) {
           const r = find('windup'), p = r.clip.hand?.[A.index];
           // Screen right is world -z; a touch toward the camera so the stone sits in front of the fist.
-          if (p) this.hand = this.handAt.set(x + 0.3, y + (p[1] + 0.16) * this.scale, z - p[0] * (r.mirror ? -1 : 1) * this.scale);
+          if (p) this.hand = this.handAt.set(x + 0.3, y + (p[1] + 0.16) * this.scale, z - p[0] * (r.dir.endsWith('W') ? -1 : 1) * this.scale);
           break;
         }
         sx = 1 + a.charge * 0.05; sy = 1 - a.charge * 0.07;

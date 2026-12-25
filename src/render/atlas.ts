@@ -116,9 +116,19 @@ async function loadPack(set: AnimSet<Frame>, pack: AnimationPack) {
       const im = await loadImage(illustrated(`${pack.folder}/${c.file}`));
       const all = c.frames.map((_, i) => i), used = (!packOptions.everyFrame && pack.only?.[dir]) || all;
       const stride = c.stride ?? pack.strides?.[dir] ?? pack.stride;
+      // A frame may play twice in a cycle; it still needs only one texture.
+      const cache = new Map<number, Frame>();
+      const cut = (i: number) => {
+        let g = cache.get(i);
+        if (!g) {
+          const f = c.frames[i]!, [size, drop] = (action === 'run' && pack.fit?.[dir]?.[i]) || [1, 0];
+          cache.set(i, (g = toFrame(im, { ...f, anchor: [f.anchor[0], f.anchor[1] - drop] }, m.pixelsPerUnit / size)));
+        }
+        return g;
+      };
       set.add(action, dir, {
-        loop: c.loop, authored: true, oneSided: pack.oneSided, maxRate: pack.maxRate, hand: action === 'windup' ? pack.hands : undefined, part: used.length / all.length, stride: stride && (stride * used.length) / all.length,
-        frames: used.map((i) => ({ f: c.frames[i]!, i })).map(({ f, i }) => ({ frame: toFrame(im, f, m.pixelsPerUnit), mirror: false, ms: f.durationMs ?? m.defaultFrameDurationMs ?? 85, events: f.events ?? pack.events?.[i] })),
+        loop: c.loop, authored: true, oneSided: pack.oneSided, maxRate: pack.maxRate, hand: action === 'windup' ? pack.hands?.[dir] : undefined, part: used.length / all.length, stride: stride && (stride * used.length) / all.length,
+        frames: used.map((i) => ({ f: c.frames[i]!, i })).map(({ f, i }) => ({ frame: cut(i), mirror: false, ms: f.durationMs ?? m.defaultFrameDurationMs ?? 85, events: f.events ?? pack.events?.[i] })),
       });
     } catch (e) { console.warn(`Animation ${pack.folder}/${key} is unavailable, using key poses.`, e); }
   }));

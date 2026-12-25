@@ -380,6 +380,380 @@
       ],
       "qualityNote": "Eight drawn crouch, drive, impact and recovery poses; review actual contact timing.",
       "sha256": "910991ce3f6907b00ea1be11ce68918f40587a789693a682836a2818f4a91d72"
+    },
+    "windup:W": {
+      "file": "throw-tackle-w.webp",
+      "imageSize": [
+        1792,
+        1792
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "cell": [
+            0,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            435
+          ],
+          "opaqueBounds": [
+            97,
+            30,
+            262,
+            404
+          ],
+          "sourceIndex": 0,
+          "durationMs": 52.5
+        },
+        {
+          "cell": [
+            448,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            435
+          ],
+          "opaqueBounds": [
+            92,
+            30,
+            263,
+            404
+          ],
+          "sourceIndex": 1,
+          "durationMs": 52.5
+        },
+        {
+          "cell": [
+            896,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            435
+          ],
+          "opaqueBounds": [
+            60,
+            33,
+            328,
+            402
+          ],
+          "sourceIndex": 2,
+          "durationMs": 52.5
+        },
+        {
+          "cell": [
+            1344,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            435
+          ],
+          "opaqueBounds": [
+            58,
+            34,
+            331,
+            401
+          ],
+          "sourceIndex": 3,
+          "durationMs": 52.5
+        }
+      ],
+      "qualityNote": "New independently illustrated west-facing poses, not mirrored. Review in motion and calibrate W hand attachment independently.",
+      "sha256": "d35e87da9ddce773bcd8ff5c68a681138fb5ed020bf080ca198289bfe6ae62c4"
+    },
+    "throw:W": {
+      "file": "throw-tackle-w.webp",
+      "imageSize": [
+        1792,
+        1792
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "cell": [
+            0,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            435
+          ],
+          "opaqueBounds": [
+            79,
+            36,
+            297,
+            398
+          ],
+          "sourceIndex": 4,
+          "durationMs": 52.5,
+          "events": [
+            "release"
+          ]
+        },
+        {
+          "cell": [
+            448,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            435
+          ],
+          "opaqueBounds": [
+            20,
+            34,
+            368,
+            400
+          ],
+          "sourceIndex": 5,
+          "durationMs": 52.5
+        },
+        {
+          "cell": [
+            896,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            435
+          ],
+          "opaqueBounds": [
+            94,
+            36,
+            293,
+            398
+          ],
+          "sourceIndex": 6,
+          "durationMs": 52.5
+        },
+        {
+          "cell": [
+            1344,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            435
+          ],
+          "opaqueBounds": [
+            106,
+            35,
+            252,
+            399
+          ],
+          "sourceIndex": 7,
+          "durationMs": 52.5
+        }
+      ],
+      "qualityNote": "New independently illustrated west-facing poses, not mirrored. Review in motion and calibrate W hand attachment independently.",
+      "sha256": "d35e87da9ddce773bcd8ff5c68a681138fb5ed020bf080ca198289bfe6ae62c4"
+    },
+    "tackle:W": {
+      "file": "throw-tackle-w.webp",
+      "imageSize": [
+        1792,
+        1792
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "cell": [
+            0,
+            896,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            435
+          ],
+          "opaqueBounds": [
+            97,
+            39,
+            278,
+            396
+          ],
+          "sourceIndex": 8,
+          "durationMs": 75
+        },
+        {
+          "cell": [
+            448,
+            896,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            435
+          ],
+          "opaqueBounds": [
+            88,
+            67,
+            300,
+            369
+          ],
+          "sourceIndex": 9,
+          "durationMs": 75
+        },
+        {
+          "cell": [
+            896,
+            896,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            435
+          ],
+          "opaqueBounds": [
+            56,
+            71,
+            325,
+            360
+          ],
+          "sourceIndex": 10,
+          "durationMs": 75
+        },
+        {
+          "cell": [
+            1344,
+            896,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            435
+          ],
+          "opaqueBounds": [
+            41,
+            76,
+            335,
+            355
+          ],
+          "sourceIndex": 11,
+          "durationMs": 75
+        },
+        {
+          "cell": [
+            0,
+            1344,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            435
+          ],
+          "opaqueBounds": [
+            79,
+            88,
+            359,
+            345
+          ],
+          "sourceIndex": 12,
+          "durationMs": 75,
+          "events": [
+            "contact"
+          ]
+        },
+        {
+          "cell": [
+            448,
+            1344,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            435
+          ],
+          "opaqueBounds": [
+            113,
+            57,
+            284,
+            378
+          ],
+          "sourceIndex": 13,
+          "durationMs": 75
+        },
+        {
+          "cell": [
+            896,
+            1344,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            435
+          ],
+          "opaqueBounds": [
+            108,
+            37,
+            268,
+            399
+          ],
+          "sourceIndex": 14,
+          "durationMs": 75
+        },
+        {
+          "cell": [
+            1344,
+            1344,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            435
+          ],
+          "opaqueBounds": [
+            101,
+            39,
+            262,
+            397
+          ],
+          "sourceIndex": 15,
+          "durationMs": 75
+        }
+      ],
+      "qualityNote": "New independently illustrated west-facing poses, not mirrored. Review in motion and calibrate W hand attachment independently.",
+      "sha256": "d35e87da9ddce773bcd8ff5c68a681138fb5ed020bf080ca198289bfe6ae62c4"
     }
   }
 }

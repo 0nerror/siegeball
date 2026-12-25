@@ -194,21 +194,21 @@
       "sha256": "aede8fb5bdbd57f005d8a5af3aced74ffa1b92077d61f6c3db05896c7233492f"
     },
     "N": {
-      "file": "run-front-rear.webp",
+      "file": "run-n-fix.webp",
       "imageSize": [
         1280,
-        1280
+        640
       ],
       "grid": [
         4,
-        4
+        2
       ],
       "loop": true,
       "frames": [
         {
           "cell": [
             0,
-            640,
+            0,
             320,
             320
           ],
@@ -231,7 +231,7 @@
         {
           "cell": [
             320,
-            640,
+            0,
             320,
             320
           ],
@@ -251,7 +251,7 @@
         {
           "cell": [
             640,
-            640,
+            0,
             320,
             320
           ],
@@ -271,7 +271,7 @@
         {
           "cell": [
             960,
-            640,
+            0,
             320,
             320
           ],
@@ -291,7 +291,7 @@
         {
           "cell": [
             0,
-            960,
+            320,
             320,
             320
           ],
@@ -300,21 +300,22 @@
             307
           ],
           "opaqueBounds": [
-            117,
-            21,
-            139,
+            85,
+            20,
+            148,
             286
           ],
-          "sourceIndex": 12,
+          "sourceIndex": 0,
           "durationMs": 70,
           "events": [
             "step"
-          ]
+          ],
+          "replacement": true
         },
         {
           "cell": [
             320,
-            960,
+            320,
             320,
             320
           ],
@@ -334,7 +335,7 @@
         {
           "cell": [
             640,
-            960,
+            320,
             320,
             320
           ],
@@ -354,7 +355,7 @@
         {
           "cell": [
             960,
-            960,
+            320,
             320,
             320
           ],
@@ -372,9 +373,9 @@
           "durationMs": 70
         }
       ],
-      "qualityNote": "Alternate rear boot lead, hair silhouette and foot placement need motion review.",
+      "qualityNote": "Targeted replacement art, old timing and anchors retained. Review contact phases in-game.",
       "mirroredSource": false,
-      "sha256": "aede8fb5bdbd57f005d8a5af3aced74ffa1b92077d61f6c3db05896c7233492f"
+      "sha256": "df051dafb4fb9ef510dde74edd0c79f8819b7898831d7786b6615663d2b905f3"
     },
     "E": {
       "file": "run-side-diagonal.webp",

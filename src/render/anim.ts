@@ -29,7 +29,7 @@ export interface Clip<F> {
   oneSided?: boolean;
   /** Quickest this cycle may be played, in full cycles per second. */
   maxRate?: number;
-  /** Where the throwing hand is on each frame: world units ahead of and above the feet. */
+  /** Where the throwing hand is on each frame: world units ahead of (the way the drawing faces) and above the feet. */
   hand?: [number, number][];
 }
 
