@@ -8,8 +8,8 @@ export const SAVE_KEY = 'siegeball.save';
 export const BACKUP_KEY = 'siegeball.save.unreadable';
 
 export interface Settings {
-  master: number; sfx: number; crowd: number; voice: number; music: number; muted: boolean;
-  commentary: boolean; subtitles: boolean;
+  master: number; sfx: number; crowd: number; music: number; muted: boolean;
+  commentary: boolean; banter: boolean;
   quality: 'low' | 'high';
   shake: boolean; reducedMotion: boolean; teamOutlines: boolean; textScale: number;
   mouseAim: boolean; autoSwitch: boolean;
@@ -29,7 +29,7 @@ export interface SaveData {
 
 export function defaultSettings(): Settings {
   return {
-    master: 0.8, sfx: 0.9, crowd: 0.7, voice: 0.9, music: 0.6, muted: false, commentary: true, subtitles: true,
+    master: 0.8, sfx: 0.9, crowd: 0.7, music: 0.6, muted: false, commentary: true, banter: true,
     quality: 'high', shake: true, reducedMotion: false, teamOutlines: false, textScale: 1, mouseAim: false, autoSwitch: true,
     keys: structuredClone(DEFAULT_KEYS),
   };

@@ -3,7 +3,7 @@ import { it } from 'vitest';
 import { TEAMS, TEAM_IDS } from '../../src/data/teams';
 import { Match } from '../../src/sim/match';
 import { Rng } from '../../src/sim/math';
-import { emptyPad, type Difficulty, type PadState } from '../../src/sim/types';
+import { emptyPad, type Difficulty, type PadState, type Rules } from '../../src/sim/types';
 
 /** Sees the world `delay` steps late and only does obvious things. */
 function novice(m: Match, rng: Rng, delay: number) {
@@ -16,7 +16,7 @@ function novice(m: Match, rng: Rng, delay: number) {
     if (m.hasBall(me)) {
       const near = m.side(1).some((f) => f.state !== 'down' && Math.hypot(f.pos.x - me.pos.x, f.pos.z - me.pos.z) < 2.8);
       const dist = me.pos.z + 21;
-      if (hold !== 'shot' && dist < 11 && i > until) { hold = 'shot'; until = i + 60 * rng.range(0.4, 0.65); }
+      if (hold !== 'shot' && dist < (m.siege ? 13 : 11) && i > until) { hold = 'shot'; until = i + 60 * rng.range(0.4, 0.65); }
       if (hold === 'shot') { p.shoot = i < until; p.y = rng.chance(0.5) ? 0.6 : -0.6; if (i >= until) { hold = ''; until = i + 60; } }
       else { go(me.pos.x * 0.7, -21); p.sprint = me.stamina > 0.4; if (near && i > passAt) { p.pass = i % 6 < 3; if (!p.pass) passAt = i + 50; } }
       p.special = m.canSpecial(me) && rng.chance(0.02);
@@ -32,11 +32,12 @@ function novice(m: Match, rng: Rng, delay: number) {
     return p;
   };
 }
+const RULES = (process.env.RULES as Rules) ?? 'siege';
 it('novice results', () => {
   for (const d of ['rookie', 'pro', 'legend'] as Difficulty[]) {
     let w = 0, f = 0, a = 0; const n = 24;
     for (let k = 0; k < n; k++) {
-      const m = new Match({ teams: [TEAMS[TEAM_IDS[k % 6]!], TEAMS[TEAM_IDS[(k + 1 + (k % 5)) % 6]!]], humans: [true, false], difficulty: d, halfSeconds: 120, hazard: null, seed: 100 + k });
+      const m = new Match({ teams: [TEAMS[TEAM_IDS[k % 6]!], TEAMS[TEAM_IDS[(k + 1 + (k % 5)) % 6]!]], humans: [true, false], difficulty: d, halfSeconds: 120, hazard: null, seed: 100 + k, rules: RULES });
       const bot = novice(m, new Rng(k + 1), 14);
       for (let i = 0; i < 60 * 900 && m.phase !== 'finished'; i++) { m.step([bot(i), null]); m.drain(); }
       f += m.score[0]; a += m.score[1]; if (m.winner === 0) w++;

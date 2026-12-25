@@ -1,6 +1,8 @@
 /** Loads the approved illustrated atlases and cuts them into independent, mip-mapped frame textures. */
 import * as THREE from 'three';
+import { ANIMATION_PACKS, type AnimationPack } from '../data/animations';
 import type { TeamId } from '../data/teams';
+import { AnimSet, DIRS, type Action, type Clip, type Dir } from './anim';
 
 type Rect = [number, number, number, number];
 interface FrameMeta { cell: Rect; opaqueBounds: Rect; anchor: [number, number] }
@@ -16,8 +18,7 @@ export interface AtlasMeta {
   terrain: { file: string; tiles: Record<string, Rect> };
 }
 
-export const IDLE_DIRS = ['S', 'SE', 'E', 'NE', 'N', 'NW', 'W', 'SW'] as const;
-export type Cardinal = 'E' | 'W' | 'S' | 'N';
+type Cardinal = 'E' | 'W' | 'S' | 'N';
 
 export interface Frame {
   tex: THREE.CanvasTexture;
@@ -29,13 +30,14 @@ export interface Frame {
   top: number;
   /** Texel size for outline sampling. */
   px: number; py: number;
+  /** Pixels per world unit, so outlines are equally thick on every sheet. */
+  ppu: number;
 }
-export interface FrameRef { frame: Frame; mirror: boolean }
 export interface TeamSprites {
   height: number;
-  idle: Frame[];
-  run: Record<Cardinal, FrameRef[]>;
-  windup: Frame; release: Frame; tackle: Frame; stagger: Frame;
+  /** Front idle pose. */
+  front: Frame;
+  anims: AnimSet<Frame>;
 }
 
 export const assetUrl = (p: string) => `${import.meta.env.BASE_URL}assets/${p}`;
@@ -89,8 +91,37 @@ function toFrame(im: HTMLImageElement, f: FrameMeta, ppu: number): Frame {
   const [, , w, h] = f.cell;
   return {
     tex, w: w / ppu, h: h / ppu, ax: f.anchor[0] / w, ay: 1 - f.anchor[1] / h,
-    top: (f.anchor[1] - f.opaqueBounds[1]) / ppu, px: 1 / w, py: 1 / h,
+    top: (f.anchor[1] - f.opaqueBounds[1]) / ppu, px: 1 / w, py: 1 / h, ppu,
   };
+}
+
+interface PackClip { file: string; loop: boolean; stride?: number; frames: (FrameMeta & { durationMs?: number; events?: string[] })[] }
+interface PackMeta { pixelsPerUnit: number; defaultFrameDurationMs?: number; clips: Record<string, PackClip> }
+
+/** Viewer switches: ignore packs entirely, or play every frame in a sheet regardless of `only`. */
+export const packOptions = { off: false, everyFrame: false };
+
+/** Add a drawn animation pack. Every clip stands alone: one bad sheet only costs that one direction. */
+async function loadPack(set: AnimSet<Frame>, pack: AnimationPack) {
+  let m: PackMeta;
+  try {
+    const r = await fetch(illustrated(`${pack.folder}/atlas.json`));
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    m = await r.json() as PackMeta;
+  } catch (e) { console.warn(`Animation pack ${pack.folder} is unavailable, using key poses.`, e); return; }
+  await Promise.all(Object.entries(m.clips).map(async ([key, c]) => {
+    const parts = key.split(':'), dir = parts.at(-1) as Dir, action = (parts.length > 1 ? parts[0] : pack.action) as Action;
+    if (pack.skip?.[dir] || !DIRS.includes(dir)) return;
+    try {
+      const im = await loadImage(illustrated(`${pack.folder}/${c.file}`));
+      const all = c.frames.map((_, i) => i), used = (!packOptions.everyFrame && pack.only?.[dir]) || all;
+      const stride = c.stride ?? pack.strides?.[dir] ?? pack.stride;
+      set.add(action, dir, {
+        loop: c.loop, authored: true, part: used.length / all.length, stride: stride && (stride * used.length) / all.length,
+        frames: used.map((i) => ({ f: c.frames[i]!, i })).map(({ f, i }) => ({ frame: toFrame(im, f, m.pixelsPerUnit), mirror: false, ms: f.durationMs ?? m.defaultFrameDurationMs ?? 85, events: f.events ?? pack.events?.[i] })),
+      });
+    } catch (e) { console.warn(`Animation ${pack.folder}/${key} is unavailable, using key poses.`, e); }
+  }));
 }
 
 const sprites = new Map<TeamId, Promise<TeamSprites>>();
@@ -106,14 +137,18 @@ export function loadTeamSprites(id: TeamId): Promise<TeamSprites> {
         if (!f) cache.set(n, (f = toFrame(action, t.action.frames[n]!, t.actionPixelsPerUnit)));
         return f;
       };
-      const seq = (d: Cardinal): FrameRef[] => t.runSequences[d].map((r) =>
-        typeof r === 'string' ? { frame: act(r), mirror: false } : { frame: act(r.frame), mirror: r.mirrorX });
-      return {
-        height: t.height,
-        idle: IDLE_DIRS.map((d) => toFrame(idle, t.idle.frames[d]!, t.idlePixelsPerUnit)),
-        run: { E: seq('E'), W: seq('W'), S: seq('S'), N: seq('N') },
-        windup: act('throw_windup_E'), release: act('throw_release_E'), tackle: act('tackle_E'), stagger: act('stagger_E'),
-      };
+      const anims = new AnimSet<Frame>();
+      const still = (frame: Frame): Clip<Frame> => ({ frames: [{ frame, mirror: false, ms: 1000 }], loop: true, authored: false });
+      for (const d of DIRS) anims.add('idle', d, still(toFrame(idle, t.idle.frames[d]!, t.idlePixelsPerUnit)));
+      // The original kit: two key poses for each of four headings, and one pose per action facing right.
+      for (const d of ['E', 'W', 'S', 'N'] as Cardinal[]) {
+        anims.add('run', d, { loop: true, authored: false, frames: t.runSequences[d].map((r) =>
+          typeof r === 'string' ? { frame: act(r), mirror: false, ms: 110, events: ['step'] } : { frame: act(r.frame), mirror: r.mirrorX, ms: 110, events: ['step'] }) });
+      }
+      anims.add('windup', 'E', still(act('throw_windup_E'))).add('throw', 'E', still(act('throw_release_E')))
+        .add('tackle', 'E', still(act('tackle_E'))).add('stagger', 'E', still(act('stagger_E')));
+      if (!packOptions.off) await Promise.all((ANIMATION_PACKS[id] ?? []).map((pack) => loadPack(anims, pack)));
+      return { height: t.height, front: anims.get('idle', 'S')!.frames[0]!.frame, anims };
     })();
     p.catch(() => sprites.delete(id));
     sprites.set(id, p);
@@ -126,8 +161,7 @@ export function releaseTeamSprites(keep: TeamId[]) {
     if (keep.includes(id)) continue;
     sprites.delete(id);
     void p.then((s) => {
-      const all = [...s.idle, s.windup, s.release, s.tackle, s.stagger, ...Object.values(s.run).flat().map((r) => r.frame)];
-      for (const f of all) f.tex.dispose();
+      for (const c of s.anims.all()) for (const f of c.frames) f.frame.tex.dispose();
     }).catch(() => undefined);
   }
 }

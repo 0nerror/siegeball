@@ -11,7 +11,7 @@ export type AthleteState =
 
 export interface AthleteStats {
   goals: number; points: number; shots: number; assists: number; passes: number;
-  saves: number; interceptions: number; steals: number; tackles: number; knockouts: number;
+  saves: number; seals: number; interceptions: number; steals: number; tackles: number; knockouts: number;
 }
 
 export interface Athlete {
@@ -43,6 +43,8 @@ export interface Athlete {
   radius: number;
   sprinting: boolean;
   charge: number;
+  /** Siege: which seal (0..2) or gate spot (3..5) the current throw is lined up on, or -1. */
+  target: number;
   /** No catching until this match time. */
   noCatchUntil: number;
   /** No tackle can affect this athlete until this match time. */
@@ -78,6 +80,10 @@ export interface Ball {
   landX: number;
   landZ: number;
   idle: number;
+  /** Thrown hard and not yet caught or grounded: still able to break a seal. */
+  hot: boolean;
+  /** Walls and bodies struck since release, for trick-shot credit. */
+  banks: number;
   /** Seconds the current carrier has had the stone. */
   heldFor: number;
   spin: number;
@@ -96,6 +102,10 @@ export interface Intent {
   special: boolean;
   /** Optional explicit point inside the gate, -1..1 across. */
   aim: number | null;
+  /** Optional ground direction to throw in; siege throws snap to the best target near it. */
+  /** Siege: explicit target number chosen by the AI. */
+  target?: number;
+  aimDir?: { x: number; z: number } | null;
 }
 
 /** Raw, already-abstracted controls for one human. Axes are screen relative: +x right, +y down. */
@@ -111,6 +121,8 @@ export interface PadState {
   aim: { x: number; z: number } | null;
 }
 
+/** Siege: break wards, open the gate, throw it through. Classic: the original two and three point goals. */
+export type Rules = 'siege' | 'classic';
 export type Phase = 'warmup' | 'play' | 'goal' | 'halftime' | 'finished';
 export type Difficulty = 'rookie' | 'pro' | 'legend';
 
@@ -141,6 +153,18 @@ export type SimEvent =
   | { type: 'hazard'; id: HazardId; stage: 'warn' | 'fire' | 'off'; pos: V3 }
   | { type: 'hazardhit'; id: HazardId; who: number }
   | { type: 'stall' }
+  /** `side` is always the fortress being attacked. */
+  | { type: 'seal'; side: Side; index: number; who: number; pos: V3; standing: number; own: boolean; bank: boolean; rocket: boolean }
+  | { type: 'shielded'; side: Side; index: number; who: number; pos: V3 }
+  | { type: 'gateopen'; side: Side; who: number }
+  | { type: 'gatewarn'; side: Side }
+  | { type: 'gateclose'; side: Side; repaired: number }
+  | { type: 'gatesjam' }
+  | { type: 'reject'; pos: V3; speed: number }
+  | { type: 'mend'; side: Side; index: number }
+  | { type: 'jam'; side: Side; who: number }
+  | { type: 'repel'; who: number }
+  | { type: 'overload'; who: number; zone: boolean }
   | { type: 'restless'; who: number }
   | { type: 'clock'; left: number }
   | { type: 'tired' }
@@ -148,7 +172,7 @@ export type SimEvent =
   | { type: 'final'; winner: Side };
 
 export function emptyStats(): AthleteStats {
-  return { goals: 0, points: 0, shots: 0, assists: 0, passes: 0, saves: 0, interceptions: 0, steals: 0, tackles: 0, knockouts: 0 };
+  return { goals: 0, points: 0, shots: 0, assists: 0, passes: 0, saves: 0, seals: 0, interceptions: 0, steals: 0, tackles: 0, knockouts: 0 };
 }
 export function emptyPad(): PadState {
   return { x: 0, y: 0, sprint: false, pass: false, shoot: false, tackle: false, switch: false, special: false, aim: null };

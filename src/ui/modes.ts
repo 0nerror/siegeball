@@ -46,7 +46,7 @@ function seasonHub(app: App, s: SeasonState): Screen {
     if (!f) { save(finishRound(s, null)); app.show(seasonScreen(app)); return; }
     const foe = f.home === s.team ? f.away : f.home;
     void app.start({
-      mode: 'season', teams: [TEAMS[s.team], TEAMS[foe]], arena: venueFor(f), difficulty: s.difficulty, halfSeconds: s.halfSeconds, hazards: true, devices: ['auto', null],
+      mode: 'season', teams: [TEAMS[s.team], TEAMS[foe]], arena: venueFor(f), difficulty: s.difficulty, halfSeconds: s.halfSeconds, hazards: true, rules: 'siege', devices: ['auto', null],
       forfeit: 'Forfeit? It counts as a loss',
       onResult: (m) => { const [a, b] = m.score; save(finishRound(s, f.home === s.team ? [a, b] : [b, a])); return null; },
       next: { label: 'Continue', run: () => { app.quit(); app.show(seasonScreen(app)); } },
@@ -103,11 +103,11 @@ export function careerScreen(app: App): Screen {
   const play = () => {
     const s = c();
     void app.start({
-      mode: 'career', teams: [careerTeam(s), TEAMS[s.next.opponent]], arena: s.next.arena, difficulty: careerDifficulty(s), halfSeconds: 120, hazards: true, devices: ['auto', null], forfeit: 'Forfeit? It counts as a loss',
+      mode: 'career', teams: [careerTeam(s), TEAMS[s.next.opponent]], arena: s.next.arena, difficulty: careerDifficulty(s), halfSeconds: 120, hazards: true, rules: 'siege', devices: ['auto', null], forfeit: 'Forfeit? It counts as a loss',
       onResult: (m) => {
         const { state, reward } = finishCareerMatch(s, m.score[0], m.score[1], m.side(0).map((a) => a.stats));
         app.store.data.career = state;
-        return h('dl', { class: 'reward' }, ([['Appearance and result', reward.win], ['Goals', reward.goals], ['Tight defence', reward.clean], ['Total gold', reward.total]] as [string, number][]).map(([k, v]) => h('div', null, h('dt', null, k), h('dd', null, v))));
+        return h('dl', { class: 'reward' }, ([['Appearance and result', reward.win], ['Breaches', reward.goals], ['Tight defence', reward.clean], ['Total gold', reward.total]] as [string, number][]).map(([k, v]) => h('div', null, h('dt', null, k), h('dd', null, v))));
       },
       next: { label: 'Back to the club', run: () => { app.quit(); app.show(careerScreen(app)); } },
     });

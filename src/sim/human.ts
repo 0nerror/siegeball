@@ -53,6 +53,7 @@ export class HumanControl {
   private shootHeldFresh = false;
 
   private mouseAim(a: Athlete, aim: { x: number; z: number }, it: Intent) {
+    if (this.m.siege && it.pass === 'none') { it.aimDir = { x: aim.x - a.pos.x, z: aim.z - a.pos.z }; return; }
     if (a.state === 'charge') {
       const gz = gateZ(this.side);
       // Project the line from athlete through cursor onto the gate.

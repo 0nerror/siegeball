@@ -6,7 +6,7 @@ import { ROLE_NAMES, TEAMS, type TeamId } from '../data/teams';
 import { ACTIONS, ACTION_NAMES, PAD_LABELS, keyLabel, type Device } from '../input/input';
 import { assetUrl, portrait } from '../render/atlas';
 import type { Match } from '../sim/match';
-import type { AthleteStats, Difficulty, Side } from '../sim/types';
+import type { AthleteStats, Difficulty, Rules, Side } from '../sim/types';
 import { button, choice, h, onOff } from './dom';
 import { careerScreen, seasonScreen } from './modes';
 import { figure, teamPicker } from './picker';
@@ -17,10 +17,14 @@ export const DIFFICULTIES: { v: Difficulty; label: string; hint: string }[] = [
   { v: 'pro', label: 'Proper', hint: 'A fair fight' },
   { v: 'legend', label: 'Unkind', hint: 'Sharp reactions, sharper elbows' },
 ];
+const RULES: { v: Rules; label: string; hint: string }[] = [
+  { v: 'siege', label: 'Siege', hint: 'Break two wards, storm the open gate' },
+  { v: 'classic', label: 'Classic', hint: 'The original two and three point goals' },
+];
 export const LENGTHS = [{ v: 60, label: '1 min' }, { v: 120, label: '2 min' }, { v: 180, label: '3 min' }, { v: 300, label: '5 min' }];
 
 /** Remembered for this visit so a second match starts in a few presses. */
-const setup = { mine: 'ironjaw' as TeamId, theirs: 'stonewall' as TeamId, arena: 'iron-pit' as ArenaId, difficulty: 'pro' as Difficulty, half: 180, hazards: true };
+const setup = { mine: 'ironjaw' as TeamId, theirs: 'stonewall' as TeamId, arena: 'iron-pit' as ArenaId, difficulty: 'pro' as Difficulty, half: 180, hazards: true, rules: 'siege' as Rules, firstTo: 0 };
 
 export function titleScreen(app: App): Screen {
   const { season, career, tutorialDone } = app.store.data;
@@ -60,7 +64,7 @@ function matchOptions(app: App, versus: boolean, back: () => void): Screen {
   const pads = app.input.gamepads();
   const devices: [Device, Device] = pads.length > 1 ? [pads[0]!.index, pads[1]!.index] : ['keyboard', pads[0]?.index ?? 'keyboard'];
   const start = button('Kick off', () => void app.start({
-    mode: versus ? 'versus' : 'exhibition', teams: [H, A], arena: setup.arena, difficulty: setup.difficulty, halfSeconds: setup.half, hazards: setup.hazards,
+    mode: versus ? 'versus' : 'exhibition', teams: [H, A], arena: setup.arena, difficulty: setup.difficulty, halfSeconds: setup.half, hazards: setup.hazards, rules: setup.rules, firstTo: setup.rules === 'siege' ? setup.firstTo : 0,
     devices: versus ? devices : ['auto', null],
   }), 'btn primary', { 'data-focus': true });
   const warn = h('p', { class: 'warn', role: 'status' });
@@ -77,7 +81,9 @@ function matchOptions(app: App, versus: boolean, back: () => void): Screen {
     return h('button', { type: 'button', class: 'venue', role: 'radio', onclick: () => { setup.arena = id; paint(); } },
       h('img', { src: assetUrl(`venues/${id}.webp`), alt: '', loading: 'lazy' }), h('strong', null, a.name), h('small', null, a.home === setup.mine ? 'Your ground' : a.home === setup.theirs ? 'Their ground' : `Home of the ${TEAMS[a.home].race}`));
   });
+  const finish = choice('Finish', [{ v: 0, label: 'Full time' }, { v: 3, label: 'First to 3 breaches', hint: 'Or whoever leads at full time' }], () => setup.firstTo, (v) => { setup.firstTo = v; });
   const paint = () => {
+    finish.hidden = setup.rules !== 'siege';
     venues.forEach((b, i) => b.setAttribute('aria-checked', String(ARENA_IDS[i] === setup.arena)));
     const a = ARENAS[setup.arena];
     hazardNote.replaceChildren(h('b', null, `${a.hazard.name}. `), setup.hazards ? a.hazard.blurb : 'Switched off for this match.');
@@ -92,7 +98,9 @@ function matchOptions(app: App, versus: boolean, back: () => void): Screen {
       h('div', { class: 'sheet' },
         versus ? [choice('Player one', devOpts, () => devices[0], (v) => { devices[0] = v; check(); }), choice('Player two', devOpts, () => devices[1], (v) => { devices[1] = v; check(); })]
           : choice('Opponent skill', DIFFICULTIES, () => setup.difficulty, (v) => { setup.difficulty = v; }),
+        choice('Rules', RULES, () => setup.rules, (v) => { setup.rules = v; paint(); }),
         choice('Each half', LENGTHS, () => setup.half, (v) => { setup.half = v; }),
+        finish,
         onOff('Arena hazard', () => setup.hazards, (v) => { setup.hazards = v; paint(); }),
         hazardNote, warn)));
   return { el, back };
@@ -100,20 +108,21 @@ function matchOptions(app: App, versus: boolean, back: () => void): Screen {
 
 export function practiceScreen(app: App): Screen {
   const go = (mode: 'practice' | 'tutorial') => void app.start({
-    mode, teams: [TEAMS[setup.mine], TEAMS[setup.theirs]], arena: ARENA_IDS.find((a) => ARENAS[a].home === setup.mine)!, difficulty: 'rookie', halfSeconds: 180, hazards: false, devices: ['auto', null],
+    mode, teams: [TEAMS[setup.mine], TEAMS[setup.theirs]], arena: ARENA_IDS.find((a) => ARENAS[a].home === setup.mine)!, difficulty: 'rookie', rules: 'siege', halfSeconds: 180, hazards: false, devices: ['auto', null],
   });
   const el = h('section', { class: 'screen choose' },
     h('header', { class: 'bar' }, button('Back', app.title, 'btn small'), h('h1', null, 'Practice')),
     h('div', { class: 'two' },
-      h('button', { type: 'button', class: 'poster', onclick: () => go('tutorial'), 'data-focus': !app.store.data.tutorialDone }, figure('scrapheap'), h('strong', null, 'Lessons'), h('p', null, 'Ten short steps from walking to signature moves. About four minutes.')),
+      h('button', { type: 'button', class: 'poster', onclick: () => go('tutorial'), 'data-focus': !app.store.data.tutorialDone }, figure('scrapheap'), h('strong', null, 'Lessons'), h('p', null, 'Eleven short steps from walking to storming a gate. About four minutes.')),
       h('button', { type: 'button', class: 'poster', onclick: () => go('practice'), 'data-focus': app.store.data.tutorialDone }, figure('ironjaw'), h('strong', null, 'Free practice'), h('p', null, 'Two defenders, no clock, and as many stones as you can throw.'))),
     h('p', { class: 'foot' }, `You will train with the ${TEAMS[setup.mine].name}. Pick someone else under Play.`));
   return { el, back: app.title };
 }
 
 const TIPS = [
-  'Let go of a shot in the gold band and it flies straighter.', 'Lobs clear tall defenders. They also give everyone time to look up.', 'Missing a tackle leaves you on the floor. Pick your moment.',
-  'Momentum comes from passes, steals, saves and goals. Spend it.', 'A dodge costs a quarter of your stamina.', 'Keepers hate rebounds. Follow your shot in.', 'Conceding hands you a little momentum. Small mercies.',
+  'Two wards down and the gate goes up. You have nine seconds.', 'One keeper cannot guard three wards. Switch the attack.', 'The stone bursts out of your hands after four seconds. Pass before it does.', 'Wards shove the stone back, not the runner. Send somebody in and throw to them.',
+  'Let go of a throw in the gold band and it flies straighter.', 'Lobs clear tall defenders. They also give everyone time to look up.', 'Missing a tackle leaves you on the floor. Pick your moment.',
+  'Momentum comes from passes, steals, saves and broken wards. Spend it.', 'A dodge costs a quarter of your stamina.', 'Broken wards spit the stone back out. Follow your throw in.', 'Losing a ward hands you a little momentum. Small mercies.',
 ];
 export function loadingScreen(s: MatchSpec): Screen {
   return { el: h('section', { class: 'screen loading', role: 'status' }, h('div', null, h('span', { html: crestSvg(s.teams[0].id, 110) }), h('span', { html: crestSvg(s.teams[1].id, 110) })),
@@ -140,12 +149,12 @@ export function pauseScreen(app: App, note?: string): Screen {
   return { el, back: resume };
 }
 
-const ROWS: [string, keyof AthleteStats][] = [['Goals', 'goals'], ['Shots', 'shots'], ['Passes', 'passes'], ['Saves', 'saves'], ['Interceptions', 'interceptions'], ['Tackles', 'tackles'], ['Knockouts', 'knockouts']];
+const ROWS: [string, keyof AthleteStats][] = [['Shots', 'shots'], ['Passes', 'passes'], ['Saves', 'saves'], ['Interceptions', 'interceptions'], ['Tackles', 'tackles'], ['Knockouts', 'knockouts']];
 export function statTable(m: Match): HTMLElement {
   const sum = (s: Side, k: keyof AthleteStats) => m.side(s).reduce((n, a) => n + a.stats[k], 0);
   const tot = Math.max(0.01, m.possession[0] + m.possession[1]), pos = Math.round((m.possession[0] / tot) * 100);
   const row = (label: string, a: number, b: number, suffix = '') => h('tr', { style: `--l:${a / Math.max(1, a + b)}` }, h('td', { class: a > b ? 'win' : '' }, a + suffix), h('th', { scope: 'row' }, label), h('td', { class: b > a ? 'win' : '' }, b + suffix));
-  return h('table', { class: 'stats' }, h('tbody', null, row('Possession', pos, 100 - pos, '%'), ROWS.map(([l, k]) => row(l, sum(0, k), sum(1, k)))));
+  return h('table', { class: 'stats' }, h('tbody', null, row('Possession', pos, 100 - pos, '%'), (m.siege ? [['Breaches', 'goals'], ['Wards broken', 'seals']] : [['Goals', 'goals']] as [string, keyof AthleteStats][]).map(([l, k]) => row(l, sum(0, k as keyof AthleteStats), sum(1, k as keyof AthleteStats))), ROWS.map(([l, k]) => row(l, sum(0, k), sum(1, k)))));
 }
 const bigScore = (m: Match) => h('div', { class: 'big-score' },
   h('span', { html: crestSvg(m.cfg.teams[0].id, 84) }), h('b', null, String(m.score[0])), h('i', null, 'to'), h('b', null, String(m.score[1])), h('span', { html: crestSvg(m.cfg.teams[1].id, 84) }));
@@ -158,7 +167,7 @@ export function resultsScreen(app: App, m: Match, spec: MatchSpec, extra: HTMLEl
   const w = m.winner!, mvp = m.mvp(), solo = spec.mode !== 'versus';
   const title = solo ? (w === 0 ? 'Victory' : 'Defeat') : `Player ${w === 0 ? 'one' : 'two'} wins`;
   const s = mvp.stats;
-  const line = [s.goals && `${s.goals} goal${s.goals > 1 ? 's' : ''}`, s.assists && `${s.assists} assist${s.assists > 1 ? 's' : ''}`, s.saves && `${s.saves} save${s.saves > 1 ? 's' : ''}`, s.knockouts && `${s.knockouts} knockout${s.knockouts > 1 ? 's' : ''}`].filter(Boolean).join(', ');
+  const line = [s.goals && (m.siege ? `${s.goals} breach${s.goals > 1 ? 'es' : ''}` : `${s.goals} goal${s.goals > 1 ? 's' : ''}`), s.seals && `${s.seals} ward${s.seals > 1 ? 's' : ''}`, s.assists && `${s.assists} assist${s.assists > 1 ? 's' : ''}`, s.saves && `${s.saves} save${s.saves > 1 ? 's' : ''}`, s.knockouts && `${s.knockouts} knockout${s.knockouts > 1 ? 's' : ''}`].filter(Boolean).join(', ');
   const face = h('img', { alt: '' });
   void portrait(mvp.team.id, 420, 0.72).then((u) => { face.src = u; });
   const el = h('section', { class: 'panel results', role: 'dialog', 'aria-label': 'Result' },
@@ -176,11 +185,11 @@ export function helpScreen(app: App): Screen {
   const el = h('section', { class: 'screen sheet-screen' }, h('header', { class: 'bar' }, button('Back', back, 'btn small', { 'data-focus': true }), h('h1', null, 'How to play')),
     h('div', { class: 'cols' },
       h('div', { class: 'sheet' }, h('h2', null, 'The rules, such as they are'), h('ul', { class: 'rules' },
-        ['Five a side. Get the Siegestone through the other lot’s gate.', 'Goals count two points from inside the arc and three from beyond it.', 'Two halves. If it is level at the end, the next goal wins.',
-          'There are no fouls. There is a dodge button.', 'Hold the stone for twelve seconds and it wriggles free.', 'Every hit wears down grit. Run out of grit and you get a short nap.', 'Passes, steals, saves and goals fill your momentum. A full bar buys one signature move.'].map((t) => h('li', null, t)))),
+        ['Five a side. Each fortress has a gate held shut by three glowing wards.', 'Throw the Siegestone at a ward to smash it. Break any two and the gate flies open for nine seconds.', 'Throw the stone through the open gate for a breach. One breach, one point, both fortresses rebuilt.', 'Miss your chance and the gate slams shut with one ward repaired.',
+          'You cannot carry the stone into the ward ring. Throw from outside, or pass to somebody already in there: they get one quick throw.', 'Hold the stone for four seconds and it bursts free.', 'Level at the end? Next breach wins. After a minute both gates jam open.', 'There are no fouls. There is a dodge button.', 'Classic rules, with two and three point goals, are still there under Play.', 'Every hit wears down grit. Run out of grit and you get a short nap.', 'Passes, steals, saves and broken wards fill your momentum. A full bar buys one signature move.'].map((t) => h('li', null, t)))),
       h('div', { class: 'sheet' }, h('h2', null, 'Controls'), h('table', { class: 'keys' }, h('thead', null, h('tr', null, h('th', null, ''), h('th', null, 'Keyboard'), h('th', null, 'Gamepad'))),
         h('tbody', null, ACTIONS.map((a) => h('tr', null, h('th', { scope: 'row' }, ACTION_NAMES[a]), h('td', null, k[a].slice(0, 2).map((c) => h('kbd', null, keyLabel(c)))), h('td', null, h('kbd', null, PAD_LABELS[a]))))))),
-      h('div', { class: 'sheet wide' }, h('h2', null, 'Signature moves'), h('dl', { class: 'moves' }, Object.values(TEAMS).map((t) => [h('dt', null, h('span', { html: crestSvg(t.id, 40) }), t.special.name), h('dd', null, `${t.name}. ${t.special.blurb}`)])))));
+      h('div', { class: 'sheet wide' }, h('h2', null, 'Signature moves'), h('dl', { class: 'moves' }, Object.values(TEAMS).map((t) => [h('dt', null, h('span', { html: crestSvg(t.id, 40) }), t.special.name), h('dd', null, `${t.name}. ${t.special.blurb} ${t.special.siege}`)])))));
   return { el, back };
 }
 

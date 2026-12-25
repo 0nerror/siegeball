@@ -91,7 +91,7 @@ export interface MatchReward { win: number; goals: number; clean: number; total:
 export function rewardFor(s: CareerState, mine: number, theirs: number): MatchReward {
   const won = mine > theirs;
   const win = won ? 80 + Math.min(s.renown, 12) * 8 : 30;
-  const goals = Math.min(60, mine * 3);
+  const goals = Math.min(60, mine * 12);
   const clean = theirs <= 6 && won ? 25 : 0;
   return { win, goals, clean, total: win + goals + clean };
 }

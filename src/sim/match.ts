@@ -5,13 +5,15 @@
 import type { HazardId } from '../data/arenas';
 import type { TeamDef } from '../data/teams';
 import { AiSide } from './ai';
-import { BALL, CATCH, DT, MOMENTUM, MOVE, PASS, PHASE, PITCH, SHOT, TACKLE } from './constants';
+import { BALL, CATCH, DT, MOMENTUM, MOVE, PASS, PHASE, PITCH, SHOT, SIEGE, TACKLE } from './constants';
+import { Fortress, type Seal } from './fortress';
 import { Hazards } from './hazards';
 import { HumanControl } from './human';
-import { angleDelta, clamp, dist2d, hypot, Rng } from './math';
+import { angleDelta, clamp, dist2d, hypot, Rng, segDist } from './math';
 import { attackDir, endOfPeriod, gateZ, other, pointsFor, sweepGate } from './rules';
+import { SiegeSide } from './siegeai';
 import {
-  emptyStats, type Athlete, type Ball, type Difficulty, type Intent, type PadState, type Phase, type SimEvent, type Side,
+  emptyStats, type Athlete, type Ball, type Difficulty, type Intent, type PadState, type Phase, type Rules, type SimEvent, type Side, type V3,
 } from './types';
 
 export interface MatchConfig {
@@ -20,6 +22,9 @@ export interface MatchConfig {
   humans: [boolean, boolean];
   difficulty: Difficulty;
   halfSeconds: number;
+  rules: Rules;
+  /** Siege: end the match early once a side has this many breaches. 0 plays the full clock. */
+  firstTo?: number;
   hazard: HazardId | null;
   seed: number;
   /** Practice: endless clock, reduced opposition, the stone always comes back to side 0. */
@@ -42,6 +47,11 @@ export class Match {
   readonly controlled: [number, number] = [-1, -1];
   readonly humans: (HumanControl | null)[];
   readonly brains: [AiSide, AiSide];
+  readonly siege: boolean;
+  /** Indexed by the side that defends it. */
+  readonly forts: [Fortress, Fortress] = [new Fortress(0), new Fortress(1)];
+  /** Seconds left before a stone held inside the enemy zone bursts free, or 0 when not inside. */
+  fuse = 0;
 
   phase: Phase = 'warmup';
   phaseT = 0;
@@ -65,6 +75,7 @@ export class Match {
   private tiredAnnounced = false;
 
   constructor(readonly cfg: MatchConfig) {
+    this.siege = cfg.rules === 'siege';
     this.rng = new Rng(cfg.seed);
     this.clock = cfg.halfSeconds;
     this.hazards = new Hazards(cfg.hazard);
@@ -75,10 +86,10 @@ export class Match {
     this.ball = {
       pos: { x: 0, y: 5, z: 0 }, prev: { x: 0, y: 5, z: 0 }, vel: { x: 0, y: 0, z: 0 },
       mode: 'free', holder: -1, thrower: -1, passer: -1, receiver: -1, releaseX: 0, releaseZ: 0,
-      rocket: false, lob: false, tried: 0, landX: 0, landZ: 0, idle: 0, heldFor: 0, spin: 0,
+      rocket: false, lob: false, tried: 0, landX: 0, landZ: 0, idle: 0, hot: false, banks: 0, heldFor: 0, spin: 0,
     };
     this.humans = cfg.humans.map((h, i) => (h ? new HumanControl(this, i as Side) : null));
-    this.brains = [new AiSide(this, 0), new AiSide(this, 1)];
+    this.brains = this.siege ? [new SiegeSide(this, 0), new SiegeSide(this, 1)] : [new AiSide(this, 0), new AiSide(this, 1)];
     this.setupKickoff();
   }
 
@@ -96,6 +107,15 @@ export class Match {
     if (this.ball.mode === 'pass' && this.ball.thrower >= 0) return this.athletes[this.ball.thrower]!.side;
     return null;
   }
+  /** Seconds this carrier may keep the stone. */
+  get holdLimit() { return this.siege ? SIEGE.holdLimit : BALL.holdLimit; }
+  /** 0..1 how close the stone is to bursting out of the carrier's hands. */
+  get strain() {
+    if (this.ball.holder < 0 || this.cfg.practice) return this.fuse > 0 ? 1 - this.fuse / SIEGE.fuse : 0;
+    return Math.max(clamp(this.ball.heldFor / this.holdLimit, 0, 1), this.fuse > 0 ? clamp(1 - this.fuse / SIEGE.fuse, 0, 1) : 0);
+  }
+  /** Is this spot inside the zone in front of the gate that `attacker` is trying to breach? */
+  inZone(x: number, z: number, attacker: Side) { return hypot(x, z - gateZ(attacker)) < SIEGE.zone; }
   canAct(a: Athlete) { return a.state === 'move' || a.state === 'charge'; }
   /** Overtime keepers slowly run out of puff so sudden death always ends. 0..1. */
   get keeperFatigue() { return clamp((this.overtimeT - 45) / 60, 0, 1); }
@@ -132,7 +152,8 @@ export class Match {
     const b = this.ball;
     b.pos = { x: 0, y: 6.5, z: 0 }; b.prev = { ...b.pos }; b.vel = { x: 0, y: 0, z: 0 };
     b.mode = 'free'; b.holder = b.thrower = b.passer = b.receiver = -1;
-    b.rocket = b.lob = false; b.tried = 0; b.idle = 0;
+    b.rocket = b.lob = b.hot = false; b.tried = 0; b.idle = 0; b.banks = 0;
+    this.fuse = 0;
     for (const s of [0, 1] as Side[]) if (this.humans[s]) this.controlled[s] = s * 5 + 4;
     this.setPhase('warmup', this.now === 0 ? PHASE.warmup + 0.8 : PHASE.warmup);
   }
@@ -168,7 +189,9 @@ export class Match {
         this.moveAthletes(null);
         this.moveBallInNet();
         if (this.phaseT >= this.phaseDur) {
-          if (this.period === 3 && !this.cfg.practice) this.finish();
+          const target = this.cfg.firstTo ?? 0;
+          if (this.siege) for (const f of this.forts) f.reset();
+          if (!this.cfg.practice && (this.period === 3 || (target > 0 && Math.max(...this.score) >= target))) this.finish();
           else if (this.clock <= 0 && !this.cfg.practice) this.endPeriod();
           else this.setupKickoff();
         }
@@ -188,6 +211,7 @@ export class Match {
   private play(pads: [PadState | null, PadState | null]) {
     this.tickClock();
     if (this.phase !== 'play') return;
+    if (this.siege) this.tickForts();
     const pos = this.inPossession;
     if (pos !== null) this.possession[pos] += DT;
 
@@ -232,6 +256,22 @@ export class Match {
     this.endPeriod();
   }
 
+  private tickForts() {
+    const b = this.ball;
+    if (this.period === 3 && this.overtimeT > SIEGE.jamAfter && !this.forts[0].jammed) {
+      for (const f of this.forts) f.jam();
+      this.emit({ type: 'gatesjam' });
+    }
+    for (const f of this.forts) {
+      const incoming = b.holder < 0 && b.mode !== 'free' && b.vel.z * f.end > 4 && b.pos.z * f.end > 0;
+      const r = f.tick(DT, incoming);
+      if (r === 'warn') this.emit({ type: 'gatewarn', side: f.side });
+      else if (r === 'closed') {
+        this.emit({ type: 'gateclose', side: f.side, repaired: f.repair(this.rng)?.index ?? -1 });
+      }
+    }
+  }
+
   private endPeriod() {
     this.emit({ type: 'halfend' });
     const next = endOfPeriod(this.period, this.score);
@@ -240,6 +280,7 @@ export class Match {
     this.period = next === 'halftime' ? 2 : 3;
     this.clock = next === 'halftime' ? this.cfg.halfSeconds : 0;
     this.lastConceded = null;
+    if (this.siege) for (const f of this.forts) f.reset();
     this.emit({ type: 'whistle', kind: next === 'halftime' ? 'half' : 'overtime' });
     for (const a of this.athletes) { a.grit = a.maxGrit; a.stamina = 1; if (a.state !== 'down') setState(a, 'move'); }
     this.setPhase('halftime', next === 'halftime' ? PHASE.halftime : PHASE.whistle * 2);
@@ -257,13 +298,14 @@ export class Match {
   /** Force a result; used when the player quits a fixture that has to count. */
   concede(loser: Side) {
     if (this.phase === 'finished') return;
-    this.score[other(loser)] = Math.max(this.score[other(loser)], this.score[loser] + 2);
+    this.score[other(loser)] = Math.max(this.score[other(loser)], this.score[loser] + (this.siege ? 1 : 2));
     this.finish();
   }
 
   // ---- momentum -----------------------------------------------------------
 
   addMomentum(side: Side, amount: number) {
+    if (this.siege) amount *= SIEGE.charge[this.cfg.teams[side].special.id];
     const before = this.momentum[side];
     this.momentum[side] = clamp(before + amount, 0, MOMENTUM.max);
     if (before < MOMENTUM.max && this.momentum[side] >= MOMENTUM.max) this.emit({ type: 'momentum', side });
@@ -338,6 +380,12 @@ export class Match {
       }
       case 'rush': {
         // Stampede: steer only slightly, flatten everyone in the way.
+        if (this.siege && it?.shoot && a.t > 0.2 && this.hasBall(a)) {
+          // Horn toss: the one throw that can be made at full gallop.
+          a.charge = 0.82; a.safeUntil = now + 0.3; a.special = null;
+          this.shoot(a, it);
+          break;
+        }
         if (it && mag > 0.2) {
           const want = Math.atan2(it.mx, it.mz);
           const d = clamp(angleDelta(a.facing, want), -1.5 * DT, 1.5 * DT);
@@ -346,7 +394,7 @@ export class Match {
         a.dirX = Math.sin(a.facing); a.dirZ = Math.cos(a.facing);
         a.vx = a.dirX * 14.5; a.vz = a.dirZ * 14.5;
         const hit = this.checkBodies(a, 0.75);
-        if (hit && this.applyHit(a, hit, 70, a.dirX, a.dirZ, 13, true)) a.stats.tackles++;
+        if (hit && this.applyHit(a, hit, this.siege ? 95 : 70, a.dirX, a.dirZ, 13, true)) a.stats.tackles++;
         const wall = Math.abs(a.pos.x) > PITCH.halfWidth - a.radius - 0.05 || Math.abs(a.pos.z) > PITCH.halfLength - a.radius - 0.15;
         if (a.t >= a.dur || wall) {
           a.safeUntil = 0;
@@ -354,7 +402,7 @@ export class Match {
           if (a.hitMask === 0) {
             this.emit({ type: 'special', who: a.id, id: 'stampede', stage: 'fail' });
             this.dropFrom(a, -a.dirX * 3, -a.dirZ * 3);
-            setState(a, 'stagger', wall ? 1.5 : 1.1);
+            setState(a, 'stagger', (wall ? 1.5 : 1.1) * (this.siege ? 0.65 : 1));
             a.vx = -a.dirX * (wall ? 7 : 1); a.vz = -a.dirZ * (wall ? 7 : 1);
           } else setState(a, 'recover', 0.3);
         }
@@ -409,12 +457,13 @@ export class Match {
     if (has) {
       if (it.special && this.trySpecial(a)) return;
       if (a.state === 'charge') {
+        if (this.siege) a.target = this.pickTarget(a, it);
         a.charge = Math.min(1, a.charge + DT / SHOT.chargeTime);
         if (it.tackle && this.tryDodge(a, it)) return;
         if (!it.shoot) this.shoot(a, it);
         return;
       }
-      if (it.shoot) { setState(a, 'charge'); a.charge = 0; return; }
+      if (it.shoot) { setState(a, 'charge'); a.charge = 0; if (this.siege) a.target = this.pickTarget(a, it); return; }
       if (it.pass !== 'none') { this.pass(a, it); return; }
       if (it.tackle) this.tryDodge(a, it);
       return;
@@ -584,7 +633,22 @@ export class Match {
     const mx = PITCH.halfWidth - a.radius, mz = PITCH.halfLength - a.radius - 0.1;
     if (Math.abs(a.pos.x) > mx) { a.pos.x = Math.sign(a.pos.x) * mx; a.vx = 0; }
     if (Math.abs(a.pos.z) > mz) { a.pos.z = Math.sign(a.pos.z) * mz; a.vz = 0; }
+    if (this.siege && this.hasBall(a)) this.wardRing(a);
   }
+
+  /** The enemy wards shove a carried stone back out. Runners without it pass freely. */
+  private wardRing(a: Athlete) {
+    if (this.fuse > 0) { if (!this.inZone(a.pos.x, a.pos.z, a.side)) this.fuse = 0; return; }
+    const gz = gateZ(a.side), dx = a.pos.x, dz = a.pos.z - gz, d = hypot(dx, dz);
+    if (d >= SIEGE.zone) return;
+    if (a.state === 'rush') { this.fuse = SIEGE.rushFuse; return; }
+    const nx = d > 0.01 ? dx / d : 0, nz = d > 0.01 ? dz / d : -Math.sign(gz);
+    a.pos.x = nx * SIEGE.zone; a.pos.z = gz + nz * SIEGE.zone;
+    const into = a.vx * nx + a.vz * nz;
+    if (into < 0) { a.vx -= nx * into; a.vz -= nz * into; }
+    if (into < -2.5 && this.now - this.repelAt > 0.9) { this.repelAt = this.now; this.emit({ type: 'repel', who: a.id }); }
+  }
+  private repelAt = -9;
 
   // ---- specials -----------------------------------------------------------
 
@@ -620,6 +684,11 @@ export class Match {
           if (d > 6.5 || o.pos.y > 0.7 || o.state === 'down') continue;
           this.applyHit(a, o, 62 - d * 4, dx / d, dz / d, 11 - d * 0.8, false);
         }
+        // An open gate rattles in its frame and sticks.
+        if (this.siege) {
+          const f = this.forts[other(a.side)];
+          if (f.open) { f.extend(SIEGE.quakeBonus); this.emit({ type: 'jam', side: f.side, who: a.id }); }
+        }
         // applyHit may bounce the caster off a fortress; otherwise finish cleanly.
         if (a.state === 'cast') setState(a, 'recover', 0.3);
         a.special = null;
@@ -628,6 +697,7 @@ export class Match {
         for (const m of this.side(a.side)) {
           if (m === a || dist2d(m.pos, a.pos) < 5) { m.fortressUntil = now + 6; m.grit = m.maxGrit; }
         }
+        if (this.siege) for (const s of this.forts[a.side].targets) s.shieldUntil = now + SIEGE.shield;
         setState(a, 'move');
         break;
       case 'windstep':
@@ -641,7 +711,7 @@ export class Match {
         a.special = null;
         break;
       case 'stampede':
-        setState(a, 'rush', 1.25);
+        setState(a, 'rush', this.siege ? 1.5 : 1.25);
         a.hitMask = 0;
         a.safeUntil = now + 1.3;
         break;
@@ -650,6 +720,11 @@ export class Match {
         for (const m of this.side(a.side)) {
           if (m.state === 'down') m.t = Math.max(m.t, m.dur - 0.15);
           m.grit = m.maxGrit; m.stamina = 1; m.exhausted = false;
+        }
+        // Old bones, old mortar: one broken ward knits itself back together.
+        if (this.siege && !this.forts[a.side].open) {
+          const s = this.forts[a.side].repair(this.rng);
+          if (s) this.emit({ type: 'mend', side: a.side, index: s.index });
         }
         setState(a, 'move');
         a.special = null;
@@ -663,7 +738,8 @@ export class Match {
   private give(a: Athlete) {
     const b = this.ball;
     const prevMode = b.mode, from = b.thrower;
-    b.mode = 'held'; b.holder = a.id; b.receiver = -1; b.tried = 0; b.idle = 0; b.heldFor = 0; b.rocket = false;
+    b.mode = 'held'; b.holder = a.id; b.receiver = -1; b.tried = 0; b.idle = 0; b.heldFor = 0; b.rocket = b.hot = false; b.banks = 0;
+    this.fuse = this.siege && this.inZone(a.pos.x, a.pos.z, a.side) ? SIEGE.fuse : 0;
     const thrower = from >= 0 ? this.athletes[from]! : null;
     if (thrower && prevMode === 'pass' && thrower.side === a.side && thrower !== a) {
       b.passer = from;
@@ -702,7 +778,8 @@ export class Match {
 
   private release(a: Athlete, mode: 'pass' | 'shot') {
     const b = this.ball;
-    b.holder = -1; b.mode = mode; b.thrower = a.id; b.tried = 1 << a.id; b.idle = 0;
+    b.holder = -1; b.mode = mode; b.thrower = a.id; b.tried = 1 << a.id; b.idle = 0; b.hot = mode === 'shot'; b.banks = 0;
+    this.fuse = 0;
     b.releaseX = a.pos.x; b.releaseZ = a.pos.z;
     b.pos.y = a.pos.y + 1.9;
     b.pos.x = clamp(b.pos.x, -PITCH.halfWidth + BALL.radius, PITCH.halfWidth - BALL.radius);
@@ -726,7 +803,8 @@ export class Match {
   private dropFrom(a: Athlete, vx: number, vz: number, vy = 4) {
     const b = this.ball;
     if (b.holder !== a.id) return;
-    b.holder = -1; b.mode = 'free'; b.receiver = -1; b.tried = 0; b.idle = 0;
+    b.holder = -1; b.mode = 'free'; b.receiver = -1; b.tried = 0; b.idle = 0; b.hot = false;
+    this.fuse = 0;
     b.releaseX = a.pos.x; b.releaseZ = a.pos.z;
     b.pos.x = clamp(b.pos.x, -PITCH.halfWidth + BALL.radius, PITCH.halfWidth - BALL.radius);
     b.pos.z = clamp(b.pos.z, -PITCH.halfLength + 0.6, PITCH.halfLength - 0.6);
@@ -784,7 +862,139 @@ export class Match {
     return best;
   }
 
+  /** Where target number i sits: 0..2 are seals, 3..5 are spots inside the gate mouth. */
+  targetPoint(side: Side, i: number): V3 {
+    const f = this.forts[other(side)];
+    if (i < 3) return f.seals[i]!.pos;
+    return { x: (i - 4) * 2.2, y: 2.02, z: gateZ(side) };
+  }
+
+  /** Choose what a throw is lined up on: the live target nearest the stick, or the least guarded one. */
+  pickTarget(a: Athlete, it: Intent | null): number {
+    const f = this.forts[other(a.side)];
+    const options = f.open ? [3, 4, 5] : f.targets.map((s) => s.index);
+    let dx = it?.aimDir ? it.aimDir.x : it?.mx ?? 0, dz = it?.aimDir ? it.aimDir.z : it?.mz ?? 0;
+    const m = hypot(dx, dz), aimed = m > 0.3;
+    if (aimed) { dx /= m; dz /= m; }
+    let best = options[0] ?? 1, score = -Infinity;
+    for (const i of options) {
+      const p = this.targetPoint(a.side, i), tx = p.x - a.pos.x, tz = p.z - a.pos.z, d = hypot(tx, tz) || 1;
+      let guard = 9;
+      for (const e of this.side(other(a.side))) {
+        if (e.state === 'down') continue;
+        const s = segDist(e.pos.x, e.pos.z, a.pos.x, a.pos.z, p.x, p.z);
+        if (s.t > 0.12) guard = Math.min(guard, s.d);
+      }
+      // Sideways pushes on the stick matter more than pushing forwards, which everybody does anyway.
+      const lean = aimed ? (it?.aimDir ? ((tx * dx + tz * dz) / d) * 6 : (tx / d) * dx * 5 + (Math.abs(dx) < 0.35 ? -Math.abs(tx / d) * 1.5 : 0)) : 0;
+      const s = lean + Math.min(guard, 3) * (aimed ? 0.25 : 0.9) - d * 0.05 + (i === a.target ? 0.25 : 0);
+      if (s > score) { score = s; best = i; }
+    }
+    return best;
+  }
+
+  private siegeShot(a: Athlete, it: Intent | null, rocket: boolean) {
+    const b = this.ball, R = a.def.ratings, c = a.charge;
+    const sweet = rocket || (c >= SHOT.sweetMin && c <= SHOT.sweetMax);
+    const p = this.targetPoint(a.side, it?.target ?? this.pickTarget(a, it));
+    const dist = hypot(a.pos.x - p.x, a.pos.z - p.z);
+    const speed = rocket ? 34 : SHOT.minSpeed + (SHOT.maxSpeed - SHOT.minSpeed) * c + R.power * 0.25;
+    let near = 9;
+    for (const e of this.side(other(a.side))) if (e.state !== 'down') near = Math.min(near, dist2d(e.pos, a.pos));
+    const spread = (0.6 + (10 - R.accuracy) * 0.12) * (0.35 + dist / 12)
+      * (sweet ? 0.35 : 0.85 + c * 0.7) * (near < 2 ? 1.3 : 1) * SIEGE.spread[a.team.id] * this.brains[a.side].aimError(a);
+    const tx = clamp(p.x + this.rng.bell() * spread * 1.7, -14, 14), ty = Math.max(0.5, p.y + this.rng.bell() * spread * 0.7);
+    this.release(a, 'shot');
+    b.lob = false; b.rocket = rocket; b.receiver = -1;
+    b.vel.x = b.vel.y = b.vel.z = 0;
+    this.launch(tx, ty, p.z, speed);
+    a.facing = Math.atan2(tx - a.pos.x, p.z - a.pos.z);
+    a.stats.shots++;
+    this.shotSweet = sweet;
+    this.emit({ type: 'shot', who: a.id, long: dist > 14, rocket, sweet });
+    this.brains[0].onShot(); this.brains[1].onShot();
+  }
+
+  /** The stone against the wards: breaks, shields and the rebound that follows. */
+  private checkSeals(): boolean {
+    const b = this.ball;
+    if (b.holder >= 0) return false;
+    for (const f of this.forts) {
+      if (b.pos.z * f.end < PITCH.halfLength - 6) continue;
+      const s = f.touch(b.prev, b.pos);
+      if (!s) continue;
+      const speed = hypot(b.vel.x, b.vel.y, b.vel.z);
+      // Leaving, or being thrown out by its own defenders: no contact.
+      if ((s.pos.x - b.prev.x) * b.vel.x + (s.pos.z - b.prev.z) * b.vel.z <= 0) continue;
+      if (b.mode === 'pass' && b.thrower >= 0 && this.athletes[b.thrower]!.side === f.side) continue;
+      const live = b.hot && speed > SIEGE.breakSpeed;
+      const who = b.thrower, from = who >= 0 ? this.athletes[who]! : null;
+      this.bounceOff(s, f, speed);
+      if (!live) { this.emit({ type: 'bounce', pos: { ...b.pos }, speed, wall: true }); if (b.mode === 'pass') this.loosen(); return true; }
+      const rocket = b.rocket, bank = b.banks > 0;
+      this.loosen();
+      if (s.shieldUntil > this.now && !rocket) {
+        s.shieldUntil = 0;
+        this.emit({ type: 'shielded', side: f.side, index: s.index, who, pos: { ...s.pos } });
+        return true;
+      }
+      const own = !!from && from.side === f.side;
+      const opened = f.break(s);
+      if (from && !own) {
+        from.stats.seals++;
+        this.addMomentum(from.side, MOMENTUM.seal);
+        // An elf mid-Windstep whistles and the stone comes straight back.
+        if (from.windstepUntil > this.now && from.state !== 'down') this.recall(from);
+      }
+      this.addMomentum(f.side, MOMENTUM.sealLost);
+      this.emit({ type: 'seal', side: f.side, index: s.index, who, pos: { ...s.pos }, standing: f.standing, own, bank, rocket });
+      if (rocket) {
+        // Goblin engineering: anyone guarding that ward gets the shrapnel.
+        for (const o of this.side(f.side)) {
+          const dx = o.pos.x - s.pos.x, dz = o.pos.z - s.pos.z, d = hypot(dx, dz) || 1;
+          if (d < 5.5 && o.state !== 'down' && o.fortressUntil < this.now) this.stagger(o, dx / d, dz / d, 9, false);
+        }
+      }
+      if (opened) {
+        this.emit({ type: 'gateopen', side: f.side, who });
+        // The blast also spits the stone back out over the siege line, where the attackers are waiting.
+        if (b.mode === 'free') {
+          this.launch(clamp(b.pos.x * 0.5 + this.rng.range(-4, 4), -11, 11), 1, f.end * (PITCH.halfLength - this.rng.range(8.5, 12.5)), 11);
+          b.vel.y += 2;
+          b.mode = 'free';
+        }
+        // The gate goes up with a bang that bowls over whoever was minding it.
+        for (const o of this.side(f.side)) {
+          const dx = o.pos.x, dz = o.pos.z - f.end * PITCH.halfLength, d = hypot(dx, dz) || 1;
+          if (d < SIEGE.blast && o.state !== 'down' && o.fortressUntil < this.now) { this.stagger(o, dx / d, dz / d, 10 - d * 0.6, false); o.vy = 5; }
+        }
+      }
+      return true;
+    }
+    return false;
+  }
+
+  private bounceOff(s: Seal, f: Fortress, speed: number) {
+    const b = this.ball;
+    const nx = clamp(b.pos.x - s.pos.x, -0.8, 0.8) + this.rng.range(-0.55, 0.55), nz = -f.end, l = hypot(nx, nz);
+    const out = clamp(speed * 0.42, 5, 11);
+    b.pos.x = s.pos.x + (nx / l) * (SIEGE.sealRadius + BALL.radius); b.pos.z = s.pos.z + (nz / l) * (SIEGE.sealRadius + BALL.radius);
+    b.vel.x = (nx / l) * out; b.vel.z = (nz / l) * out; b.vel.y = this.rng.range(4.5, 7.5);
+  }
+
+  private recall(a: Athlete) {
+    const b = this.ball;
+    b.hot = false;
+    this.launch(clamp(a.pos.x + a.vx * 0.4, -13, 13), 1.5, clamp(a.pos.z + a.vz * 0.4, -19, 19), 15);
+    b.mode = 'pass'; b.thrower = a.id; b.receiver = a.id; b.tried = 0;
+    a.noCatchUntil = 0;
+  }
+
+  /** The throw is over; the stone is anybody's. */
+  private loosen() { const b = this.ball; b.mode = 'free'; b.hot = false; b.tried = 0; b.receiver = -1; b.rocket = false; b.idle = 0; }
+
   private shoot(a: Athlete, it: Intent | null, rocket = false) {
+    if (this.siege) { this.siegeShot(a, it, rocket); return; }
     const b = this.ball;
     const R = a.def.ratings;
     const c = a.charge;
@@ -831,6 +1041,7 @@ export class Match {
     const ground = hypot(b.vel.x, b.vel.z);
     b.spin += DT * ground * 1.4;
 
+    if (this.siege && this.checkSeals()) { this.tryCatches(); return; }
     if (this.checkGate()) return;
     this.walls();
 
@@ -842,6 +1053,7 @@ export class Match {
         b.vel.x *= 0.86; b.vel.z *= 0.86;
         this.emit({ type: 'bounce', pos: { ...b.pos }, speed: hit, wall: false });
       } else b.vel.y = 0;
+      b.hot = false;
       if (b.mode === 'shot') this.endShot(false);
       else if (b.mode === 'pass') { b.mode = 'free'; b.receiver = -1; b.tried = 0; }
       const f = Math.max(0, 1 - BALL.groundFriction * DT);
@@ -863,16 +1075,21 @@ export class Match {
   /** The stone gets bored of being cuddled. */
   private wriggle() {
     const b = this.ball, h = this.holder!;
-    if (this.cfg.practice || h.state === 'cast') return;
+    if (h.state === 'cast' || (this.cfg.practice && !this.siege)) return;
     const was = b.heldFor;
-    b.heldFor += DT;
-    if (was < BALL.holdWarning && b.heldFor >= BALL.holdWarning) this.emit({ type: 'restless', who: h.id });
-    if (b.heldFor < BALL.holdLimit) return;
+    if (!this.cfg.practice && (this.secondDeathUntil[h.side] <= this.now || !this.siege)) b.heldFor += DT; // dead hands do not let go
+    const warn = this.siege ? SIEGE.holdWarning : BALL.holdWarning;
+    if (was < warn && b.heldFor >= warn) this.emit({ type: 'restless', who: h.id });
+    const inside = this.fuse > 0;
+    if (inside) this.fuse = Math.max(0, this.fuse - DT);
+    const burst = inside && this.fuse <= 0;
+    if (b.heldFor < this.holdLimit && !burst) return;
     const d = hypot(h.pos.x, h.pos.z) || 1;
     this.dropFrom(h, (-h.pos.x / d) * 7, (-h.pos.z / d) * 7, 9);
     b.passer = -1;
-    h.noCatchUntil = this.now + 2;
-    this.emit({ type: 'stall' });
+    h.noCatchUntil = this.now + (this.siege ? 0.9 : 2);
+    if (this.siege) { setState(h, 'stagger', 0.45); h.vx *= 0.3; h.vz *= 0.3; h.charge = 0; this.emit({ type: 'overload', who: h.id, zone: burst }); }
+    else this.emit({ type: 'stall' });
   }
 
   private endShot(wide: boolean) {
@@ -894,6 +1111,14 @@ export class Match {
       if (g) { this.goal(end); return true; }
       return false;
     }
+    if (c.inside && this.siege && !this.forts[end === 1 ? 0 : 1].open) {
+      b.pos.z = plane - end * 0.001;
+      const v = Math.abs(b.vel.z);
+      b.vel.z *= -SIEGE.wallBounce; b.vel.y = Math.abs(b.vel.y) * 0.5 + this.rng.range(2, 5); b.vel.x += this.rng.range(-3, 3);
+      this.emit({ type: 'reject', pos: { x: c.x, y: c.y, z: plane }, speed: v });
+      this.loosen();
+      return false;
+    }
     if (c.inside) {
       if (Math.abs(b.pos.z) >= PITCH.halfLength) { this.goal(end); return true; }
       return false;
@@ -901,7 +1126,7 @@ export class Match {
     // Outside the opening: rebound off wall or frame.
     b.pos.z = plane - end * 0.001;
     const speed = Math.abs(b.vel.z);
-    b.vel.z *= -BALL.wallBounce;
+    b.vel.z *= -(this.siege ? SIEGE.wallBounce : BALL.wallBounce);
     if (c.frame) {
       b.vel.x += this.rng.range(-4, 4); b.vel.y = Math.abs(b.vel.y) * 0.5 + this.rng.range(2, 6);
       b.vel.z *= 0.75;
@@ -911,7 +1136,7 @@ export class Match {
       this.emit({ type: 'bounce', pos: { x: c.x, y: c.y, z: plane }, speed, wall: true });
       if (b.mode === 'shot') this.emit({ type: 'miss', who: b.thrower, wide: true });
     }
-    b.mode = 'free'; b.tried = 0; b.receiver = -1; b.rocket = false;
+    b.mode = 'free'; b.tried = 0; b.receiver = -1; b.rocket = b.hot = false;
     return false;
   }
 
@@ -921,7 +1146,8 @@ export class Match {
     if (Math.abs(b.pos.x) > mx) {
       b.pos.x = Math.sign(b.pos.x) * mx;
       const s = Math.abs(b.vel.x);
-      b.vel.x *= -BALL.wallBounce;
+      b.vel.x *= -(this.siege ? SIEGE.wallBounce : BALL.wallBounce);
+      b.banks++;
       if (s > 2) this.emit({ type: 'bounce', pos: { ...b.pos }, speed: s, wall: true });
       // Banked passes and shots stay live, but anyone may now have another go.
       b.tried = 0;
@@ -963,7 +1189,7 @@ export class Match {
       if (a.role === 'keeper' && Math.abs(a.pos.z) > PITCH.halfLength - 6) {
         const reach = 1.5 + hand * 0.045;
         const p = 0.74 + hand * 0.032 - (speed - 18) * 0.018 - (d / reach) * 0.26
-          - (this.shotSweet ? 0.09 : 0) - (b.rocket ? -0.16 : 0) - this.keeperFatigue * 0.45;
+          - (this.shotSweet ? 0.09 : 0) - (this.siege && this.forts[a.side].open ? SIEGE.exposed + (b.rocket ? 0.15 : 0) : 0) - (b.rocket ? -0.16 : 0) - this.keeperFatigue * 0.45;
         if (this.rng.chance(p)) {
           a.stats.saves++;
           this.addMomentum(a.side, MOMENTUM.save);
@@ -1015,14 +1241,14 @@ export class Match {
     const side: Side = end === attackDir(0) ? 0 : 1;
     const t = b.thrower >= 0 ? this.athletes[b.thrower]! : null;
     const own = !!t && t.side !== side;
-    const points = pointsFor(b.releaseX, b.releaseZ, side, own || !t);
+    const points = this.siege ? 1 : pointsFor(b.releaseX, b.releaseZ, side, own || !t);
     this.score[side] += points;
     if (t && !own) {
       t.stats.goals++; t.stats.points += points;
       if (b.passer >= 0 && b.passer !== t.id && this.athletes[b.passer]!.side === side) this.athletes[b.passer]!.stats.assists++;
     }
     const assist = !own && t && b.passer >= 0 && b.passer !== t.id && this.athletes[b.passer]!.side === side ? b.passer : -1;
-    this.addMomentum(side, points === 3 ? MOMENTUM.goal3 : MOMENTUM.goal);
+    this.addMomentum(side, this.siege ? MOMENTUM.breach : points === 3 ? MOMENTUM.goal3 : MOMENTUM.goal);
     this.addMomentum(other(side), MOMENTUM.conceded);
     this.lastConceded = other(side);
     this.emit({
@@ -1034,7 +1260,7 @@ export class Match {
     for (const a of this.active) {
       if (a.state !== 'down') { setState(a, a.side === side ? 'cheer' : 'sulk'); a.vx *= 0.3; a.vz *= 0.3; }
     }
-    this.setPhase('goal', this.cfg.practice ? 1.6 : PHASE.goal);
+    this.setPhase('goal', this.cfg.practice ? 1.6 : this.siege ? PHASE.breach : PHASE.goal);
   }
 
   /** After the whistle the stone just rolls to a stop. */
@@ -1073,7 +1299,7 @@ export class Match {
 
   /** Man of the match, by a simple weighted tally. */
   mvp(): Athlete {
-    const v = (a: Athlete) => a.stats.points * 2 + a.stats.assists * 2 + a.stats.saves * 1.6 + a.stats.interceptions * 1.2
+    const v = (a: Athlete) => a.stats.points * (this.siege ? 5 : 2) + a.stats.seals * 2 + a.stats.assists * 2 + a.stats.saves * 1.6 + a.stats.interceptions * 1.2
       + a.stats.steals * 0.8 + a.stats.knockouts * 0.8 + a.stats.passes * 0.12 + (a.side === this.winner ? 1.5 : 0);
     return [...this.active].sort((p, q) => v(q) - v(p))[0]!;
   }
@@ -1098,7 +1324,7 @@ function makeAthlete(side: Side, slot: number, def: Athlete['def'], team: TeamDe
     id: side * 5 + slot, side, slot, def, role: (['keeper', 'anchor', 'wing', 'runner', 'striker'] as const)[slot]!, team,
     pos: { x: 0, y: 0, z: 0 }, prev: { x: 0, y: 0, z: 0 }, vx: 0, vz: 0, vy: 0, facing: 0,
     state: 'move', t: 0, dur: 0, dirX: 0, dirZ: 1, grit: maxGrit, maxGrit, stamina: 1, exhausted: false,
-    radius: team.feel.radius, sprinting: false, charge: 0, noCatchUntil: 0, safeUntil: 0, fortressUntil: 0, windstepUntil: 0,
+    radius: team.feel.radius, sprinting: false, charge: 0, target: -1, noCatchUntil: 0, safeUntil: 0, fortressUntil: 0, windstepUntil: 0,
     hitMask: 0, special: null, stats: emptyStats(),
   };
 }

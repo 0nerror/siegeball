@@ -248,9 +248,9 @@ describe('AI roles', () => {
 });
 
 describe('holding on', () => {
-  const idle = (seed: number) => new Match({ teams: [TEAMS.ironjaw, TEAMS.silverwind], humans: [true, false], difficulty: 'pro', halfSeconds: 60, hazard: null, seed });
+  const idle = (seed: number) => new Match({ teams: [TEAMS.ironjaw, TEAMS.silverwind], humans: [true, false], difficulty: 'pro', halfSeconds: 60, hazard: null, seed, rules: 'classic' });
   it('takes the stone away from anyone who sits on it', () => {
-    const m = new Match({ teams: [TEAMS.stonewall, TEAMS.graveyard], humans: [true, false], difficulty: 'pro', halfSeconds: 300, hazard: null, seed: 3 });
+    const m = new Match({ teams: [TEAMS.stonewall, TEAMS.graveyard], humans: [true, false], difficulty: 'pro', halfSeconds: 300, hazard: null, seed: 3, rules: 'classic' });
     for (const a of m.athletes) if (a.id !== 4) m.out.add(a.id);
     while (m.phase !== 'play') m.step([emptyPad(), null]);
     m.gift(4); m.drain();

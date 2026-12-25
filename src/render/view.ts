@@ -12,6 +12,7 @@ import { Afterimages, AthleteView } from './athletes';
 import { BallView, DEFAULT_LOOK, type BallLook } from './ball';
 import { Effects, flameMesh, type CellName } from './effects';
 import { HazardArt } from './hazardview';
+import { SiegeView } from './siegeview';
 import type { Theme } from './themes';
 
 export interface ViewOptions {
@@ -39,6 +40,8 @@ export class GameView {
   arena!: Arena;
   ball!: BallView;
   private hazard: HazardArt | null = null;
+  private siege: SiegeView | null = null;
+  private aims: THREE.Sprite[] = [];
   private ghosts: Afterimages;
   private markers: THREE.Mesh[] = [];
   private rings: THREE.Mesh[] = [];
@@ -113,6 +116,15 @@ export class GameView {
       v.hazard = new HazardArt(match.hazards.view, th, await terrainTile(th.trim));
       v.scene.add(v.hazard.group);
     }
+    if (match.siege) {
+      v.siege = new SiegeView(match, th, await terrainTile(th.trim), MARK);
+      v.scene.add(v.siege.group);
+      for (const s of [0, 1] as Side[]) {
+        const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: steerTexture(), color: STEER[s], depthTest: false, depthWrite: false, transparent: true, toneMapped: false }));
+        sp.renderOrder = 19; sp.visible = false; v.scene.add(sp); v.aims.push(sp);
+      }
+    }
+    v.athletes.forEach((av) => { av.anim.onEvent = (name) => { if (name === 'step' && av.a.sprinting && av.a.pos.y < 0.1) v.fx.dust(av.world.x, av.world.z, th.dust, 2); }; });
     v.placeCamera(1, true);
     return v;
   }
@@ -176,6 +188,7 @@ export class GameView {
       (this.reticle.material as THREE.MeshBasicMaterial).color.copy(MARK[m.athletes[b.receiver]!.side]);
     }
     this.telegraphs();
+    this.siegeFrame(dt);
     if (tick) this.ballTrail();
     this.motes(dt);
     this.arena.update(dt, t);
@@ -231,6 +244,53 @@ export class GameView {
     }
   }
 
+  private siegeFrame(dt: number) {
+    if (!this.siege) return;
+    const m = this.match;
+    this.siege.update(dt, this.time);
+    for (const s of [0, 1] as Side[]) {
+      // The mouth of the gate only glows while there is a way through it.
+      this.arena.portalMeshes[s === 1 ? 0 : 1]!.visible = this.siege.ends[s].lift > 0.12;
+      const a = m.athletes[m.controlled[s]], on = !!a && !!m.humans[s] && a.state === 'charge' && a.target >= 0, sp = this.aims[s]!;
+      sp.visible = on;
+      if (!on) continue;
+      const p = m.targetPoint(s, a.target);
+      sp.position.set(p.x, p.y, p.z);
+      sp.material.rotation = -this.time * 2.4;
+      sp.scale.setScalar(3.7 - a.charge * 0.9);
+    }
+    // A stone about to burst spits sparks from the carrier's hands.
+    const k = m.strain, w = this.ball.world;
+    if (m.ball.holder >= 0 && k > 0.55 && Math.random() < k * dt * 45) this.fx.emit({ cell: k > 0.8 ? 'bolt' : 'spark', x: w.x, y: w.y, z: w.z, color: k > 0.8 ? 0xffe14a : 0xd9a0ff, n: 1, speed: [2, 5], up: [1, 5], gravity: 6, size: [0.55, 0.15], life: [0.2, 0.4] }, true);
+    // Broken wards keep smouldering so the state reads at a glance.
+    if (Math.random() < dt * 9 * this.fx.density) {
+      const f = m.forts[Math.random() < 0.5 ? 0 : 1], q = f.seals[Math.floor(Math.random() * 3)]!;
+      if (!q.alive) this.fx.emit({ cell: 'smoke', x: q.pos.x, y: 0.4, z: q.pos.z, color: 0x4a3c44, n: 1, speed: [0.1, 0.5], up: [1, 2], size: [0.4, 1.3], life: [0.7, 1.2], alpha: 0.5 });
+    }
+  }
+
+  private wardBurst(e: Extract<SimEvent, { type: 'seal' }>) {
+    const fx = this.fx, p = e.pos, end = this.match.forts[e.side].end, mark = MARK[e.side];
+    this.siege?.pop(e.side, e.index);
+    fx.emit({ cell: 'chunk', ...p, color: this.theme.trimTint, n: 16, dir: [0, -end], cone: 1.7, speed: [4, 12], up: [4, 12], gravity: 20, size: [0.75, 0.45], life: [0.8, 1.6], spin: 11, bounce: true });
+    fx.emit({ cell: 'chunk', ...p, color: mark, n: 9, dir: [0, -end], cone: 1.9, speed: [3, 10], up: [5, 11], gravity: 18, size: [0.5, 0.3], life: [0.7, 1.3], spin: 13, bounce: true });
+    fx.emit({ cell: 'dot', ...p, color: mark, n: 16, speed: [3, 12], up: [-2, 8], size: [1.5, 0.1], life: [0.25, 0.6] }, true);
+    fx.emit({ cell: 'bolt', ...p, color: 0xffffff, n: 7, speed: [5, 11], up: [-2, 7], size: [0.9, 0.3], life: [0.2, 0.4], spin: 3 }, true);
+    fx.dust(p.x, p.z, this.theme.dust, 10);
+    fx.ring(p.x, p.z, 0.6, e.rocket ? 7 : 4.6, mark, 0.45, 0.24); fx.ring(p.x, p.z, 0.3, 3, 0xffffff, 0.3, 0.12);
+    fx.word(e.own ? 'OWN WARD!' : e.bank ? 'TRICK SHOT!' : pick(['KRAK!', 'SMASH!', 'KRUNK!', 'SHATTER!', 'KA-RACK!']), p.x * 0.9, p.y + 2.5, p.z - end * 0.8, { fill: '#fff', burst: e.side === 1 ? '#d8571a' : '#1d78c8', size: 5, life: 0.95 });
+    this.shake(e.rocket ? 1.1 : 0.7); this.freeze(0.11); this.arena.crowd.cheer(0.9);
+  }
+
+  private gateBlow(side: Side) {
+    const fx = this.fx, end = this.match.forts[side].end, z = end * 21;
+    fx.word('GATE OPEN!', 3, 4.2, z - end * 8, { fill: '#ffe14a', burst: '#b0202a', size: 7, life: 1.5 });
+    for (let i = -3; i <= 3; i++) { fx.dust(i * 1.1, z - end * 0.8, this.theme.dust, 5, [0, -end]); fx.emit({ cell: 'chunk', x: i * 1.05, y: 1.4, z: z - end * 0.6, color: 0x8a5a34, n: 3, dir: [i * 0.2, -end], cone: 0.7, speed: [5, 14], up: [3, 10], gravity: 19, size: [0.65, 0.4], life: [0.7, 1.4], spin: 12, bounce: true }); }
+    fx.ring(0, z - end * 0.5, 1, 9.5, MARK[side], 0.6, 0.22); fx.ring(0, z - end * 0.5, 0.5, 7, 0xfff0c0, 0.45, 0.1);
+    this.arena.flashPortal(end < 0 ? 0 : 1);
+    this.shake(1.15); this.freeze(0.2); this.arena.crowd.cheer(1);
+  }
+
   private telegraphs() {
     const T = this.telegraph, mat = T.material as THREE.MeshBasicMaterial;
     const caster = this.match.athletes.find((a) => a.state === 'cast' && (a.special === 'earthshaker' || a.special === 'stampede'));
@@ -268,7 +328,7 @@ export class GameView {
       want += clamp((gap - 9) * 0.6, 0, 9);
     }
     if (m.phase === 'play' && m.ball.holder >= 0) tz += attackDir(m.athletes[m.ball.holder]!.side) * 1.8; // look upfield
-    if (m.phase === 'goal' && !this.opts.reducedMotion) want = 30;
+    if (m.phase === 'goal' && !this.opts.reducedMotion) want = m.siege ? 27 : 30;
     if (m.phase === 'finished') { tx = 0; tz = 0; want = 36; const w = m.winner; if (w !== null) { const c = m.mvp().pos; tx = c.x * 0.5; tz = c.z * 0.8; want = 28; } }
     tz = clamp(tz, -17, 17);
     const lookX = tx - 1.6;
@@ -318,7 +378,7 @@ export class GameView {
         } else if (e.speed > 4) fx.dust(e.pos.x, e.pos.z, th.dust, 3);
         break;
       case 'pass': V(e.who).punch(1.6); break;
-      case 'complete': V(e.who).punch(-1.4); break;
+      case 'complete': V(e.who).punch(-1.4); V(e.who).play('catch'); break;
       case 'intercept': {
         const v = V(e.who); v.punch(-2); v.flash = 0.6;
         fx.word('SNATCH!', v.world.x, v.height + 1.2, v.world.z, { fill: '#c8f4ff', size: 3 });
@@ -362,7 +422,7 @@ export class GameView {
         fx.ring(mx, mz, 0.3, e.big ? 3.4 : 2, 0xfff0c0, 0.28, 0.22);
         this.debris(v.a.team.id, mx, mz, e.big ? 5 : 2);
         if (e.big || e.dislodged || Math.random() < 0.35) {
-          fx.word(e.big ? pick(['WHAM!', 'KRUNCH!', 'BA-DOOM!', 'SPLAT!']) : pick(['BONK!', 'THWACK!', 'OOF!', 'BONK AGAIN!', 'CLONK!', 'BIFF!']), mx, Math.max(v.height, 2.2) + 1.1, mz,
+          fx.word(e.big ? pick(['WHAM!', 'KRUNCH!', 'BA-DOOM!', 'SPLAT!', 'WHUMP!', 'KA-BLAM!']) : pick(['BONK!', 'THWACK!', 'OOF!', 'THUD!', 'CLONK!', 'BIFF!', 'DOINK!', 'BAP!']), mx, Math.max(v.height, 2.2) + 1.1, mz,
             e.big ? { fill: '#fff', burst: '#e0381c', size: 4.6, life: 0.85 } : { fill: '#ffd84a', size: 2.9 });
         }
         this.shake(e.big ? 0.8 : e.dislodged ? 0.42 : 0.2);
@@ -381,6 +441,40 @@ export class GameView {
       case 'hazard':
         if (e.id === 'bumpers' && e.stage === 'fire') { fx.word('BOING!', e.pos.x, 2.8, e.pos.z, { fill: '#d8ff52', size: 2.8 }); fx.emit({ cell: 'gear', x: e.pos.x, y: 1.2, z: e.pos.z, color: 0xe0b050, n: 4, speed: [2, 5], up: [3, 6], gravity: 14, size: [0.35, 0.25], life: [0.4, 0.8] }); }
         break;
+      case 'seal': this.wardBurst(e); break;
+      case 'gateopen': this.gateBlow(e.side); break;
+      case 'gatesjam': this.gateBlow(0); this.gateBlow(1); break;
+      case 'gatewarn': this.siege?.shudder(e.side); this.arena.crowd.cheer(0.8); break;
+      case 'gateclose': {
+        const end = this.match.forts[e.side].end, z = end * 20.4;
+        fx.word('SLAM!', 2, 4, z - end * 2, { fill: '#fff', burst: '#5a4a50', size: 4.6 });
+        for (let i = -3; i <= 3; i++) fx.dust(i, z, th.dust, 3, [0, -end]);
+        this.shake(0.7);
+        if (e.repaired >= 0) { const q = this.match.forts[e.side].seals[e.repaired]!.pos; fx.ring(q.x, q.z, 3, 0.4, MARK[e.side], 0.5, 0.2); }
+        break;
+      }
+      case 'reject':
+        this.siege?.shudder(e.pos.z > 0 ? 0 : 1);
+        fx.word(pick(['THUNK!', 'NO ENTRY!', 'THUD!', 'CLOSED!']), e.pos.x, e.pos.y + 2.2, e.pos.z, { fill: '#ffe9b0', burst: '#6a4a3a', size: 3.6 });
+        fx.emit({ cell: 'chunk', ...e.pos, color: 0x8a5a34, n: 5, speed: [2, 6], up: [2, 6], gravity: 18, size: [0.4, 0.3], life: [0.5, 0.9], spin: 9, bounce: true });
+        this.shake(0.4);
+        break;
+      case 'shielded':
+        this.siege?.pop(e.side, e.index);
+        fx.word('SHELL BROKEN!', e.pos.x, e.pos.y + 2.3, e.pos.z, { fill: '#fff', burst: '#c8923a', size: 3.8 });
+        fx.emit({ cell: 'chunk', ...e.pos, color: 0xd8a040, n: 12, speed: [3, 9], up: [3, 9], gravity: 19, size: [0.6, 0.4], life: [0.6, 1.2], spin: 10, bounce: true });
+        this.shake(0.5);
+        break;
+      case 'mend': { const q = this.match.forts[e.side].seals[e.index]!.pos; fx.ring(q.x, q.z, 3, 0.4, 0x5ff0c8, 0.6, 0.2); fx.word('UN-BROKEN!', q.x, q.y + 2.4, q.z, { fill: '#c8fff0', burst: '#2a6a60', size: 3.6 }); fx.emit({ cell: 'wisp', ...q, color: 0x5ff0c8, n: 12, speed: [0.4, 2], up: [2, 6], size: [0.9, 0.2], life: [0.5, 1] }, true); break; }
+      case 'jam': fx.word('+3 SECONDS!', 3, 4.6, this.match.forts[e.side].end * 17, { fill: '#ffe14a', burst: '#e0381c', size: 4.4 }); this.siege?.shudder(e.side); break;
+      case 'repel': { const v = V(e.who); v.punch(-1.5); fx.word('BZZT!', v.world.x, v.height + 1, v.world.z, { fill: '#e8d0ff', size: 2.4, life: 0.6 }); break; }
+      case 'overload': {
+        const v = V(e.who); v.flash = 0.9; v.punch(-3);
+        fx.word(pick(['POP!', 'ZAP!', 'TOO SLOW!', 'KA-ZAP!']), v.world.x, v.height + 1.2, v.world.z, { fill: '#fff', burst: '#8a2ad0', size: 3.6 });
+        fx.emit({ cell: 'bolt', ...this.at(v), color: 0xe0b0ff, n: 9, speed: [3, 8], up: [0, 6], size: [0.8, 0.2], life: [0.25, 0.5] }, true);
+        fx.ring(v.world.x, v.world.z, 0.4, 3, 0xc98bff, 0.35); this.shake(0.4);
+        break;
+      }
       case 'goal': this.goal(e); break;
       case 'final': this.arena.crowd.cheer(1); break;
     }
@@ -428,11 +522,22 @@ export class GameView {
     const end = attackDir(e.side), z = end * 21, fx = this.fx, k = TEAMS[this.match.cfg.teams[e.side].id].colors;
     this.arena.flashPortal(end < 0 ? 0 : 1);
     this.arena.crowd.cheer(1);
-    fx.word(e.own ? 'OWN GOAL!' : e.points === 3 ? 'THREE!' : pick(['SCORE!', 'GOAL!', 'SIEGED!']), 0, 5.8, z - end * 2, { fill: '#fff', burst: e.points === 3 ? '#8a2ad0' : '#e08a1c', size: 7.4, life: 1.6 });
+    fx.word(this.match.siege ? (e.own ? 'OOPS!' : pick(['BREACH!', 'BREACHED!', 'KNOCK KNOCK!'])) : e.own ? 'OWN GOAL!' : e.points === 3 ? 'THREE!' : pick(['SCORE!', 'GOAL!', 'SIEGED!']), this.match.siege ? 3 : 0, this.match.siege ? 4.4 : 5.8, z - end * (this.match.siege ? 4 : 2), { fill: '#fff', burst: e.points === 3 ? '#8a2ad0' : '#e08a1c', size: 7.4, life: 1.6 });
     const cols = [k.primary, k.accent, k.secondary, '#fff3c8'];
     for (let i = 0; i < 8; i++) fx.emit({ cell: 'confetti', x: (Math.random() - 0.5) * 10, y: 3 + Math.random() * 2, z: z - end * (1 + Math.random() * 3), color: new THREE.Color(cols[i % 4]), n: 9, dir: [0, -end], cone: 1.3, speed: [3, 13], up: [6, 14], gravity: 9, drag: 1.2, size: [0.34, 0.34], life: [1.4, 2.6], spin: 12, bounce: true });
     fx.emit({ cell: 'dot', x: 0, y: 2, z, color: this.ball.color, n: 26, speed: [4, 13], up: [-2, 8], size: [1.4, 0.2], life: [0.4, 0.9] }, true);
     fx.ring(0, z - end * 0.6, 1, 8, this.ball.spark, 0.7, 0.2);
+    if (this.match.siege) {
+      // The whole gatehouse coughs its insides out over the pitch.
+      for (let i = -3; i <= 3; i++) {
+        fx.emit({ cell: 'chunk', x: i * 1.1, y: 2, z: z - end * 0.4, color: i % 2 ? this.theme.trimTint : 0x8a5a34, n: 6, dir: [i * 0.25, -end], cone: 0.8, speed: [6, 19], up: [5, 14], gravity: 18, size: [0.8, 0.5], life: [1, 2], spin: 12, bounce: true });
+        fx.emit({ cell: 'smoke', x: i * 1.2, y: 1.2, z: z - end, color: 0x6a5a58, n: 2, dir: [0, -end], cone: 0.8, speed: [2, 6], up: [2, 5], size: [1, 3.4], life: [0.9, 1.7], alpha: 0.75 });
+        fx.dust(i * 1.3, z - end * 1.4, this.theme.dust, 4, [i * 0.3, -end]);
+      }
+      fx.ring(0, z - end * 0.6, 1, 14, 0xfff0c0, 0.9, 0.12);
+      this.shake(1.7); this.freeze(0.7);
+      return;
+    }
     this.shake(1.2);
     this.freeze(0.42);
   }
@@ -468,6 +573,7 @@ export class GameView {
     });
     for (const v of this.athletes) v.dispose();
     this.arena?.dispose();
+    this.siege?.dispose();
     this.ball?.dispose();
     this.scene.clear();
   }

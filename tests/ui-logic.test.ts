@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Commentary } from '../src/audio/commentary';
+import { Commentary } from '../src/game/commentary';
 import { LINES, type Cue } from '../src/data/commentary';
 import { DEFAULT_KEYS, deadzone, rebind } from '../src/input/input';
 import { TEAMS } from '../src/data/teams';
@@ -31,7 +31,7 @@ describe('commentary', () => {
   });
   it('has enough variety', () => { expect(Object.values(LINES).flat().length).toBeGreaterThan(80); });
   it('talks through a whole match without going silent or crashing', () => {
-    const m = new Match({ teams: [TEAMS.redhorn, TEAMS.scrapheap], humans: [false, false], difficulty: 'pro', halfSeconds: 90, hazard: null, seed: 8 });
+    const m = new Match({ teams: [TEAMS.redhorn, TEAMS.scrapheap], humans: [false, false], difficulty: 'pro', halfSeconds: 90, hazard: null, seed: 8 , rules: 'classic'});
     let n = 0; let s = 3; const c = new Commentary(true, () => (s = (s * 16807) % 2147483647) / 2147483647);
     c.onSpeak = (x) => { if (x) { n++; expect(x.text).not.toMatch(/[{}]|undefined|someone/); } };
     for (let i = 0; i < 60 * 600 && m.phase !== 'finished'; i++) { m.step([null, null]); for (const e of m.drain()) c.react(e, m); c.update(1 / 60); }

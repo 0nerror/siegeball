@@ -20,17 +20,19 @@ interface Skill {
   dodge: number;
   /** How well shots are timed: chance to release in the sweet window. */
   timing: number;
+  /** 0..1 tactical judgement in a siege: reading lanes, guarding wards, playing the clock. */
+  wits: number;
 }
 
 export const SKILL: Record<Difficulty, Skill> = {
-  rookie: { think: 0.42, react: 0.36, aim: 1.55, tackle: 0.3, tackleRest: 2.1, dodge: 0.08, timing: 0.15 },
-  pro: { think: 0.26, react: 0.24, aim: 1.15, tackle: 0.5, tackleRest: 1.35, dodge: 0.25, timing: 0.4 },
-  legend: { think: 0.15, react: 0.15, aim: 0.9, tackle: 0.75, tackleRest: 0.85, dodge: 0.5, timing: 0.7 },
+  rookie: { think: 0.42, react: 0.36, aim: 1.55, tackle: 0.3, tackleRest: 2.1, dodge: 0.08, timing: 0.15, wits: 0.3 },
+  pro: { think: 0.26, react: 0.24, aim: 1.15, tackle: 0.5, tackleRest: 1.35, dodge: 0.25, timing: 0.4, wits: 0.68 },
+  legend: { think: 0.15, react: 0.15, aim: 0.9, tackle: 0.75, tackleRest: 0.85, dodge: 0.5, timing: 0.7, wits: 0.97 },
 };
 
-export type Job = 'keeper' | 'chase' | 'press' | 'mark' | 'cover' | 'carry' | 'receive' | 'support';
+export type Job = 'keeper' | 'chase' | 'press' | 'mark' | 'cover' | 'carry' | 'receive' | 'support' | 'guard';
 
-interface Mind {
+export interface Mind {
   job: Job;
   next: number;
   /** Desired destination. */
@@ -39,6 +41,7 @@ interface Mind {
   mark: number;
   tackleAt: number;
   chargeTo: number;
+  target: number;
   act: Intent | null;
   heldFor: number;
   /** Wobble so support runs do not look stamped out. */
@@ -50,10 +53,10 @@ export class AiSide {
   readonly skill: Skill;
   private chaser = -1;
   private presser = -1;
-  private shotAt = -99;
-  private readonly dir: 1 | -1;
+  protected shotAt = -99;
+  protected readonly dir: 1 | -1;
 
-  constructor(private m: Match, readonly side: Side) {
+  constructor(protected m: Match, readonly side: Side) {
     // Human team mates are never dumber than "pro".
     const human = m.cfg.humans[side];
     const d = human && m.cfg.difficulty === 'rookie' ? 'pro' : m.cfg.difficulty;
@@ -61,7 +64,7 @@ export class AiSide {
     this.dir = attackDir(side);
     for (let i = 0; i < 5; i++) {
       this.minds.push({
-        job: 'support', next: 0, x: 0, z: 0, sprint: false, mark: -1, tackleAt: -9, chargeTo: 0.8,
+        job: 'support', next: 0, x: 0, z: 0, sprint: false, mark: -1, tackleAt: -9, chargeTo: 0.8, target: -1,
         act: null, heldFor: 0, phase: i * 1.7,
       });
     }
@@ -194,7 +197,7 @@ export class AiSide {
     }
   }
 
-  private decide(a: Athlete): Intent {
+  protected decide(a: Athlete): Intent {
     const m = this.m, mind = this.minds[a.slot]!;
     const it = emptyIntent();
     if (a.state === 'down' || a.state === 'stagger') return it;
@@ -215,7 +218,14 @@ export class AiSide {
     // One-shot actions are only ever issued on a decision tick.
     if (due && this.useSpecial(a, mind)) { it.special = true; return it; }
 
+    return this.act(a, mind, it, due);
+  }
+
+  /** Carry out the current job. */
+  protected act(a: Athlete, mind: Mind, it: Intent, due: boolean): Intent {
+    const m = this.m;
     switch (mind.job) {
+      case 'guard':
       case 'carry': return a.role === 'keeper' ? this.keeperHolding(a, mind, it, due) : this.carry(a, mind, it, due);
       case 'keeper': return this.keep(a, it);
       case 'receive': {
@@ -258,7 +268,7 @@ export class AiSide {
   }
 
   /** Walk or run to a point; stops cleanly inside `slack`. */
-  private go(a: Athlete, it: Intent, x: number, z: number, sprint: boolean, slack: number) {
+  protected go(a: Athlete, it: Intent, x: number, z: number, sprint: boolean, slack: number) {
     const dx = x - a.pos.x, dz = z - a.pos.z, d = hypot(dx, dz);
     if (d < slack) return;
     const k = Math.min(1, d / 1.2);
@@ -266,7 +276,7 @@ export class AiSide {
     it.sprint = sprint && d > 1.5 && a.stamina > 0.08;
   }
 
-  private nearestFoe(a: { x: number; z: number }): { o: Athlete | null; d: number } {
+  protected nearestFoe(a: { x: number; z: number }): { o: Athlete | null; d: number } {
     let o: Athlete | null = null, d = Infinity;
     for (const e of this.m.side(other(this.side))) {
       if (e.state === 'down' || e.state === 'stagger') continue;
@@ -276,7 +286,7 @@ export class AiSide {
     return { o, d };
   }
 
-  private brawl(a: Athlete, mind: Mind, chance: number): boolean {
+  protected brawl(a: Athlete, mind: Mind, chance: number): boolean {
     const m = this.m;
     if (m.now - mind.tackleAt < this.skill.tackleRest * 2.5) return false;
     const { o, d } = this.nearestFoe(a.pos);
@@ -347,7 +357,7 @@ export class AiSide {
       + this.shotQuality(o.pos.x, o.pos.z) * 0.35 - (o.role === 'keeper' ? 0.6 : 0);
   }
 
-  private bestPass(a: Athlete): { to: Athlete | null; v: number; lane: number } {
+  protected bestPass(a: Athlete): { to: Athlete | null; v: number; lane: number } {
     let to: Athlete | null = null, v = -9;
     for (const o of this.m.side(this.side)) {
       if (o === a || o.state === 'down' || o.state === 'stagger') continue;
@@ -362,7 +372,15 @@ export class AiSide {
     return { to, v, lane };
   }
 
-  private startShot(mind: Mind, it: Intent): Intent {
+  /** Dodge across a tackler's line. */
+  protected sidestep(a: Athlete, o: Athlete, it: Intent): Intent {
+    const sx = a.pos.x - o.pos.x, sz = a.pos.z - o.pos.z, side = Math.sign(sx * this.dir) || 1;
+    it.mx = -sz * side * 0.5 * this.dir; it.mz = this.dir;
+    it.tackle = true;
+    return it;
+  }
+
+  protected startShot(mind: Mind, it: Intent): Intent {
     const m = this.m;
     mind.chargeTo = m.rng.chance(this.skill.timing) ? (SHOT.sweetMin + SHOT.sweetMax) / 2 : m.rng.range(0.3, 1);
     it.shoot = true;
@@ -392,12 +410,7 @@ export class AiSide {
         return it;
       }
       if (near.o && (near.o.state === 'windup' || near.o.state === 'lunge') && near.d < 3 && m.rng.chance(this.skill.dodge)) {
-        const sx = a.pos.x - near.o.pos.x, sz = a.pos.z - near.o.pos.z;
-        // Side-step across the tackler's line.
-        const side = Math.sign(sx * this.dir) || 1;
-        it.mx = -sz * side * 0.5 * this.dir; it.mz = this.dir;
-        it.tackle = true;
-        return it;
+        return this.sidestep(a, near.o, it);
       }
     }
 
@@ -507,7 +520,7 @@ export class AiSide {
 
   // ---- specials -----------------------------------------------------------
 
-  private useSpecial(a: Athlete, mind: Mind): boolean {
+  protected useSpecial(a: Athlete, mind: Mind): boolean {
     const m = this.m;
     // A human's team mates never spend the human's momentum.
     if (m.humans[this.side] || !m.canSpecial(a) || a.role === 'keeper' || a.state !== 'move') return false;
@@ -535,7 +548,7 @@ export class AiSide {
     }
   }
 
-  private steerRush(a: Athlete, it: Intent) {
+  protected steerRush(a: Athlete, it: Intent) {
     const m = this.m, h = m.holder;
     let tx = 0, tz = gateZ(this.side);
     if (h && h.side !== a.side) { tx = h.pos.x + h.vx * 0.2; tz = h.pos.z + h.vz * 0.2; }

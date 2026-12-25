@@ -1,16 +1,16 @@
-/** In-match overlay: scoreboard, athlete panels, charge meter, prompts, subtitles. */
+/** In-match overlay: scoreboard, athlete panels, charge meter, prompts, siege state and speech bubbles. */
 import { crestSvg } from '../data/crests';
 import { ROLE_NAMES } from '../data/teams';
-import type { Subtitle } from '../audio/commentary';
+import type { Subtitle } from '../game/commentary';
 import type { Action, Device, Input } from '../input/input';
 import { portrait } from '../render/atlas';
 import { MARK_CSS, type GameView } from '../render/view';
-import type { Settings } from '../save/store';
-import { SHOT } from '../sim/constants';
+import { SHOT, SIEGE } from '../sim/constants';
 import type { Match } from '../sim/match';
 import { formatClock } from '../sim/rules';
 import type { SimEvent, Side } from '../sim/types';
 import type { Tutorial } from '../modes/tutorial';
+import { Bubble } from './bubble';
 import { h, setText, setVar, toggle } from './dom';
 
 interface Panel {
@@ -29,19 +29,25 @@ export class Hud {
   private clock = h('div', { class: 'sb-clock' });
   private period = h('div', { class: 'sb-period' });
   private panels: Panel[] = [];
-  private sub = h('div', { class: 'subtitle', role: 'status', 'aria-live': 'polite', hidden: true });
-  private subFace = h('img', { alt: '' });
-  private subName = h('b');
-  private subText = h('span');
+  /** Commentary booth: Pip on the left, Brann on the right, one bubble at a time. */
+  private booth = h('div', { class: 'booth', role: 'status', 'aria-live': 'polite', hidden: true });
+  private hosts: Record<'pip' | 'brann', HTMLElement>;
+  private talk = new Bubble('host');
+  private quipEl = new Bubble('quip');
+  private quipWho = -1;
+  private quipT = 0;
+  private quipNext: { text: string; shout: boolean; wait: number } | null = null;
+  private wards: [HTMLElement, HTMLElement] | null = null;
+  private count = h('div', { class: 'countdown', hidden: true }, h('b'), h('span'));
+  private strainEl = h('div', { class: 'strain', hidden: true }, h('i'));
   private flashEl = h('div', { class: 'flash', role: 'status' });
   private flashT = 0;
   private stonePtr = h('div', { class: 'pointer stone', hidden: true }, h('i'));
   private lesson = h('div', { class: 'lesson', hidden: true });
   private lessonKey = '';
-  private faces: Partial<Record<'pip' | 'brann', string>> = {};
   tutorial: Tutorial | null = null;
 
-  constructor(private m: Match, private view: GameView, private input: Input, private devices: [Device | null, Device | null], private settings: Settings) {
+  constructor(private m: Match, private view: GameView, private input: Input, private devices: [Device | null, Device | null]) {
     const [H, A] = m.cfg.teams;
     const team = (s: Side) => {
       const t = [H, A][s]!;
@@ -55,14 +61,24 @@ export class Hud {
     };
     const a = team(0), b = team(1);
     this.score = [a.score, b.score]; this.mom = [a.bar, b.bar];
-    this.sub.append(this.subFace, h('p', null, this.subName, this.subText));
+    const host = (id: 'pip' | 'brann', name: string, team: 'scrapheap' | 'stonewall') => {
+      const im = h('img', { alt: '' });
+      void portrait(team, 160).then((u) => { im.src = u; });
+      return h('figure', { class: id }, im, h('figcaption', null, name));
+    };
+    this.hosts = { pip: host('pip', 'Pip', 'scrapheap'), brann: host('brann', 'Brann', 'stonewall') };
+    this.booth.append(this.hosts.pip, this.talk.el, this.hosts.brann);
     this.el = h('div', { class: 'hud' },
       h('div', { class: 'scoreboard' }, a.el, h('div', { class: 'sb-mid' }, this.clock, this.period), b.el),
       this.flashEl, this.lesson, this.stonePtr);
     for (const s of [0, 1] as Side[]) if (m.cfg.humans[s]) this.addPanel(s);
-    this.el.append(this.sub);
-    void portrait('scrapheap', 128).then((u) => { this.faces.pip = u; });
-    void portrait('stonewall', 128).then((u) => { this.faces.brann = u; });
+    if (m.siege) {
+      // Each side's own wards sit under its name: the ones it has to protect.
+      const mk = (s: Side) => h('div', { class: `wards s${s}`, role: 'img', 'aria-label': `${m.cfg.teams[s].name} wards` }, [0, 1, 2].map(() => h('i')));
+      this.wards = [mk(0), mk(1)];
+      a.el.append(this.wards[0]); b.el.append(this.wards[1]);
+    }
+    this.el.append(this.count, this.strainEl, this.quipEl.el, this.booth);
   }
 
   private addPanel(side: Side) {
@@ -91,24 +107,31 @@ export class Hud {
   }
 
   say(s: Subtitle | null) {
-    this.sub.hidden = !s || !this.settings.subtitles;
+    this.booth.hidden = !s;
     if (!s) return;
-    this.sub.dataset.who = s.speaker;
-    this.subName.textContent = s.speaker === 'pip' ? 'Pip Sprocket' : 'Brann Copperbeard';
-    this.subText.textContent = s.text;
-    const f = this.faces[s.speaker];
-    if (f) this.subFace.src = f;
+    this.booth.dataset.who = s.speaker;
+    for (const k of ['pip', 'brann'] as const) this.hosts[k].hidden = k !== s.speaker;
+    this.talk.show(s.text, s.shout, (w, hh) => (s.speaker === 'pip' ? [-34, hh * 0.72] : [w + 34, hh * 0.72]));
+  }
+
+  /** A word from somebody on the pitch. */
+  quip(who: number, text: string, shout: boolean) {
+    // Let the impact lettering clear first.
+    this.quipEl.hide(); this.quipWho = who; this.quipT = 0; this.quipNext = { text, shout, wait: 0.5 };
   }
 
   onEvent(e: SimEvent) {
     const n = (id: number) => this.m.athletes[id]?.def.name ?? '';
     if (e.type === 'goal') {
-      const own = e.own ? 'own goal' : `${e.points} points`;
+      const own = this.m.siege ? (e.own ? 'breached their own gate' : 'Breach') : e.own ? 'own goal' : `${e.points} points`;
       this.flash(e.who >= 0 ? n(e.who) : this.m.cfg.teams[e.side].name, own + (e.assist >= 0 ? `, assist ${n(e.assist)}` : ''), 3, true); // below, clear of the big GOAL burst
     } else if (e.type === 'clock') this.flash(`${e.left} seconds left`, '', 1.8);
-    else if (e.type === 'whistle' && e.kind === 'overtime') this.flash('Overtime', 'Next goal wins', 3);
+    else if (e.type === 'whistle' && e.kind === 'overtime') this.flash('Overtime', this.m.siege ? 'Next breach wins' : 'Next goal wins', 3);
     else if (e.type === 'momentum' && this.m.cfg.humans[e.side]) this.flash(`${this.m.cfg.teams[e.side].special.name} ready`, `Press ${this.input.prompt('special', this.devices[e.side] ?? 'auto')}`, 2.2);
-    else if (e.type === 'restless' && this.m.cfg.humans[this.m.athletes[e.who]!.side]) this.flash('The stone is getting restless', 'Pass or shoot', 2.4);
+    else if (e.type === 'gatesjam') this.flash('Both gates are jammed open', 'Throw!', 2.6);
+    else if (e.type === 'gateclose') this.flash('Gate closed', e.repaired >= 0 ? 'One ward repaired' : '', 1.8);
+    else if (e.type === 'repel' && this.m.cfg.humans[this.m.athletes[e.who]!.side]) this.flash('The wards push the stone back', 'Throw it, or pass to someone inside', 2);
+    else if (e.type === 'restless' && !this.m.siege && this.m.cfg.humans[this.m.athletes[e.who]!.side]) this.flash('The stone is getting restless', 'Pass or shoot', 2.4);
     else if (e.type === 'tired') this.flash('The keepers are exhausted', 'Shoot!', 2.6);
   }
 
@@ -128,9 +151,59 @@ export class Hud {
     }
     const w = this.el.clientWidth, H = this.el.clientHeight;
     for (const p of this.panels) this.updatePanel(p, w, H);
+    if (m.siege) this.updateSiege(w, H);
     const b = this.view.projectPoint(m.ball.pos.x, m.ball.pos.y, m.ball.pos.z, w, H);
     this.point(this.stonePtr, b, w, H);
+    this.updateQuip(w, H, dt);
     this.updateLesson();
+  }
+
+  private lastCount = '';
+  private updateSiege(w: number, H: number) {
+    const m = this.m;
+    for (const s of [0, 1] as Side[]) {
+      const f = m.forts[s], el = this.wards![s];
+      f.seals.forEach((q, i) => { const c = el.children[i] as HTMLElement; toggle(c, 'broken', !q.alive); toggle(c, 'shell', q.shieldUntil > m.now); });
+      toggle(el, 'open', f.open);
+    }
+    // One big countdown for whichever gate is up; the more urgent one if both are.
+    const open = m.forts.filter((f) => f.open && !f.jammed).sort((p, q) => p.left - q.left)[0];
+    this.count.hidden = !open || m.phase !== 'play';
+    if (open && m.phase === 'play') {
+      const n = String(Math.ceil(open.left)), key = `${open.side}${n}`;
+      if (key !== this.lastCount) {
+        this.lastCount = key;
+        const human = m.humans[0] !== m.humans[1], mine = m.humans[open.side];
+        setText(this.count.children[0] as HTMLElement, n);
+        setText(this.count.children[1] as HTMLElement, human ? (mine ? 'Defend your gate' : 'Storm the gate') : `${m.cfg.teams[open.side].name.split(' ')[0]} gate open`);
+        toggle(this.count, 'late', open.left <= SIEGE.warn);
+        toggle(this.count, 'danger', human && !!mine);
+        this.count.classList.toggle('left', open.end > 0); this.count.classList.toggle('right', open.end < 0);
+        this.count.classList.remove('tick'); void this.count.offsetWidth; this.count.classList.add('tick');
+      }
+    }
+    // Fuse over the carrier.
+    const k = m.strain, show = m.ball.holder >= 0 && m.phase === 'play' && (k > 0.42 || m.fuse > 0);
+    this.strainEl.hidden = !show;
+    if (show) {
+      const at = this.view.project(m.ball.holder, w, H, 1.12);
+      this.strainEl.style.transform = `translate(${at.x}px, ${at.y}px)`;
+      setVar(this.strainEl, '--v', (1 - k).toFixed(2));
+      toggle(this.strainEl, 'hot', k > 0.74 || m.fuse > 0);
+    }
+  }
+
+  private updateQuip(w: number, H: number, dt: number) {
+    const q = this.quipNext;
+    if (q && (q.wait -= dt) <= 0) {
+      this.quipNext = null; this.quipT = 1.9;
+      this.quipEl.show(q.text, q.shout, (bw, bh) => [bw * 0.42, bh + (q.shout ? 30 : 24)]);
+    }
+    if (this.quipT <= 0) return;
+    this.quipT -= dt;
+    const at = this.view.project(this.quipWho, w, H, 1.18);
+    if (this.quipT <= 0 || !at.visible) { this.quipT = 0; this.quipEl.hide(); return; }
+    this.quipEl.el.style.transform = `translate(${Math.max(90, Math.min(w - 90, at.x))}px, ${Math.max(H * 0.2, at.y)}px)`;
   }
 
   private updatePanel(p: Panel, w: number, H: number) {
@@ -151,7 +224,7 @@ export class Hud {
       toggle(p.meter, 'sweet', a.charge >= SHOT.sweetMin && a.charge <= SHOT.sweetMax);
     }
     const has = m.hasBall(a), ours = m.inPossession === p.side;
-    const list: [Action, string][] = has ? [['pass', 'Pass, hold to lob'], ['shoot', 'Hold to shoot'], ['tackle', 'Dodge']]
+    const list: [Action, string][] = has ? [['pass', 'Pass, hold to lob'], ['shoot', m.siege ? 'Hold to throw' : 'Hold to shoot'], ['tackle', 'Dodge']]
       : ours ? [['tackle', 'Tackle'], ['sprint', 'Sprint'], ['switch', 'Take the carrier']]
         : [['tackle', 'Tackle'], ['switch', 'Switch'], ['pass', 'Leap']];
     if (m.canSpecial(a)) list.push(['special', m.cfg.teams[p.side].special.name]);
