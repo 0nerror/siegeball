@@ -60,8 +60,11 @@ export class Crowd {
       },
       vertexShader: /* glsl */ `
         attribute vec4 aSeat; attribute vec4 aLook;
-        uniform float uTime, uExcite; varying vec2 vUv; varying float vShade; varying float vDepth;
+        uniform float uTime, uExcite; varying vec2 vUv; varying float vShade; varying float vDepth; varying vec3 vCloth;
         void main() {
+          // Everybody dressed themselves this morning: a banner-coloured wash per spectator.
+          float k = fract(aLook.x * 7.31 + aLook.y * 3.7);
+          vCloth = k < .22 ? vec3(1.25, .62, .55) : k < .44 ? vec3(1.3, 1.02, .5) : k < .6 ? vec3(1., .68, 1.3) : k < .76 ? vec3(.62, 1.02, .72) : k < .9 ? vec3(.66, .86, 1.3) : vec3(1.1, 1., .88);
           float ph = aLook.x * 6.283;
           float hype = clamp(uExcite * 1.6 - aLook.y, 0., 1.);
           float beat = abs(sin(uTime * (3.2 + aLook.x * 2.6) + ph));
@@ -78,13 +81,13 @@ export class Crowd {
         }`,
       fragmentShader: /* glsl */ `
         uniform sampler2D uMap; uniform vec3 uTint, uFog; uniform vec2 uRange; uniform float uGhost;
-        varying vec2 vUv; varying float vShade; varying float vDepth;
+        varying vec2 vUv; varying float vShade; varying float vDepth; varying vec3 vCloth;
         void main() {
           vec4 t = texture2D(uMap, vUv);
           float a = clamp((t.a - .45) / max(fwidth(t.a), 1e-3) + .5, 0., 1.);
           if (a < .1) discard;
           float l = dot(t.rgb, vec3(.3, .59, .11));
-          vec3 c = mix(t.rgb, vec3(l), .12) * uTint * vShade * 1.12;
+          vec3 c = t.rgb * mix(vec3(1.), vCloth, .75) * uTint * vShade * 1.15;
           // Flatten contrast so the stands read as a warm mass behind the action, not as noise.
           c = mix(c, uFog * .3, .2);
           c = mix(c, (vec3(.10, .55, .48) * (.35 + l * 3.)) * vShade, uGhost * .8);

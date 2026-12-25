@@ -107,6 +107,7 @@ export class Hud {
     } else if (e.type === 'clock') this.flash(`${e.left} seconds left`, '', 1.8);
     else if (e.type === 'whistle' && e.kind === 'overtime') this.flash('Overtime', 'Next goal wins', 3);
     else if (e.type === 'momentum' && this.m.cfg.humans[e.side]) this.flash(`${this.m.cfg.teams[e.side].special.name} ready`, `Press ${this.input.prompt('special', this.devices[e.side] ?? 'auto')}`, 2.2);
+    else if (e.type === 'restless' && this.m.cfg.humans[this.m.athletes[e.who]!.side]) this.flash('The stone is getting restless', 'Pass or shoot', 2.4);
     else if (e.type === 'tired') this.flash('The keepers are exhausted', 'Shoot!', 2.6);
   }
 

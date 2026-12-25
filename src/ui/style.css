@@ -181,15 +181,17 @@ kbd { font: 800 .92em/1 'Barlow Condensed', sans-serif; display: inline-block; m
 .stats td { width: 4.5rem; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
 .stats th { font-weight: 600; }
 .stats .win { background: var(--maroon); color: #fff; font-weight: 800; }
-.results { width: min(58rem, 96vw); }
+.results { width: min(58rem, 96vw); padding-bottom: 0; }
+.results > .actions { position: sticky; bottom: 0; margin-inline: -1.6rem; padding: .7rem 0 1.4rem; background: var(--paper); }
+.results .big-score { margin: .2rem 0 .7rem; } .results .big-score b { font-size: 4.4rem; } .results .big-score .crest { height: 4.6rem; width: auto; }
 .results .sub { text-align: center; font-size: 1.35rem; }
 .res-body { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.6rem; align-items: stretch; margin-bottom: 1.4rem; }
 .mvp { position: relative; overflow: hidden; background: var(--team); color: #fff; display: flex; align-items: flex-end; min-height: 17rem; }
-.mvp .figure { position: absolute; inset: 0 0 auto; height: 150%; aspect-ratio: auto !important; background-size: auto 100% !important; background-position-y: 0; }
+.mvp .figure { position: absolute; top: 0; left: 50%; height: 165%; transform: translateX(-50%); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
 .mvp > div:last-child { position: relative; width: 100%; padding: 2.6rem 1rem .8rem; background: linear-gradient(transparent, rgb(23 16 15 / .92) 45%); }
 .mvp strong { display: block; font: 800 2rem/1 'Grenze Gotisch', serif; }
 .mvp small { color: var(--gold); font-size: 1.1rem; }
-.reward, .records { display: flex; flex-wrap: wrap; gap: .5rem 2.2rem; justify-content: center; margin: 0 0 1.2rem; }
+.reward, .records { display: flex; flex-wrap: wrap; gap: .5rem 2.2rem; justify-content: center; margin: 0 0 .4rem; }
 .records { justify-content: flex-start; margin: 1rem 0; }
 .reward dd, .records dd { font-weight: 800; font-size: 2rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .reward div:last-child dd { color: var(--maroon); }
@@ -297,7 +299,7 @@ kbd { font: 800 .92em/1 'Barlow Condensed', sans-serif; display: inline-block; m
 .flash b { display: block; font: 800 1.9rem/1 'Grenze Gotisch', serif; color: var(--maroon); }
 .flash span { font-size: 1.2rem; }
 @keyframes unfurl { from { transform: translateX(-50%) scaleX(.3); } }
-.subtitle { position: absolute; bottom: 1.1rem; left: 50%; transform: translateX(-50%); display: flex; align-items: center; background: rgb(23 16 15 / .88); max-width: 36rem; min-width: 22rem; }
+.subtitle { position: absolute; bottom: 1.1rem; left: 24rem; right: 24rem; margin-inline: auto; width: fit-content; display: flex; align-items: center; background: rgb(23 16 15 / .88); }
 .subtitle img { width: 4.4rem; height: 4.4rem; background: #5b2a78; flex: none; }
 .subtitle[data-who=brann] img { background: #22304f; }
 .subtitle p { padding: .4rem 1.1rem; font-size: 1.35rem; line-height: 1.2; }
@@ -307,7 +309,7 @@ kbd { font: 800 .92em/1 'Barlow Condensed', sans-serif; display: inline-block; m
 .lesson h3 { font-size: 1.9rem; color: var(--maroon); margin: .1rem 0 .4rem; }
 .lesson p { font-size: 1.25rem; line-height: 1.55; margin-bottom: .7rem; }
 .lesson kbd { background: var(--ink); color: var(--bone); box-shadow: none; }
-.practice-keys { position: absolute; top: 1rem; right: 1.2rem; display: grid; gap: .5rem; font-weight: 700; text-shadow: 0 0 .3rem #000; }
+.practice-keys { position: absolute; top: .9rem; right: 1.2rem; display: grid; gap: .4rem; font-weight: 700; padding: .6rem .9rem .7rem .5rem; background: rgb(23 16 15 / .82); }
 
 /* ---- narrow windows ---- */
 @media (max-width: 900px), (max-aspect-ratio: 11/10) {
@@ -317,7 +319,7 @@ kbd { font: 800 .92em/1 'Barlow Condensed', sans-serif; display: inline-block; m
   .moves { grid-template-columns: auto 1fr; }
   .sb-name { min-width: 0; font-size: 1.3rem; }
   .bar h1 { font-size: 2.1rem; } .bar { gap: .8rem; padding-inline: 1.2rem; }
-  .subtitle { bottom: 11rem; }
+  .subtitle { bottom: 11rem; left: 1.2rem; right: 1.2rem; }
   .prompts { max-width: 60vw; }
   .title { background-position: 70% 100%; }
 }

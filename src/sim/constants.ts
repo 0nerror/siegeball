@@ -19,6 +19,9 @@ export const BALL = {
   airDrag: 0.05,
   /** Seconds of nobody holding the stone before it hops back to midfield. */
   stallTime: 7,
+  /** Nobody may sit on the stone: after this long in one pair of hands it wriggles free. */
+  holdLimit: 12,
+  holdWarning: 9,
 } as const;
 
 export const MOVE = {
@@ -67,7 +70,11 @@ export const PASS = {
   assistRadius: 1.75,
 } as const;
 
-export const CATCH = { radius: 1.05, height: 2.7, leapHeight: 1.7 } as const;
+export const CATCH = {
+  radius: 1.05, height: 2.7, leapHeight: 1.7,
+  /** Nobody can hit a keeper this soon after a catch in their own arc. */
+  keeperGrace: 0.9,
+} as const;
 
 export const MOMENTUM = {
   max: 100,

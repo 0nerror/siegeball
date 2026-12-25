@@ -10,6 +10,7 @@
     "test": "vitest run",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "test:browser": "node tests/browser/run.mjs",
     "balance": "node scripts/balance.mjs"
   },
   "dependencies": {

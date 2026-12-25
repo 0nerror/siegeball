@@ -75,7 +75,7 @@ export class Match {
     this.ball = {
       pos: { x: 0, y: 5, z: 0 }, prev: { x: 0, y: 5, z: 0 }, vel: { x: 0, y: 0, z: 0 },
       mode: 'free', holder: -1, thrower: -1, passer: -1, receiver: -1, releaseX: 0, releaseZ: 0,
-      rocket: false, lob: false, tried: 0, landX: 0, landZ: 0, idle: 0, spin: 0,
+      rocket: false, lob: false, tried: 0, landX: 0, landZ: 0, idle: 0, heldFor: 0, spin: 0,
     };
     this.humans = cfg.humans.map((h, i) => (h ? new HumanControl(this, i as Side) : null));
     this.brains = [new AiSide(this, 0), new AiSide(this, 1)];
@@ -508,7 +508,13 @@ export class Match {
     const had = holding && (ko || rush || damage > 58 || !this.rng.chance(clamp(0.16 + gap * 0.075, 0, 0.6)));
     const force2 = force * (1.25 - o.def.ratings.toughness * 0.045);
     if (had) {
-      this.dropFrom(o, dx * 5 + this.rng.range(-3, 3), dz * 5 + this.rng.range(-3, 3), 6.5);
+      let vz = dz * 5 + this.rng.range(-3, 3);
+      // A keeper clobbered on the line spills the stone outwards, not into their own gate. Specials get no such mercy.
+      const out = attackDir(o.side);
+      if (!rush && o.pos.z * out < -(PITCH.halfLength - 7) && vz * out < 0) vz *= -0.7;
+      this.dropFrom(o, dx * 5 + this.rng.range(-3, 3), vz, 6.5);
+      // Whoever knocked it loose gets the credit if it trickles in.
+      this.ball.thrower = a.id; this.ball.passer = -1;
       a.noCatchUntil = this.now + 0.22;
     }
     this.emit({ type: 'hit', who: a.id, target: o.id, damage, dislodged: had, big: ko || rush || damage > 48 });
@@ -657,7 +663,7 @@ export class Match {
   private give(a: Athlete) {
     const b = this.ball;
     const prevMode = b.mode, from = b.thrower;
-    b.mode = 'held'; b.holder = a.id; b.receiver = -1; b.tried = 0; b.idle = 0; b.rocket = false;
+    b.mode = 'held'; b.holder = a.id; b.receiver = -1; b.tried = 0; b.idle = 0; b.heldFor = 0; b.rocket = false;
     const thrower = from >= 0 ? this.athletes[from]! : null;
     if (thrower && prevMode === 'pass' && thrower.side === a.side && thrower !== a) {
       b.passer = from;
@@ -675,6 +681,7 @@ export class Match {
     }
     b.thrower = a.id;
     a.charge = 0;
+    if (a.role === 'keeper' && gateZ(other(a.side)) * a.pos.z > 0 && Math.abs(a.pos.z) > PITCH.halfLength - PITCH.arcRadius) a.safeUntil = Math.max(a.safeUntil, this.now + CATCH.keeperGrace);
     if (a.state === 'leap' || a.state === 'recover') { /* finish the motion, stone in hand */ }
     this.humans[a.side]?.onGain(a);
     this.humans[other(a.side)]?.onLost();
@@ -814,7 +821,7 @@ export class Match {
 
   private moveBall() {
     const b = this.ball;
-    if (b.holder >= 0) { this.carry(this.athletes[b.holder]!); return; }
+    if (b.holder >= 0) { this.carry(this.athletes[b.holder]!); this.wriggle(); return; }
     b.vel.y -= gravity(b) * DT;
     if (b.mode === 'free') {
       const drag = Math.max(0, 1 - BALL.airDrag * DT);
@@ -851,6 +858,21 @@ export class Match {
         this.emit({ type: 'stall' });
       }
     }
+  }
+
+  /** The stone gets bored of being cuddled. */
+  private wriggle() {
+    const b = this.ball, h = this.holder!;
+    if (this.cfg.practice || h.state === 'cast') return;
+    const was = b.heldFor;
+    b.heldFor += DT;
+    if (was < BALL.holdWarning && b.heldFor >= BALL.holdWarning) this.emit({ type: 'restless', who: h.id });
+    if (b.heldFor < BALL.holdLimit) return;
+    const d = hypot(h.pos.x, h.pos.z) || 1;
+    this.dropFrom(h, (-h.pos.x / d) * 7, (-h.pos.z / d) * 7, 9);
+    b.passer = -1;
+    h.noCatchUntil = this.now + 2;
+    this.emit({ type: 'stall' });
   }
 
   private endShot(wide: boolean) {

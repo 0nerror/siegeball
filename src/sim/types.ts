@@ -78,6 +78,8 @@ export interface Ball {
   landX: number;
   landZ: number;
   idle: number;
+  /** Seconds the current carrier has had the stone. */
+  heldFor: number;
   spin: number;
 }
 
@@ -139,6 +141,7 @@ export type SimEvent =
   | { type: 'hazard'; id: HazardId; stage: 'warn' | 'fire' | 'off'; pos: V3 }
   | { type: 'hazardhit'; id: HazardId; who: number }
   | { type: 'stall' }
+  | { type: 'restless'; who: number }
   | { type: 'clock'; left: number }
   | { type: 'tired' }
   | { type: 'halfend' }

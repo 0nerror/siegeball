@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { ARENAS } from '../src/data/arenas';
 import { BALL, MOMENTUM, PHASE, PITCH, TACKLE } from '../src/sim/constants';
-import type { Match } from '../src/sim/match';
+import { TEAMS } from '../src/data/teams';
+import { Match } from '../src/sim/match';
 import { attackDir } from '../src/sim/rules';
 import { emptyPad, type PadState, type SimEvent } from '../src/sim/types';
 import { makeMatch, runUntil, toPlay } from './helpers';
@@ -245,3 +246,28 @@ describe('AI roles', () => {
     expect(sawPress).toBeGreaterThan(50);
   });
 });
+
+describe('holding on', () => {
+  const idle = (seed: number) => new Match({ teams: [TEAMS.ironjaw, TEAMS.silverwind], humans: [true, false], difficulty: 'pro', halfSeconds: 60, hazard: null, seed });
+  it('takes the stone away from anyone who sits on it', () => {
+    const m = new Match({ teams: [TEAMS.stonewall, TEAMS.graveyard], humans: [true, false], difficulty: 'pro', halfSeconds: 300, hazard: null, seed: 3 });
+    for (const a of m.athletes) if (a.id !== 4) m.out.add(a.id);
+    while (m.phase !== 'play') m.step([emptyPad(), null]);
+    m.gift(4); m.drain();
+    const seen: string[] = [];
+    let t = 0;
+    while (m.ball.holder === 4 && t < 20) { m.step([emptyPad(), null]); t += 1 / 60; seen.push(...m.drain().map((e) => e.type)); }
+    expect(t).toBeCloseTo(BALL.holdLimit, 1);
+    expect(seen.filter((x) => x === 'restless' || x === 'stall')).toEqual(['restless', 'stall']);
+  });
+  it('rarely lets a tackle bundle the stone in off the keeper, and credits the tackler', () => {
+    let own = 0, goals = 0;
+    for (let s = 1; s <= 12; s++) {
+      const m = idle(s);
+      for (let i = 0; i < 60 * 300 && m.phase !== 'finished'; i++) { m.step([emptyPad(), null]); for (const e of m.drain()) if (e.type === 'goal') { goals++; if (e.own) own++; } }
+    }
+    expect(goals).toBeGreaterThan(20);
+    expect(own / goals).toBeLessThan(0.05);
+  });
+});
+

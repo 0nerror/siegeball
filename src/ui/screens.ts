@@ -151,7 +151,7 @@ const bigScore = (m: Match) => h('div', { class: 'big-score' },
   h('span', { html: crestSvg(m.cfg.teams[0].id, 84) }), h('b', null, String(m.score[0])), h('i', null, 'to'), h('b', null, String(m.score[1])), h('span', { html: crestSvg(m.cfg.teams[1].id, 84) }));
 
 export function halftimePanel(m: Match): HTMLElement {
-  return h('div', { class: 'halftime panel' }, h('h1', null, 'Halftime'), bigScore(m), statTable(m), h('p', { class: 'foot' }, 'Press pass to get on with it.'));
+  return h('div', { class: 'halftime panel' }, h('h1', null, 'Halftime'), statTable(m), h('p', { class: 'foot' }, 'Press pass to get on with it.'));
 }
 
 export function resultsScreen(app: App, m: Match, spec: MatchSpec, extra: HTMLElement | null): Screen {
@@ -176,7 +176,7 @@ export function helpScreen(app: App): Screen {
     h('div', { class: 'cols' },
       h('div', { class: 'sheet' }, h('h2', null, 'The rules, such as they are'), h('ul', { class: 'rules' },
         ['Five a side. Get the Siegestone through the other lot’s gate.', 'Goals count two points from inside the arc and three from beyond it.', 'Two halves. If it is level at the end, the next goal wins.',
-          'There are no fouls. There is a dodge button.', 'Every hit wears down grit. Run out of grit and you get a short nap.', 'Passes, steals, saves and goals fill your momentum. A full bar buys one signature move.'].map((t) => h('li', null, t)))),
+          'There are no fouls. There is a dodge button.', 'Hold the stone for twelve seconds and it wriggles free.', 'Every hit wears down grit. Run out of grit and you get a short nap.', 'Passes, steals, saves and goals fill your momentum. A full bar buys one signature move.'].map((t) => h('li', null, t)))),
       h('div', { class: 'sheet' }, h('h2', null, 'Controls'), h('table', { class: 'keys' }, h('thead', null, h('tr', null, h('th', null, ''), h('th', null, 'Keyboard'), h('th', null, 'Gamepad'))),
         h('tbody', null, ACTIONS.map((a) => h('tr', null, h('th', { scope: 'row' }, ACTION_NAMES[a]), h('td', null, k[a].slice(0, 2).map((c) => h('kbd', null, keyLabel(c)))), h('td', null, h('kbd', null, PAD_LABELS[a]))))))),
       h('div', { class: 'sheet wide' }, h('h2', null, 'Signature moves'), h('dl', { class: 'moves' }, Object.values(TEAMS).map((t) => [h('dt', null, h('span', { html: crestSvg(t.id, 40) }), t.special.name), h('dd', null, `${t.name}. ${t.special.blurb}`)])))));
