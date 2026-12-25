@@ -128,6 +128,8 @@ export class App {
       else this.practiceKey(e.code);
       return;
     }
+    // Holding Enter must not press the first button of every screen that follows.
+    if (e.repeat && (e.code === 'Enter' || e.code === 'NumpadEnter')) { e.preventDefault(); return; }
     const typing = e.target instanceof HTMLInputElement && e.target.type !== 'range';
     const dir = ({ ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], KeyW: [0, -1], KeyS: [0, 1], KeyA: [-1, 0], KeyD: [1, 0] } as Record<string, [number, number]>)[e.code];
     if (dir && !typing) { e.preventDefault(); move(s.el, dir[0], dir[1]); }

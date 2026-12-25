@@ -460,10 +460,15 @@ export class GameView {
 
   dispose() {
     this.disposed = true;
+    // Free GPU memory while everything is still attached. Cached textures simply upload again when next used.
+    this.scene.traverse((o) => {
+      const m = o as THREE.Mesh;
+      m.geometry?.dispose();
+      for (const mat of m.material ? [m.material].flat() : []) { (mat as THREE.MeshBasicMaterial).map?.dispose(); mat.dispose(); }
+    });
     for (const v of this.athletes) v.dispose();
     this.arena?.dispose();
     this.ball?.dispose();
-    this.scene.traverse((o) => { const m = o as THREE.Mesh; m.geometry?.dispose(); });
     this.scene.clear();
   }
 }

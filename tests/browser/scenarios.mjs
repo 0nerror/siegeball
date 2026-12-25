@@ -60,7 +60,7 @@ export const scenarios = {
     await press(p, 'Enter'); await p.waitForFunction(() => siegeball.debug.match?.now < 5 && siegeball.debug.match.phase === 'warmup', null, { timeout: 45000 });
     assert.deepEqual((await state(p)).score, [0, 0]);
     await press(p, 'Escape'); await p.waitForSelector('.pause');
-    await menu(p, 'Leave match'); await menu(p, 'Leave and lose'); await p.waitForSelector('.screen.title');
+    await menu(p, 'Leave match'); await menu(p, 'Leave without'); await p.waitForSelector('.screen.title');
     assert.equal(await p.evaluate(() => siegeball.inMatch), false);
   },
 

@@ -130,7 +130,7 @@ export function pauseScreen(app: App, note?: string): Screen {
   const resume = () => app.play();
   let sure = false;
   const leave: HTMLButtonElement = button(practice ? 'Finish practice' : spec.forfeit ? 'Forfeit' : 'Leave match', () => {
-    if (!practice && !sure) { sure = true; leave.textContent = spec.forfeit ?? 'Leave and lose this match?'; leave.classList.add('danger'); return; }
+    if (!practice && !sure) { sure = true; leave.textContent = spec.forfeit ?? 'Leave without a result?'; leave.classList.add('danger'); return; }
     if (spec.forfeit) app.forfeit(); else app.title();
   }, 'btn');
   const el = h('section', { class: 'panel pause', role: 'dialog', 'aria-label': 'Paused' }, h('h1', null, 'Paused'), note ? h('p', { class: 'warn' }, note) : null,
