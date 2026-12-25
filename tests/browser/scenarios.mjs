@@ -141,10 +141,10 @@ export const scenarios = {
     await fast(p, 5, 'm.phase==="play"');
     // Real key presses drive the athlete.
     const before = await p.evaluate(() => { const m = siegeball.debug.match; return m.athletes[m.controlled[0]].pos.z; });
-    await p.keyboard.down('KeyD'); await frames(p, 8);
-    const after = await p.evaluate(() => { const m = siegeball.debug.match; return m.athletes.slice(0, 5).map((a) => a.facing); });
-    await p.keyboard.up('KeyD');
-    assert.ok(after.some((f) => Math.abs(Math.abs(f) - Math.PI) < 0.3), 'someone turned to face screen right');
+    // Everyone starts facing right, so turn left. Wait for the turn: counting frames lets a slow machine play on into a tackle.
+    const facesLeft = () => { const m = siegeball.debug.match; return Math.abs(m.athletes[m.controlled[0]].facing) < 0.3; };
+    assert.equal(await p.evaluate(facesLeft), false);
+    await p.keyboard.down('KeyA'); await p.waitForFunction(facesLeft, null, { timeout: 8000 }); await p.keyboard.up('KeyA');
     log(`first athlete started at z ${before.toFixed(1)}`);
     // Charge and release a shot.
     await p.evaluate(() => { const m = siegeball.debug.match; if (m.phase === 'play') m.gift(4); });
