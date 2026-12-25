@@ -78,3 +78,12 @@ export const ANIMATION_PACKS: Partial<Record<TeamId, AnimationPack[]>> = {
   graveyard: [{ folder: 'animation-roster/graveyard', action: 'run', stride: 5, only: { S: [0, 1, 6, 7, 4, 5, 3, 2] } },
     actions('graveyard', [[0.15, 1.8], [-0.67, 1.85], [-0.65, 2.49], [-0.51, 2.64]])],
 };
+
+/**
+ * Art waiting for approval. The game never loads these; only the developer pages do, with ?trial in the address
+ * (anim.html and dev.html). Clips here replace the ones above. See docs/JOINTED-ANIMATION.md.
+ */
+export const TRIAL_PACKS: Partial<Record<TeamId, AnimationPack[]>> = {
+  // Baked by scripts/bake-jointed.py. The feet are posed for exactly this stride.
+  redhorn: [{ folder: 'animation-trial/redhorn', action: 'run', stride: 5.2 }],
+};

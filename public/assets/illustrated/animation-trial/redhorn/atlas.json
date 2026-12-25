@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "status": "trial-awaiting-approval",
+  "kind": "baked-jointed-run",
+  "team": "redhorn",
+  "pixelsPerUnit": 103.03,
+  "defaultFrameDurationMs": 95,
+  "source": "animation-parts/redhorn, baked by scripts/bake-jointed.py",
+  "clips": {
+    "E": {
+      "file": "run-e-jointed.webp",
+      "imageSize": [
+        1920,
+        768
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "cell": [
+            0,
+            0,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            96,
+            45,
+            351,
+            320
+          ],
+          "sourceIndex": 0,
+          "durationMs": 95,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            480,
+            0,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            141,
+            52,
+            295,
+            317
+          ],
+          "sourceIndex": 1,
+          "durationMs": 95
+        },
+        {
+          "cell": [
+            960,
+            0,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            149,
+            43,
+            261,
+            329
+          ],
+          "sourceIndex": 2,
+          "durationMs": 95
+        },
+        {
+          "cell": [
+            1440,
+            0,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            71,
+            33,
+            366,
+            310
+          ],
+          "sourceIndex": 3,
+          "durationMs": 95
+        },
+        {
+          "cell": [
+            0,
+            384,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            88,
+            45,
+            318,
+            320
+          ],
+          "sourceIndex": 4,
+          "durationMs": 95,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            480,
+            384,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            149,
+            52,
+            257,
+            317
+          ],
+          "sourceIndex": 5,
+          "durationMs": 95
+        },
+        {
+          "cell": [
+            960,
+            384,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            149,
+            43,
+            257,
+            329
+          ],
+          "sourceIndex": 6,
+          "durationMs": 95
+        },
+        {
+          "cell": [
+            1440,
+            384,
+            480,
+            384
+          ],
+          "anchor": [
+            240,
+            371
+          ],
+          "opaqueBounds": [
+            79,
+            33,
+            355,
+            310
+          ],
+          "sourceIndex": 7,
+          "durationMs": 95
+        }
+      ]
+    }
+  }
+}

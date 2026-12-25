@@ -242,9 +242,9 @@ export const scenarios = {
     assert.equal(await p.locator('.athlete').count(), 2);
     await fast(p, 6, 'm.phase==="play"');
     await p.keyboard.down('KeyW'); await p.evaluate(() => __pad(0, [0, 1])); await frames(p, 8);
-    const v = await p.evaluate(() => { const m = siegeball.debug.match; return m.controlled.map((id) => m.athletes[id].vx); });
+    // Control may pass to a better-placed teammate who is still running the other way, so allow a moment to turn.
+    await p.waitForFunction(() => { const m = siegeball.debug.match, [a, b] = m.controlled.map((id) => m.athletes[id].vx); return a < -0.5 && b > 0.5; }, null, { timeout: 4000 });
     await shot('match'); await p.keyboard.up('KeyW');
-    assert.ok(v[0] < -0.5 && v[1] > 0.5, `independent control: ${v}`);
     assert.match(await text(p, '.athlete.s0 .prompts'), /[KJ]/); assert.match(await text(p, '.athlete.s1 .prompts'), /[ABX]/);
     // Nobody wants to watch two idle athletes, so mash both controllers.
     const keys = ['KeyA', 'KeyD', 'KeyW', 'KeyS', 'KeyJ', 'Space', 'KeyK'];

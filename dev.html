@@ -1,11 +1,12 @@
 <!doctype html><html><body style="margin:0;overflow:hidden;background:#000"><canvas id="c"></canvas><script type="module">
 import * as THREE from 'three';
 import { Match } from '/src/sim/match.ts'; import { TEAMS } from '/src/data/teams.ts'; import { ARENAS } from '/src/data/arenas.ts';
-import { GameView } from '/src/render/view.ts'; import { Session } from '/src/game/session.ts';
+import { GameView } from '/src/render/view.ts'; import { packOptions } from '/src/render/atlas.ts'; import { Session } from '/src/game/session.ts';
 import '@fontsource/bangers/400.css';
 await document.fonts.load('40px Bangers');
 const q = new URLSearchParams(location.search), g = (k, d) => q.get(k) ?? d;
 const arena = g('arena', 'iron-pit');
+packOptions.trial = q.has('trial');
 const m = new Match({ teams: [TEAMS[g('home', 'ironjaw')], TEAMS[g('away', 'stonewall')]], humans: [false, false], difficulty: 'pro', halfSeconds: 180, hazard: ARENAS[arena].hazard.id, rules: g('rules', 'siege'), seed: +g('seed', 5) });
 const r = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true });
 r.setSize(innerWidth, innerHeight);

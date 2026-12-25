@@ -6,7 +6,7 @@ input[type=range]{width:120px;vertical-align:middle}button,select{font:inherit}<
 <label>Team <select id="team"></select></label><label>Action <select id="act"></select></label>
 <label>Running speed <input id="sp" type="range" min="1" max="12" step=".25"> <output></output></label>
 <label>Slow motion <input id="slow" type="range" min=".05" max="1" step=".05"> <output></output></label>
-<label><input id="old" type="checkbox"> Original key poses</label><label><input id="all" type="checkbox"> Every drawn frame</label><label><input id="turn" type="checkbox"> Keep turning</label>
+<label><input id="old" type="checkbox"> Original key poses</label><label><input id="all" type="checkbox"> Every drawn frame</label><label><input id="trial" type="checkbox"> Art on trial</label><label><input id="turn" type="checkbox"> Keep turning</label>
 <button id="pause">Pause</button><button id="step">Next frame</button></header><main></main>
 <script type="module">
 import { DIRS, Animator, clipMs } from '/src/render/anim.ts';
@@ -15,13 +15,13 @@ import { TEAM_IDS } from '/src/data/teams.ts';
 const $ = (s) => document.querySelector(s), q = new URLSearchParams(location.search);
 const ACTIONS = ['run', 'idle', 'sprint', 'carry', 'pass', 'windup', 'throw', 'catch', 'leap', 'dodge', 'tackle', 'stagger', 'fall', 'knockout', 'getup', 'celebrate', 'special'];
 TEAM_IDS.forEach((t) => $('#team').add(new Option(t))); ACTIONS.forEach((t) => $('#act').add(new Option(t)));
-$('#team').value = q.get('team') ?? 'ironjaw'; $('#sp').value = q.get('speed') ?? 6.5; $('#slow').value = q.get('slow') ?? 1; $('#old').checked = q.has('old'); $('#turn').checked = q.has('turn'); $('#all').checked = q.has('all');
+$('#team').value = q.get('team') ?? 'ironjaw'; $('#sp').value = q.get('speed') ?? 6.5; $('#slow').value = q.get('slow') ?? 1; $('#old').checked = q.has('old'); $('#turn').checked = q.has('turn'); $('#all').checked = q.has('all'); $('#trial').checked = q.has('trial');
 const PPU = 110, W = 448, H = 430, H0 = 400;
 const cells = DIRS.map((d) => { const f = document.createElement('figure'), c = document.createElement('canvas'), cap = document.createElement('figcaption'); c.width = W; c.height = H; f.append(c, cap); $('main').append(f); return { d, g: c.getContext('2d'), cap, a: new Animator(), x: 0, steps: 0 }; });
 for (const c of cells) c.a.onEvent = (n) => { if (n === 'step') c.steps++; };
 let S = null, paused = q.has('paused'), t0 = performance.now(), T = 0;
-const load = async () => { S = null; releaseTeamSprites([]); packOptions.off = $('#old').checked; packOptions.everyFrame = $('#all').checked; S = await loadTeamSprites($('#team').value); };
-$('#team').onchange = $('#old').onchange = $('#all').onchange = load; await load();
+const load = async () => { S = null; releaseTeamSprites([]); packOptions.off = $('#old').checked; packOptions.everyFrame = $('#all').checked; packOptions.trial = $('#trial').checked; S = await loadTeamSprites($('#team').value); };
+$('#team').onchange = $('#old').onchange = $('#all').onchange = $('#trial').onchange = load; await load();
 const VEC = { S: [0, 1], SE: [.7, .7], E: [1, 0], NE: [.7, -.7], N: [0, -1], NW: [-.7, -.7], W: [-1, 0], SW: [-.7, .7] };
 function tick(dt) {
   T += dt;

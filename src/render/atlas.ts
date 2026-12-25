@@ -1,6 +1,6 @@
 /** Loads the approved illustrated atlases and cuts them into independent, mip-mapped frame textures. */
 import * as THREE from 'three';
-import { ANIMATION_PACKS, type AnimationPack } from '../data/animations';
+import { ANIMATION_PACKS, TRIAL_PACKS, type AnimationPack } from '../data/animations';
 import type { TeamId } from '../data/teams';
 import { AnimSet, DIRS, type Action, type Clip, type Dir } from './anim';
 
@@ -99,7 +99,7 @@ interface PackClip { file: string; loop: boolean; stride?: number; frames: (Fram
 interface PackMeta { pixelsPerUnit: number; defaultFrameDurationMs?: number; clips: Record<string, PackClip> }
 
 /** Viewer switches: ignore packs entirely, or play every frame in a sheet regardless of `only`. */
-export const packOptions = { off: false, everyFrame: false };
+export const packOptions = { off: false, everyFrame: false, trial: false };
 
 /** Add a drawn animation pack. Every clip stands alone: one bad sheet only costs that one direction. */
 async function loadPack(set: AnimSet<Frame>, pack: AnimationPack) {
@@ -158,6 +158,7 @@ export function loadTeamSprites(id: TeamId): Promise<TeamSprites> {
       anims.add('windup', 'E', still(act('throw_windup_E'))).add('throw', 'E', still(act('throw_release_E')))
         .add('tackle', 'E', still(act('tackle_E'))).add('stagger', 'E', still(act('stagger_E')));
       if (!packOptions.off) await Promise.all((ANIMATION_PACKS[id] ?? []).map((pack) => loadPack(anims, pack)));
+      if (packOptions.trial) for (const pack of TRIAL_PACKS[id] ?? []) await loadPack(anims, pack);
       return { height: t.height, front: anims.get('idle', 'S')!.frames[0]!.frame, anims };
     })();
     p.catch(() => sprites.delete(id));

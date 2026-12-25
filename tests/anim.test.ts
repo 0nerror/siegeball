@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
-import { ANIMATION_PACKS } from '../src/data/animations';
+import { ANIMATION_PACKS, TRIAL_PACKS } from '../src/data/animations';
 import { AnimSet, Animator, DIRS, clipMs, frameAt, phaseOf, tackleStages, type Clip } from '../src/render/anim';
 
 const clip = (id: string, ms: number[], over: Partial<Clip<string>> = {}): Clip<string> => ({ loop: true, authored: true, frames: ms.map((m, i) => ({ frame: `${id}${i}`, mirror: false, ms: m })), ...over });
@@ -100,6 +100,16 @@ describe('animation packs on disk', () => {
       if (act === 'windup') expect(p.hands?.[d as 'E' | 'W']?.length, `${team} ${key}`).toBe(c.frames.length);
       if (act === 'throw') expect(c.frames[0]!.events).toContain('release');
       if (act === 'tackle') expect(c.frames[4]!.events).toContain('contact');
+    }
+  });
+  it('keeps art on trial out of the game, and ready to swap in', () => {
+    const live = new Set(packs.map(({ p }) => p.folder));
+    for (const p of Object.values(TRIAL_PACKS).flat()) {
+      expect(live.has(p!.folder)).toBe(false);
+      for (const c of Object.values(JSON.parse(readFileSync(new URL(`${p!.folder}/atlas.json`, root), 'utf8')).clips) as { file: string; frames: { events?: string[] }[] }[]) {
+        expect(existsSync(new URL(`${p!.folder}/${c.file}`, root))).toBe(true);
+        expect(c.frames.map((f) => !!f.events?.includes('step'))).toEqual([true, false, false, false, true, false, false, false]);
+      }
     }
   });
 });
