@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ironjaw — run animation pilot</title>
+<style>
+  :root { color-scheme: dark; font: 16px system-ui, sans-serif; background: #15171b; color: #eee; }
+  body { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+  h1 { margin-bottom: .25rem; }
+  .stage { border: 1px solid #4b4f55; background: #30343b; margin: 1rem 0; }
+  canvas { display: block; width: 100%; max-width: 560px; height: auto; margin: auto; }
+  .controls { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+  button, select { font: inherit; padding: .45rem .75rem; }
+  label { display: inline-flex; gap: .5rem; align-items: center; }
+  #note, #status { color: #c7c7cc; line-height: 1.5; }
+</style>
+</head>
+<body>
+<h1>Ironjaw Raiders: run cycle</h1>
+<p>Experimental eight-direction sprites. Review animation continuity before game integration.</p>
+<div class="controls">
+<label>Direction <select id="direction"></select></label>
+<label>Speed <select id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></label>
+<button id="toggle" type="button">Pause</button>
+<button id="next" type="button">Next frame</button>
+<label><input type="checkbox" id="anchor"> Show anchor</label>
+</div>
+<div class="stage"><canvas id="canvas" width="448" height="448" aria-label="Animated Ironjaw athlete"></canvas></div>
+<p id="status">Loading atlas…</p>
+<p id="note"></p>
+<script type="module">
+const el = id => document.getElementById(id);
+const c = el("canvas"), ctx = c.getContext("2d");
+try {
+  const response = await fetch("./atlas.json");
+  if (!response.ok) throw new Error("Unable to load atlas.json");
+  const atlas = await response.json(), images = {};
+  for (const [direction, clip] of Object.entries(atlas.clips)) {
+    const option = document.createElement("option");
+    option.value = option.textContent = direction;
+    el("direction").append(option);
+    const img = new Image(); img.src = clip.file;
+    await img.decode(); images[direction] = img;
+  }
+  let direction = "S", elapsed = 0, index = 0, paused = false, last = performance.now();
+  el("direction").value = direction;
+  const current = () => atlas.clips[direction];
+  const paint = () => {
+    const clip = current(), frame = clip.frames[index];
+    const [x,y,w,h] = frame.cell, [ax,ay] = frame.anchor;
+    ctx.clearRect(0,0,c.width,c.height);
+    ctx.drawImage(images[direction],x,y,w,h,224-ax,430-ay,w,h);
+    if (el("anchor").checked) {
+      ctx.strokeStyle = "#26e7e7"; ctx.lineWidth = 2; ctx.beginPath();
+      ctx.moveTo(0,430); ctx.lineTo(448,430); ctx.moveTo(224,415); ctx.lineTo(224,445); ctx.stroke();
+    }
+    el("status").textContent = direction+" • frame "+(index+1)+" / "+clip.frames.length+" • "+frame.durationMs+" ms";
+    el("note").textContent = clip.qualityNote;
+  };
+  const setPaused = (value) => { paused = value; el("toggle").textContent = paused ? "Play" : "Pause"; };
+  el("direction").onchange = () => { direction = el("direction").value; elapsed = 0; index = 0; paint(); };
+  el("toggle").onclick = () => setPaused(!paused);
+  el("next").onclick = () => { setPaused(true); index = (index+1)%current().frames.length; elapsed = 0; paint(); };
+  el("anchor").onchange = paint;
+  const tick = now => {
+    const dt = Math.min(150,now-last); last=now;
+    if (!paused) {
+      elapsed += dt*Number(el("speed").value);
+      while (elapsed >= current().frames[index].durationMs) {
+        elapsed -= current().frames[index].durationMs;
+        index = (index+1)%current().frames.length;
+      }
+      paint();
+    }
+    requestAnimationFrame(tick);
+  };
+  paint(); requestAnimationFrame(tick);
+} catch (error) {
+  el("status").textContent = error.message + ". Serve the folder via HTTP (e.g. the project's Vite server), rather than opening file://.";
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1423 @@
+{
+  "version": 1,
+  "kind": "illustrated-run-animation-pilot",
+  "status": "experimental-unreviewed-in-game",
+  "team": "ironjaw",
+  "directions": "Camera-relative, N away from viewer, S toward viewer, E right, W left.",
+  "coordinateSystem": "pixel coordinates from top-left; cell=[x,y,width,height]; anchor and opaqueBounds relative to cell; anchors are provisional common baselines, not hand-tracked foot contacts",
+  "nominalHeightWorld": 2.95,
+  "pixelsPerUnit": 136,
+  "alphaCutoffRecommended": 0.5,
+  "defaultFrameDurationMs": 85,
+  "defaultLoopDurationMs": 680,
+  "clips": {
+    "S": {
+      "file": "run-s.webp",
+      "imageSize": [
+        1792,
+        896
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "cell": [
+            0,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            108,
+            27,
+            248,
+            396
+          ],
+          "sourceIndex": 0,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            448,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            99,
+            27,
+            256,
+            398
+          ],
+          "sourceIndex": 1,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            896,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            101,
+            29,
+            259,
+            394
+          ],
+          "sourceIndex": 2,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            1344,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            89,
+            29,
+            265,
+            351
+          ],
+          "sourceIndex": 3,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            0,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            102,
+            22,
+            251,
+            392
+          ],
+          "sourceIndex": 4,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            448,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            101,
+            22,
+            254,
+            393
+          ],
+          "sourceIndex": 5,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            896,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            97,
+            23,
+            260,
+            388
+          ],
+          "sourceIndex": 6,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            1344,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            97,
+            24,
+            261,
+            383
+          ],
+          "sourceIndex": 7,
+          "durationMs": 85
+        }
+      ],
+      "qualityNote": "Alternate leading leg and arm drawn separately. Differences in scale and expression remain possible at the half-cycle seam.",
+      "sha256": "eec92091926eddb9a0433610abaa8bdf171b06b9c681ec7a1f0495551610c849"
+    },
+    "SE": {
+      "file": "run-se.webp",
+      "imageSize": [
+        1792,
+        896
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "cell": [
+            0,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            77,
+            24,
+            297,
+            393
+          ],
+          "sourceIndex": 0,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            448,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            89,
+            27,
+            273,
+            396
+          ],
+          "sourceIndex": 1,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            896,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            77,
+            28,
+            290,
+            370
+          ],
+          "sourceIndex": 2,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            1344,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            76,
+            27,
+            299,
+            340
+          ],
+          "sourceIndex": 3,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            0,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            66,
+            26,
+            307,
+            395
+          ],
+          "sourceIndex": 4,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            448,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            90,
+            26,
+            270,
+            397
+          ],
+          "sourceIndex": 5,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            896,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            73,
+            25,
+            293,
+            376
+          ],
+          "sourceIndex": 6,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            1344,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            78,
+            26,
+            298,
+            327
+          ],
+          "sourceIndex": 7,
+          "durationMs": 85
+        }
+      ],
+      "qualityNote": "Similar lead limbs in both halves; experimental, not a verified full gait.",
+      "sha256": "1923b13f55da982a4342a4f78033c836c0911e1631f88a12879b53bf13e6129e"
+    },
+    "E": {
+      "file": "run-e.webp",
+      "imageSize": [
+        1792,
+        896
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "cell": [
+            0,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            58,
+            28,
+            320,
+            386
+          ],
+          "sourceIndex": 0,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            448,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            105,
+            31,
+            253,
+            378
+          ],
+          "sourceIndex": 1,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            896,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            98,
+            30,
+            261,
+            364
+          ],
+          "sourceIndex": 2,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            1344,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            60,
+            29,
+            321,
+            332
+          ],
+          "sourceIndex": 3,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            0,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            43,
+            33,
+            354,
+            379
+          ],
+          "sourceIndex": 4,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            448,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            105,
+            34,
+            249,
+            386
+          ],
+          "sourceIndex": 5,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            896,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            80,
+            34,
+            278,
+            372
+          ],
+          "sourceIndex": 6,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            1344,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            72,
+            31,
+            303,
+            365
+          ],
+          "sourceIndex": 7,
+          "durationMs": 85
+        }
+      ],
+      "qualityNote": "Varied stride silhouettes and arm swings, but leg alternation between halves is not consistently distinct.",
+      "sha256": "f21d003a5dd94b4d02abae4dd1b75fc02755c2598ae553969f0f095683d0930e"
+    },
+    "NE": {
+      "file": "run-ne.webp",
+      "imageSize": [
+        1792,
+        896
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "cell": [
+            0,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            108,
+            31,
+            277,
+            391
+          ],
+          "sourceIndex": 0,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            448,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            97,
+            32,
+            267,
+            387
+          ],
+          "sourceIndex": 1,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            896,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            82,
+            27,
+            271,
+            394
+          ],
+          "sourceIndex": 2,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            1344,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            84,
+            20,
+            278,
+            381
+          ],
+          "sourceIndex": 3,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            0,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            110,
+            28,
+            277,
+            394
+          ],
+          "sourceIndex": 4,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            448,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            99,
+            30,
+            261,
+            391
+          ],
+          "sourceIndex": 5,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            896,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            85,
+            26,
+            266,
+            387
+          ],
+          "sourceIndex": 6,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            1344,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            84,
+            21,
+            280,
+            375
+          ],
+          "sourceIndex": 7,
+          "durationMs": 85
+        }
+      ],
+      "qualityNote": "Similar lead limbs in both halves; experimental, not a verified full gait.",
+      "sha256": "f618202819d1945f7247040e84bad1234c51234b650cb6cd28826ce2b0806de2"
+    },
+    "N": {
+      "file": "run-n.webp",
+      "imageSize": [
+        1792,
+        896
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "cell": [
+            0,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            101,
+            23,
+            254,
+            396
+          ],
+          "sourceIndex": 0,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            448,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            110,
+            24,
+            242,
+            396
+          ],
+          "sourceIndex": 1,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            896,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            116,
+            24,
+            232,
+            397
+          ],
+          "sourceIndex": 2,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            1344,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            108,
+            24,
+            240,
+            372
+          ],
+          "sourceIndex": 3,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            0,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            98,
+            24,
+            253,
+            388
+          ],
+          "sourceIndex": 4,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            448,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            114,
+            23,
+            249,
+            390
+          ],
+          "sourceIndex": 5,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            896,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            124,
+            23,
+            239,
+            391
+          ],
+          "sourceIndex": 6,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            1344,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            118,
+            23,
+            254,
+            360
+          ],
+          "sourceIndex": 7,
+          "durationMs": 85
+        }
+      ],
+      "qualityNote": "Opposite leg lead visible after armor-side correction. Ground contact still needs in-motion review.",
+      "sha256": "724ee7cf60340d3c029dd020c26260036023f4b0cc9762e8a01d4bf038906f70"
+    },
+    "NW": {
+      "file": "run-nw.webp",
+      "imageSize": [
+        1792,
+        896
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "cell": [
+            0,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            102,
+            29,
+            283,
+            388
+          ],
+          "sourceIndex": 0,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            448,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            103,
+            29,
+            270,
+            391
+          ],
+          "sourceIndex": 1,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            896,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            107,
+            29,
+            266,
+            395
+          ],
+          "sourceIndex": 2,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            1344,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            91,
+            27,
+            281,
+            382
+          ],
+          "sourceIndex": 3,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            0,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            103,
+            27,
+            278,
+            390
+          ],
+          "sourceIndex": 4,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            448,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            104,
+            29,
+            269,
+            385
+          ],
+          "sourceIndex": 5,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            896,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            106,
+            27,
+            270,
+            389
+          ],
+          "sourceIndex": 6,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            1344,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            106,
+            26,
+            277,
+            374
+          ],
+          "sourceIndex": 7,
+          "durationMs": 85
+        }
+      ],
+      "qualityNote": "Similar arm/leg leads across halves; experimental, not a verified full gait.",
+      "sha256": "74c98da1cf9d8ae90552ec26bbf4e1f84db8d22092bcc73893a158bb6a01697e"
+    },
+    "W": {
+      "file": "run-w.webp",
+      "imageSize": [
+        1792,
+        896
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "cell": [
+            0,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            69,
+            39,
+            318,
+            374
+          ],
+          "sourceIndex": 0,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            448,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            73,
+            38,
+            310,
+            372
+          ],
+          "sourceIndex": 1,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            896,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            72,
+            39,
+            302,
+            375
+          ],
+          "sourceIndex": 2,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            1344,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            62,
+            35,
+            340,
+            339
+          ],
+          "sourceIndex": 3,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            0,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            63,
+            38,
+            333,
+            373
+          ],
+          "sourceIndex": 4,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            448,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            72,
+            41,
+            281,
+            374
+          ],
+          "sourceIndex": 5,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            896,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            69,
+            39,
+            304,
+            375
+          ],
+          "sourceIndex": 6,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            1344,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            62,
+            30,
+            347,
+            353
+          ],
+          "sourceIndex": 7,
+          "durationMs": 85
+        }
+      ],
+      "qualityNote": "Varied silhouettes and arm swings; torso viewpoint changes and leg alternation need review.",
+      "sha256": "fc40050b30ab160afc287512961510e67fe093c6885075fb088d9dff0795d19a"
+    },
+    "SW": {
+      "file": "run-sw.webp",
+      "imageSize": [
+        1792,
+        896
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "cell": [
+            0,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            104,
+            34,
+            266,
+            388
+          ],
+          "sourceIndex": 0,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            448,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            101,
+            35,
+            264,
+            384
+          ],
+          "sourceIndex": 1,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            896,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            97,
+            37,
+            261,
+            381
+          ],
+          "sourceIndex": 2,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            1344,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            75,
+            36,
+            306,
+            353
+          ],
+          "sourceIndex": 3,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            0,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            109,
+            37,
+            257,
+            386
+          ],
+          "sourceIndex": 4,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            448,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            103,
+            36,
+            268,
+            386
+          ],
+          "sourceIndex": 5,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            896,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            96,
+            37,
+            270,
+            385
+          ],
+          "sourceIndex": 6,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            1344,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            82,
+            35,
+            295,
+            344
+          ],
+          "sourceIndex": 7,
+          "durationMs": 85
+        }
+      ],
+      "qualityNote": "Similar lead limbs in both halves; experimental, not a verified full gait.",
+      "sha256": "a86ad30779171ac97a0a282f30489f75c08bb1846c21e76a8ca909e496eaa90a"
+    }
+  }
+}
