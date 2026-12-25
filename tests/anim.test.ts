@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { existsSync, readFileSync } from 'node:fs';
+import { ANIMATION_PACKS } from '../src/data/animations';
 import { AnimSet, Animator, DIRS, clipMs, frameAt, phaseOf, tackleStages, type Clip } from '../src/render/anim';
 
 const clip = (id: string, ms: number[], over: Partial<Clip<string>> = {}): Clip<string> => ({ loop: true, authored: true, frames: ms.map((m, i) => ({ frame: `${id}${i}`, mirror: false, ms: m })), ...over });
@@ -63,6 +65,13 @@ describe('animation', () => {
     expect(s.resolve('windup', 'E')).toMatchObject({ mirror: false, clip: { authored: true } });
     expect(s.resolve('windup', 'NW', 'W', -1)).toMatchObject({ mirror: true, clip: { authored: false } });
   });
+  it('uses each side\'s own drawing when a lopsided team has both', () => {
+    const s = kit().add('windup', 'E', clip('right', [50, 50], { loop: false, oneSided: true })).add('windup', 'W', clip('left', [50, 50], { loop: false, oneSided: true }));
+    for (const [d, side, name] of [['E', 1, 'right0'], ['SE', 1, 'right0'], ['N', 1, 'right0'], ['W', -1, 'left0'], ['SW', -1, 'left0'], ['NW', -1, 'left0'], ['S', -1, 'left0']] as const) {
+      const r = s.resolve('windup', d, d, side);
+      expect(r.clip.frames[0]!.frame).toBe(name); expect(r.mirror).toBe(false); expect(r.dir).toBe(side > 0 ? 'E' : 'W');
+    }
+  });
   it('lines the drawn impact up with the real one', () => {
     const c = clip('t', Array(8).fill(75), { loop: false }); c.frames[4]!.events = ['contact'];
     const g = tackleStages(c);
@@ -71,5 +80,26 @@ describe('animation', () => {
     const a = new Animator<string>(), r = { clip: c, mirror: false, action: 'tackle' as const, dir: 'E' as const };
     a.sync(r, g.windup + 0.02); expect(a.index).toBe(3);
     a.sync(r, g.hit); expect(a.index).toBe(4); // caught someone early in the lunge
+  });
+});
+
+describe('animation packs on disk', () => {
+  const root = new URL('../public/assets/illustrated/', import.meta.url);
+  const packs = Object.entries(ANIMATION_PACKS).flatMap(([team, list]) => list!.map((p) => ({ team, p, clips: JSON.parse(readFileSync(new URL(`${p.folder}/atlas.json`, root), 'utf8')).clips as Record<string, { file: string; frames: { events?: string[] }[] }> })));
+  it('only lists frames that exist, and keeps both landings in a full run cycle', () => {
+    for (const { team, p, clips } of packs) for (const [d, order] of Object.entries(p.only ?? {})) {
+      const c = clips[d]!, at = (i: number) => (c.frames[i]!.events ?? p.events?.[i] ?? []).includes('step');
+      expect(order.every((i) => i < c.frames.length), `${team} ${d}`).toBe(true);
+      if (order.length === 8) expect([order.filter(at).length, at(order[0]!), at(order[4]!)], `${team} ${d}`).toEqual([2, true, true]);
+    }
+  });
+  it('has art files and a hand position for every drawn wind-up', () => {
+    for (const { team, p, clips } of packs) for (const [key, c] of Object.entries(clips)) {
+      expect(existsSync(new URL(`${p.folder}/${c.file}`, root)), `${team} ${key}`).toBe(true);
+      const [act, d] = key.split(':');
+      if (act === 'windup') expect(p.hands?.[d as 'E' | 'W']?.length, `${team} ${key}`).toBe(c.frames.length);
+      if (act === 'throw') expect(c.frames[0]!.events).toContain('release');
+      if (act === 'tackle') expect(c.frames[4]!.events).toContain('contact');
+    }
   });
 });

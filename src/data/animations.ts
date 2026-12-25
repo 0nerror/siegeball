@@ -18,18 +18,32 @@ export interface AnimationPack {
   events?: Record<number, string[]>;
   /** Directions to leave out, with the reason. */
   skip?: Partial<Record<Dir, string>>;
-  /** Directions that should play only some of their frames, in this order. */
+  /** Directions that should play only some of their frames, or play them in another order. Repeats are fine. */
   only?: Partial<Record<Dir, number[]>>;
+  /** Frames drawn too small or large: [size, sheet pixels to lower the figure by]. */
+  fit?: Partial<Record<Dir, Record<number, [number, number]>>>;
   /** Lopsided costume: never flip these drawings for the opposite heading. */
   oneSided?: boolean;
   /** Quickest a full cycle may be played, in cycles per second. Small legs may go faster. */
   maxRate?: number;
-  /** Throwing hand on each wind-up frame: world units ahead of and above the feet. Only moves the drawn stone. */
-  hands?: [number, number][];
+  /** Throwing hand on each wind-up frame, per drawn heading: world units ahead of and above the feet. Only moves the drawn stone. */
+  hands?: Partial<Record<Dir, Hands>>;
 }
+type Hands = [number, number][];
 
-/** Throw and tackle sheets share one layout; only the hands and symmetry differ. */
-const actions = (team: TeamId, hands: [number, number][], oneSided = false): AnimationPack => ({ folder: `animation-actions/${team}`, action: 'throw', hands, oneSided });
+/** Throw and tackle sheets share one layout; only the hands and symmetry differ. Teams with their own W art are never mirrored. */
+const actions = (team: TeamId, E: Hands, W?: Hands): AnimationPack => ({ folder: `animation-actions/${team}`, action: 'throw', hands: { E, W }, oneSided: !!W });
+
+/**
+ * Front and rear sheets hold two landings (0 and 4), each followed by its flight. In the art the leg reaching
+ * forward in a flight is the one that lands at the start of the *same* half, so the flights are swapped here:
+ * the foot you see reaching is then the foot that comes down. See docs/ROSTER-ANIMATION-REPORT.md.
+ */
+const SWAP = [0, 1, 6, 7, 4, 5, 2, 3];
+/** As above, for sheets whose third frame is the heel coming down and fourth is the top of the flight. */
+const SWAP_HEEL = [0, 1, 7, 6, 4, 5, 3, 2];
+/** As above, for rear sheets whose second frame already stands on the other foot. */
+const SWAP_REAR = [0, 5, 6, 7, 4, 1, 2, 3];
 
 export const ANIMATION_PACKS: Partial<Record<TeamId, AnimationPack[]>> = {
   ironjaw: [{
@@ -37,24 +51,30 @@ export const ANIMATION_PACKS: Partial<Record<TeamId, AnimationPack[]>> = {
     // Side-on art switches between an open-chest and a turned-away torso halfway through, which pops badly in
     // motion. Both halves lead with the same leg anyway, so play the half that agrees with itself until the
     // sheets are redrawn. See docs/V2-REPORT.md. The viewer (anim.html) can still show every frame.
-    only: { E: [0, 1, 2, 3], W: [4, 5, 6, 7] },
-  }, actions('ironjaw', [[-0.3, 1.23], [-0.49, 1.74], [-0.68, 2.22], [-0.68, 2.69]], true)],
+    only: { E: [0, 1, 2, 3], W: [4, 5, 6, 7], S: [0, 1, 2, 7, 4, 5, 6, 3] },
+  }, actions('ironjaw', [[-0.3, 1.23], [-0.49, 1.74], [-0.68, 2.22], [-0.68, 2.69]], [[0.07, 1.27], [-0.22, 1.6], [-0.51, 1.91], [-0.04, 2.8]])],
   // Side-on and diagonal runs have four poses. Strides sit a little under what the drawn feet cover, which keeps
   // the poses from holding long enough to look like a slideshow. See docs/ROSTER-ANIMATION-REPORT.md.
-  stonewall: [{ folder: 'animation-roster/stonewall', action: 'run', stride: 3.7 },
+  stonewall: [{ folder: 'animation-roster/stonewall', action: 'run', stride: 3.7, only: { S: SWAP_HEEL, N: SWAP } },
     actions('stonewall', [[-0.19, 1.14], [-0.59, 1.5], [-0.64, 1.88], [-0.66, 2]])],
-  silverwind: [{ folder: 'animation-roster/silverwind', action: 'run', stride: 4.5 },
+  silverwind: [{
+    folder: 'animation-roster/silverwind', action: 'run', stride: 4.5,
+    // Rear frame 5 puts the wrong foot down straight after 4, so 6 is held in its place.
+    only: { S: [0, 1, 7, 6, 4, 5, 2, 3], N: [0, 1, 2, 7, 4, 6, 6, 3] },
+  },
     actions('silverwind', [[0.09, 1.57], [-0.53, 1.78], [-0.56, 2.39], [-0.82, 2.56]])],
   scrapheap: [{
     folder: 'animation-roster/scrapheap', action: 'run', stride: 3.3, maxRate: 3,
     // The spring bracer jumps to the wrong arm on the other frames of these three.
-    only: { NE: [2, 3], W: [0, 1], SW: [0, 1] },
-  }, actions('scrapheap', [[-0.08, 0.84], [-0.63, 0.99], [-0.41, 1.43], [-0.49, 1.68]], true)],
+    only: { NE: [2, 3], W: [0, 1], SW: [0, 1], S: SWAP, N: SWAP_REAR },
+  }, actions('scrapheap', [[-0.08, 0.84], [-0.63, 0.99], [-0.41, 1.43], [-0.49, 1.68]], [[0.065, 1.04], [-0.05, 1.01], [-0.26, 1.13], [-0.375, 1.5]])],
   redhorn: [{
     folder: 'animation-roster/redhorn', action: 'run', stride: 5.2,
     // Chest faces us on 0 and 1, away on 2 and 3.
-    only: { W: [0, 1] },
+    only: { W: [0, 1], S: SWAP_HEEL, N: SWAP_REAR },
   }, actions('redhorn', [[-0.09, 1.72], [-0.39, 2.22], [-0.77, 2.71], [-0.47, 3.13]])],
-  graveyard: [{ folder: 'animation-roster/graveyard', action: 'run', stride: 5 },
+  graveyard: [{ folder: 'animation-roster/graveyard', action: 'run', stride: 5, only: { S: [0, 1, 6, 7, 4, 5, 3, 2] },
+    // The two rear flights are drawn smaller than the landings, which pulses with every stride.
+    fit: { N: { 3: [1.06, 12], 7: [1.15, 28] } } },
     actions('graveyard', [[0.15, 1.8], [-0.67, 1.85], [-0.65, 2.49], [-0.51, 2.64]])],
 };
