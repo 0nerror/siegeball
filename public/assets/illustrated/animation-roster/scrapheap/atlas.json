@@ -11,14 +11,14 @@
   "coordinateSystem": "cell coordinates are integer pixels top-left; anchor and opaqueBounds are relative to cell",
   "clips": {
     "S": {
-      "file": "run-front-rear.webp",
+      "file": "run-s-fix.webp",
       "imageSize": [
         1280,
-        1280
+        640
       ],
       "grid": [
         4,
-        4
+        2
       ],
       "loop": true,
       "frames": [
@@ -77,13 +77,14 @@
             307
           ],
           "opaqueBounds": [
-            67,
-            18,
-            171,
-            274
+            62,
+            19,
+            197,
+            273
           ],
-          "sourceIndex": 2,
-          "durationMs": 70
+          "sourceIndex": 0,
+          "durationMs": 70,
+          "replacement": true
         },
         {
           "cell": [
@@ -97,13 +98,14 @@
             307
           ],
           "opaqueBounds": [
-            56,
-            15,
-            173,
-            258
+            61,
+            16,
+            198,
+            257
           ],
-          "sourceIndex": 3,
-          "durationMs": 70
+          "sourceIndex": 1,
+          "durationMs": 70,
+          "replacement": true
         },
         {
           "cell": [
@@ -189,9 +191,9 @@
           "durationMs": 70
         }
       ],
-      "qualityNote": "Correct right arm bracer throughout; front first row changes lead early, review phase.",
+      "qualityNote": "Targeted replacement art, old timing and anchors retained. Review contact phases in-game.",
       "mirroredSource": false,
-      "sha256": "73185931411bcc55c1705222527b87c6e1a5af9ab3c6a0ca022a7d8c92a19c2b"
+      "sha256": "c3b48cee879bce34d29e1def0c8d223c7f142990cb84e05a157237a3605ff2a9"
     },
     "N": {
       "file": "run-front-rear.webp",

@@ -11,14 +11,14 @@
   "coordinateSystem": "cell coordinates are integer pixels top-left; anchor and opaqueBounds are relative to cell",
   "clips": {
     "S": {
-      "file": "run-front-rear.webp",
+      "file": "run-s-fix.webp",
       "imageSize": [
         1280,
-        1280
+        640
       ],
       "grid": [
         4,
-        4
+        2
       ],
       "loop": true,
       "frames": [
@@ -57,13 +57,14 @@
             307
           ],
           "opaqueBounds": [
-            73,
+            77,
             24,
-            163,
-            281
+            166,
+            280
           ],
-          "sourceIndex": 1,
-          "durationMs": 85
+          "sourceIndex": 0,
+          "durationMs": 85,
+          "replacement": true
         },
         {
           "cell": [
@@ -77,13 +78,14 @@
             307
           ],
           "opaqueBounds": [
-            65,
+            75,
             22,
-            166,
+            169,
             266
           ],
-          "sourceIndex": 2,
-          "durationMs": 85
+          "sourceIndex": 1,
+          "durationMs": 85,
+          "replacement": true
         },
         {
           "cell": [
@@ -189,26 +191,26 @@
           "durationMs": 85
         }
       ],
-      "qualityNote": "Alternating lead foot; cape motion is drawn.",
+      "qualityNote": "Targeted replacement art, old timing and anchors retained. Review contact phases in-game.",
       "mirroredSource": false,
-      "sha256": "730e514d2d4180842dc3d60fd07855d89dd45d06fff52c10a5753f8009ae006a"
+      "sha256": "b355fbfa34aed964d7261feb1fe65fdadb0658eb65f96a13f48cdbe8a5ab9472"
     },
     "N": {
-      "file": "run-front-rear.webp",
+      "file": "run-n-fix.webp",
       "imageSize": [
         1280,
-        1280
+        640
       ],
       "grid": [
         4,
-        4
+        2
       ],
       "loop": true,
       "frames": [
         {
           "cell": [
             0,
-            640,
+            0,
             320,
             320
           ],
@@ -217,41 +219,22 @@
             307
           ],
           "opaqueBounds": [
-            99,
+            78,
             22,
-            148,
+            163,
             285
           ],
-          "sourceIndex": 8,
+          "sourceIndex": 0,
           "durationMs": 85,
           "events": [
             "step"
-          ]
+          ],
+          "replacement": true
         },
         {
           "cell": [
             320,
-            640,
-            320,
-            320
-          ],
-          "anchor": [
-            160,
-            307
-          ],
-          "opaqueBounds": [
-            93,
-            24,
-            153,
-            283
-          ],
-          "sourceIndex": 9,
-          "durationMs": 85
-        },
-        {
-          "cell": [
-            640,
-            640,
+            0,
             320,
             320
           ],
@@ -261,17 +244,39 @@
           ],
           "opaqueBounds": [
             75,
+            24,
+            170,
+            283
+          ],
+          "sourceIndex": 1,
+          "durationMs": 85,
+          "replacement": true
+        },
+        {
+          "cell": [
+            640,
+            0,
+            320,
+            320
+          ],
+          "anchor": [
+            160,
+            307
+          ],
+          "opaqueBounds": [
+            79,
             21,
             163,
             282
           ],
-          "sourceIndex": 10,
-          "durationMs": 85
+          "sourceIndex": 2,
+          "durationMs": 85,
+          "replacement": true
         },
         {
           "cell": [
             960,
-            640,
+            0,
             320,
             320
           ],
@@ -280,18 +285,19 @@
             307
           ],
           "opaqueBounds": [
-            72,
+            83,
             21,
-            173,
+            155,
             258
           ],
-          "sourceIndex": 11,
-          "durationMs": 85
+          "sourceIndex": 3,
+          "durationMs": 85,
+          "replacement": true
         },
         {
           "cell": [
             0,
-            960,
+            320,
             320,
             320
           ],
@@ -300,21 +306,22 @@
             307
           ],
           "opaqueBounds": [
-            101,
+            75,
             29,
-            148,
-            278
+            169,
+            279
           ],
-          "sourceIndex": 12,
+          "sourceIndex": 4,
           "durationMs": 85,
           "events": [
             "step"
-          ]
+          ],
+          "replacement": true
         },
         {
           "cell": [
             320,
-            960,
+            320,
             320,
             320
           ],
@@ -323,18 +330,19 @@
             307
           ],
           "opaqueBounds": [
-            86,
+            76,
             29,
-            150,
-            278
+            169,
+            277
           ],
-          "sourceIndex": 13,
-          "durationMs": 85
+          "sourceIndex": 5,
+          "durationMs": 85,
+          "replacement": true
         },
         {
           "cell": [
             640,
-            960,
+            320,
             320,
             320
           ],
@@ -343,18 +351,19 @@
             307
           ],
           "opaqueBounds": [
-            71,
+            80,
             25,
-            165,
-            274
+            160,
+            273
           ],
-          "sourceIndex": 14,
-          "durationMs": 85
+          "sourceIndex": 6,
+          "durationMs": 85,
+          "replacement": true
         },
         {
           "cell": [
             960,
-            960,
+            320,
             320,
             320
           ],
@@ -363,18 +372,19 @@
             307
           ],
           "opaqueBounds": [
-            58,
+            88,
             26,
-            172,
+            144,
             237
           ],
-          "sourceIndex": 15,
-          "durationMs": 85
+          "sourceIndex": 7,
+          "durationMs": 85,
+          "replacement": true
         }
       ],
-      "qualityNote": "Cape hides portions of the legs; review underlying step timing.",
+      "qualityNote": "Targeted replacement art, old timing and anchors retained. Review contact phases in-game.",
       "mirroredSource": false,
-      "sha256": "730e514d2d4180842dc3d60fd07855d89dd45d06fff52c10a5753f8009ae006a"
+      "sha256": "9922e8c87b1e55d6a9d41e00c225a300ca84e44e067a64c395dc34991fadf9d2"
     },
     "E": {
       "file": "run-side-diagonal.webp",
