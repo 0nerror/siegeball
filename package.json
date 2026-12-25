@@ -1,0 +1,28 @@
+{
+  "name": "siegeball",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "SIEGEBALL: Glory. Gold. Broken Bones. An original full-contact fantasy arcade sport.",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "balance": "node scripts/balance.mjs"
+  },
+  "dependencies": {
+    "@fontsource/bangers": "5.3.1",
+    "@fontsource/barlow-condensed": "5.3.1",
+    "@fontsource/grenze-gotisch": "5.3.1",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/three": "0.188.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}
