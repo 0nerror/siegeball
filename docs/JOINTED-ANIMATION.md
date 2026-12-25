@@ -1,7 +1,40 @@
 # Jointed animation
 
+- [Stonewall, Scrapheap, Ironjaw and Silverwind](#the-last-four-teams): approved and in the game
 - [Graveyard](#graveyard): approved and in the game
 - [Redhorn](#redhorn-pilot-result): approved and in the game
+
+## The last four teams
+
+**All four work, and none needs repainting.** The parts are described in [ROSTER-JOINTED-PARTS.md](ROSTER-JOINTED-PARTS.md). **Chris approved them, and the game now uses them.** ("Current" below means the older drawn runs, which are kept.)
+
+Current and new, at match speed:
+
+![Stonewall](images/stonewall-jointed-loop.webp)
+![Scrapheap](images/scrapheap-jointed-loop.webp)
+![Ironjaw](images/ironjaw-jointed-loop.webp)
+![Silverwind](images/silverwind-jointed-loop.webp)
+
+The same moments of the same matches: [Stonewall](images/stonewall-jointed-match.webp), [Scrapheap](images/scrapheap-jointed-match.webp), [Ironjaw](images/ironjaw-jointed-match.webp), [Silverwind](images/silverwind-jointed-match.webp).
+
+| | Poses shown now, right / left | New | Left run |
+|---|---|---|---|
+| Stonewall | 4 / 4 | 8 / 8 | Mirrored |
+| Scrapheap | 4 / 2 | 8 / 8 | Its own, so the spring bracer and knee pad stay on his right |
+| Ironjaw | 4 of 8 / 4 of 8 | 8 / 8 | Its own, so the spiked pad stays on his right shoulder |
+| Silverwind | 4 / 4 | 8 / 8 | Mirrored |
+
+Legs now alternate properly on every team. For each team, 150 seconds of a match played with the current run and with the new one had identical scores and movement, and the stride never restarted in about 1,400 to 1,600 turns.
+
+**Adjusted in the bake:** colours lifted up to 11% a channel to match the current art; Ironjaw drawn 11% larger, with a wider chest and thicker limbs; Stonewall's chest and legs thickened; joint ends narrowed and faded; skirts made to hang while the body leans.
+
+**Still imperfect:** heads bob more than in the current drawings, by 4 to 6% of their height. Stonewall and Scrapheap take shorter, more upright strides than their old lunges. Silverwind's boots are plainer. When Ironjaw runs left, his far shoulder pad shows only as spikes under the chin.
+
+Rebuild with `python3 scripts/bake-roster.py [team]`. Each team has a block of settings at the top. To see them, run `npm run dev`, then open `anim.html?team=ironjaw` or `dev.html?home=ironjaw`.
+
+**One order change comes with them.** The drawn rear runs, and Ironjaw's front run, started on the left foot while every side run starts on the right, so feet swapped in a turn. They now start half a cycle later. No art was changed.
+
+**To go back** for one team, open `src/data/animations.ts` and delete two lines under that team: the `skip` line and the `animation-jointed` line.
 
 ## Graveyard
 
@@ -121,7 +154,7 @@ Keep the scale, the spacing, the clean edges and the joint list exactly as they 
 
 1. **Done:** the sheet is in the game, in `animation-jointed/redhorn`.
 2. **Done:** it also plays mirrored for W, which used to show only two drawings. No extra file or memory is needed. The mirror starts half a cycle later, so the right foot leads both ways and turns keep their feet.
-3. **Graveyard's parts:** in the game, see the top of this page. **Next:** the last four teams together, from [ROSTER-JOINTED-BRIEF.md](ROSTER-JOINTED-BRIEF.md).
+3. **Graveyard's parts:** in the game, see the top of this page. **The last four teams:** also in the game. Every team now has jointed side runs.
 
 **To go back to the old run,** open `src/data/animations.ts` and delete two lines under `redhorn`: the `skip` line and the `animation-jointed/redhorn` line. That restores both sides. To restore only the left, remove `W` from the `skip` line and `flip: true` from the other.
 

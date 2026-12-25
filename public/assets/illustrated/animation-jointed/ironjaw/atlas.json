@@ -1,0 +1,371 @@
+{
+  "version": 1,
+  "status": "approved",
+  "kind": "baked-jointed-run",
+  "team": "ironjaw",
+  "pixelsPerUnit": 122.523,
+  "defaultFrameDurationMs": 85,
+  "source": "animation-parts/ironjaw, baked by scripts/bake-roster.py",
+  "clips": {
+    "E": {
+      "file": "run-e-jointed.webp",
+      "imageSize": [
+        1792,
+        896
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "cell": [
+            0,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            77,
+            73,
+            356,
+            359
+          ],
+          "sourceIndex": 0,
+          "durationMs": 85,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            448,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            96,
+            81,
+            321,
+            350
+          ],
+          "sourceIndex": 1,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            896,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            97,
+            70,
+            263,
+            363
+          ],
+          "sourceIndex": 2,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            1344,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            44,
+            62,
+            375,
+            347
+          ],
+          "sourceIndex": 3,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            0,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            73,
+            73,
+            294,
+            359
+          ],
+          "sourceIndex": 4,
+          "durationMs": 85,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            448,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            96,
+            81,
+            263,
+            350
+          ],
+          "sourceIndex": 5,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            896,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            97,
+            70,
+            286,
+            363
+          ],
+          "sourceIndex": 6,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            1344,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            48,
+            62,
+            377,
+            347
+          ],
+          "sourceIndex": 7,
+          "durationMs": 85
+        }
+      ]
+    },
+    "W": {
+      "file": "run-w-jointed.webp",
+      "imageSize": [
+        1792,
+        896
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "cell": [
+            0,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            74,
+            73,
+            301,
+            359
+          ],
+          "sourceIndex": 0,
+          "durationMs": 85,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            448,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            74,
+            81,
+            278,
+            350
+          ],
+          "sourceIndex": 1,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            896,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            65,
+            70,
+            286,
+            363
+          ],
+          "sourceIndex": 2,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            1344,
+            0,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            23,
+            62,
+            377,
+            347
+          ],
+          "sourceIndex": 3,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            0,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            15,
+            73,
+            356,
+            359
+          ],
+          "sourceIndex": 4,
+          "durationMs": 85,
+          "events": [
+            "step"
+          ]
+        },
+        {
+          "cell": [
+            448,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            31,
+            81,
+            321,
+            350
+          ],
+          "sourceIndex": 5,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            896,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            76,
+            70,
+            275,
+            363
+          ],
+          "sourceIndex": 6,
+          "durationMs": 85
+        },
+        {
+          "cell": [
+            1344,
+            448,
+            448,
+            448
+          ],
+          "anchor": [
+            224,
+            430
+          ],
+          "opaqueBounds": [
+            29,
+            62,
+            375,
+            347
+          ],
+          "sourceIndex": 7,
+          "durationMs": 85
+        }
+      ]
+    }
+  }
+}

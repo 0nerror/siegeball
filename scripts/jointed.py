@@ -1,6 +1,6 @@
 """Shared tools for baking jointed characters into ordinary run sheets. See docs/JOINTED-ANIMATION.md.
 
-Used by bake-jointed.py (Redhorn) and bake-graveyard.py. Everything is composed at twice the final size with
+Used by bake-jointed.py (Redhorn), bake-graveyard.py and bake-roster.py (the other four). Everything is composed at twice the final size with
 premultiplied colour, then averaged down once.
 """
 import json, math
@@ -61,14 +61,18 @@ def finish(cv, tone, contrast=1):
     to = lambda a: Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8), 'RGBA')
     return to(small), to(im)
 
-def bake(frame, out_dir, team, cell, anchor, ppu, ms, status, script):
-    """Bake eight frames and write the sheet and its atlas.json in the format the game already loads."""
-    out_dir.mkdir(parents=True, exist_ok=True); out = Image.new('RGBA', (cell[0] * 4, cell[1] * 2)); frames = []
-    with Pool(min(4, cpu_count())) as pool: baked = pool.map(frame, range(8))
-    for f, (small, _) in enumerate(baked):
-        at = ((f % 4) * cell[0], (f // 4) * cell[1]); out.paste(small, at)
-        ys, xs = np.where(np.asarray(small)[..., 3] > 24)
-        frames.append({'cell': [*at, *cell], 'anchor': list(anchor), 'opaqueBounds': [int(xs.min()), int(ys.min()), int(np.ptp(xs)) + 1, int(np.ptp(ys)) + 1], 'sourceIndex': f, 'durationMs': ms, **({'events': ['step']} if f % 4 == 0 else {})})
-    out.save(out_dir / 'run-e-jointed.webp', quality=92, alpha_quality=100, method=6)
+def bake(frame, out_dir, team, cell, anchor, ppu, ms, status, script, sides=None):
+    """Bake eight frames a side and write the sheets and their atlas.json in the format the game already loads.
+    `sides` maps a direction to its own frame function, for costumes that cannot be mirrored."""
+    out_dir.mkdir(parents=True, exist_ok=True); clips = {}
+    for side, pose in (sides or {'E': frame}).items():
+        out = Image.new('RGBA', (cell[0] * 4, cell[1] * 2)); frames = []; file = f'run-{side.lower()}-jointed.webp'
+        with Pool(min(4, cpu_count())) as pool: baked = pool.map(pose, range(8))
+        for f, (small, _) in enumerate(baked):
+            at = ((f % 4) * cell[0], (f // 4) * cell[1]); out.paste(small, at)
+            ys, xs = np.where(np.asarray(small)[..., 3] > 24)
+            frames.append({'cell': [*at, *cell], 'anchor': list(anchor), 'opaqueBounds': [int(xs.min()), int(ys.min()), int(np.ptp(xs)) + 1, int(np.ptp(ys)) + 1], 'sourceIndex': f, 'durationMs': ms, **({'events': ['step']} if f % 4 == 0 else {})})
+        out.save(out_dir / file, quality=92, alpha_quality=100, method=6)
+        clips[side] = {'file': file, 'imageSize': list(out.size), 'grid': [4, 2], 'loop': True, 'frames': frames}
     (out_dir / 'atlas.json').write_text(json.dumps({'version': 1, 'status': status, 'kind': 'baked-jointed-run', 'team': team, 'pixelsPerUnit': ppu, 'defaultFrameDurationMs': ms, 'source': f'animation-parts/{team}, baked by scripts/{script}',
-        'clips': {'E': {'file': 'run-e-jointed.webp', 'imageSize': list(out.size), 'grid': [4, 2], 'loop': True, 'frames': frames}}}, indent=2) + '\n')
+        'clips': clips}, indent=2) + '\n')
