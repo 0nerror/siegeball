@@ -1,1 +1,118 @@
-{ "clips": {} }
+{
+  "clips": {
+    "stone.drop": {
+      "bus": "sfx",
+      "gain": 0.82,
+      "files": [
+        "stone-drop.ogg"
+      ]
+    },
+    "stone.catch": {
+      "bus": "sfx",
+      "gain": 0.7,
+      "files": [
+        "stone-catch.ogg"
+      ]
+    },
+    "stone.bounce": {
+      "bus": "sfx",
+      "gain": 0.72,
+      "files": [
+        "stone-bounce.ogg"
+      ]
+    },
+    "stone.wall": {
+      "bus": "sfx",
+      "gain": 0.86,
+      "files": [
+        "stone-wall.ogg"
+      ]
+    },
+    "throw.pass": {
+      "bus": "sfx",
+      "gain": 0.72,
+      "files": [
+        "throw-pass.ogg"
+      ]
+    },
+    "throw.lob": {
+      "bus": "sfx",
+      "gain": 0.77,
+      "files": [
+        "throw-lob.ogg"
+      ]
+    },
+    "throw.shot": {
+      "bus": "sfx",
+      "gain": 0.9,
+      "files": [
+        "throw-shot.ogg"
+      ]
+    },
+    "swoosh": {
+      "bus": "sfx",
+      "gain": 0.64,
+      "files": [
+        "swoosh.ogg"
+      ]
+    },
+    "hit.small": {
+      "bus": "sfx",
+      "gain": 0.8,
+      "files": [
+        "hit-small.ogg"
+      ]
+    },
+    "hit.big": {
+      "bus": "sfx",
+      "gain": 1.0,
+      "files": [
+        "hit-big.ogg"
+      ]
+    },
+    "hit.knockout": {
+      "bus": "sfx",
+      "gain": 1.0,
+      "files": [
+        "hit-knockout.ogg"
+      ]
+    },
+    "hit.save": {
+      "bus": "sfx",
+      "gain": 0.85,
+      "files": [
+        "hit-save.ogg"
+      ]
+    },
+    "crowd.bed": {
+      "bus": "crowd",
+      "gain": 0.85,
+      "loop": true,
+      "files": [
+        "crowd-bed.ogg"
+      ]
+    },
+    "crowd.cheer": {
+      "bus": "crowd",
+      "gain": 0.85,
+      "files": [
+        "crowd-cheer.ogg",
+        "crowd-cheer-2.ogg"
+      ]
+    },
+    "crowd.ooh": {
+      "bus": "crowd",
+      "gain": 0.85,
+      "files": [
+        "crowd-ooh.ogg"
+      ]
+    },
+    "crowd.roar": {
+      "bus": "crowd",
+      "gain": 0.85,
+      "files": [
+        "crowd-roar.ogg"
+      ]
+    }
+  }
+}

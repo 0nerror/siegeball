@@ -1,6 +1,6 @@
 # Audio: what the game needs
 
-The game ships **silent**. No recordings exist in this repository, and the brief rules out synthesised music and borrowed recordings, so none were invented. The mixer, event hooks, volume sliders, mute, browser unlock and commentary timing are all built and waiting for files. Subtitles carry the commentary meanwhile.
+The repository now includes 17 original generated Ogg recordings for 16 mixer keys (physical effects and crowd), mapped in `public/assets/audio/manifest.json`. Physical impacts, throws and crowd responses are covered; clang, magical abilities, horns, clock, voice and music are still missing. No third-party recordings or synthesized music were added. The sound pack has not yet been tested in the deployed game; verify audio readiness and crowd playback after a real user gesture. Subtitles carry the commentary meanwhile.
 
 ## Adding a recording
 

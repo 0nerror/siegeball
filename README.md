@@ -77,7 +77,7 @@ The game is published at **https://0nerror.github.io/siegeball/**. To put a new 
 
 ## Known gaps
 
-- **No sound.** No recordings exist yet, so the game is silent. The mixer is ready and [docs/AUDIO.md](docs/AUDIO.md) lists every clip.
+- **Audio starter pack.** Original throws, impacts and crowd recordings are now in `public/assets/audio`; the deployed build still needs to be rebuilt and tested. Horns, spell, hazard, clock and voice/music cues are not yet included; see [docs/AUDIO.md](docs/AUDIO.md).
 - **No touch controls.** Phones and tablets need a gamepad.
 - The atlases contain two or three running poses per direction and no dedicated catch, fall or celebration drawings. The game fills those in with squash, tilt and rotation.
 - No licence has been chosen for the code or artwork. That is the owner's decision.
