@@ -1,0 +1,13 @@
+# Siegeball reaction and missing-action art pack
+
+Asset-only handoff for [REACTIONS-BRIEF.md](REACTIONS-BRIEF.md). Branch: `assets/reactions`, created from main at `6186f71a21ee091cf264d489ce7f5d57a63b4ba7`. Each delivered sheet is a separate commit with its team's additive atlas data and this handoff. All six size guides, original idle poses and checked-in throw/tackle references are the costume/scale sources; no game code or pre-existing files changed.
+
+These are separately drawn complete-character frames, not jointed parts or rotated idle art. WebP alpha, exact brief grid/cell dimensions, fixed anchor, measured cell-local alpha bounds, clip names and timing per brief. Each finished sheet is checked individually; static registration and authored preview are not a replacement for Claude's in-game motion testing.
+
+## Stage 1 — hit, fall, knockout, get up
+
+
+### Ironjaw — east hits (complete)
+- `public/assets/illustrated/animation-reactions/ironjaw/hits-e.webp`: 2048 × 1792, 16 separately drawn right-facing poses, 512 × 448 cells, anchor (256,435). Rows: stagger (150 ms), fall (80 ms), knockout (220 ms loop), get up (150 ms). Atlas entries `stagger:E`, `fall:E`, `knockout:E`, `getup:E`.
+- Checklist: exact grid, alpha and empty margins; every frame measured and grounded to anchor; gray and white background inspection; reference size/costume inspection; four rows rendered and inspected as timed playback; fall endpoint exactly matches knockout start; near armored shoulder, far bare shoulder; lying head left and boots right. The final rise returns to a standing silhouette.
+- Uncertainty: hand lift during knockout changes the lowest point, so the grounded torso rises/settles slightly in that loop. Hand/boot sizes vary slightly with foreshortening between drawings; check in-game at actual sprite scale. No in-game test or code changes performed.
