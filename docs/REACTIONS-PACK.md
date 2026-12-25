@@ -16,3 +16,11 @@ These are separately drawn complete-character frames, not jointed parts or rotat
 - `public/assets/illustrated/animation-reactions/ironjaw/hits-w.webp`: 2048 × 1792, 16 separately drawn left-facing poses, 512 × 448 cells, anchor (256,435). Rows: stagger (150 ms), fall (80 ms), knockout (220 ms loop), get up (150 ms). Atlas entries `stagger:W`, `fall:W`, `knockout:W`, `getup:W`.
 - Checklist: exact grid, alpha and empty margins; every frame measured and grounded to anchor; gray and white background inspection; reference size/costume inspection; all four rows rendered and checked in timed playback; fall endpoint exactly matches knockout start; near bare shoulder and far armored shoulder, not a mirror of east; lying head right and boots left. Final rise returns to standing silhouette.
 - Uncertainty: small torso repositioning during the knocked-out hand lift and slight variation in hand/boot sizes; verify at actual sprite scale. No in-game test or code changes performed.
+
+### Stonewall — east hits (complete)
+- `public/assets/illustrated/animation-reactions/stonewall/hits-e.webp`: 1792 × 1280, 16 frame slots with individually drawn poses, 448 × 320 cells, anchor (224,307). Rows: stagger (150 ms), fall (80 ms), knockout (220 ms loop), get up (150 ms). Atlas entries `stagger:E`, `fall:E`, `knockout:E`, `getup:E`.
+- Checklist: exact grid and alpha bounds; final standing height 282 px, head/boots kept consistent across the poses; every frame grounded against (224,307), hips centered; right-facing character falls head-left and boots-right; crossed arms, rigid back and boots pointing upward for knockout; matched fall endpoint and KO start; inspected alpha on gray and white backgrounds and cleaned knockout edge halo; rendered all four rows and watched timed playback. No existing assets or game code changed.
+- Uncertainty: knockout loop has deliberately very small movement; the elbow-propped rise shifts feet and shoulders slightly as the hips stay planted. Some subtle head/boot proportion variation may remain; review at actual gameplay scale. No in-game test performed.
+
+### Stage 1 continuation
+Next sheet: Silverwind `hits-e.webp`, then Scrapheap east and west, Redhorn east, Graveyard east. Stages 2–6 not started.
