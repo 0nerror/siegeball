@@ -445,6 +445,19 @@ export class GameView {
     return { x: (p.x * 0.5 + 0.5) * w, y: (-p.y * 0.5 + 0.5) * h, visible: Math.abs(p.x) < 0.98 && Math.abs(p.y) < 0.98 };
   }
 
+  projectPoint(x: number, y: number, z: number, w: number, h: number) {
+    const p = new THREE.Vector3(x, y, z).project(this.camera);
+    return { x: (p.x * 0.5 + 0.5) * w, y: (-p.y * 0.5 + 0.5) * h, visible: Math.abs(p.x) < 0.98 && Math.abs(p.y) < 0.98 };
+  }
+
+  /** Where a screen position (normalised -1..1) meets the pitch, for mouse aiming. */
+  groundPoint(nx: number, ny: number): { x: number; z: number } | null {
+    const o = this.camera.position, d = new THREE.Vector3(nx, ny, 0.5).unproject(this.camera).sub(o);
+    if (d.y >= -1e-4) return null;
+    const t = -o.y / d.y;
+    return { x: o.x + d.x * t, z: o.z + d.z * t };
+  }
+
   dispose() {
     this.disposed = true;
     for (const v of this.athletes) v.dispose();
