@@ -1,6 +1,6 @@
 /** Application shell: screen routing, the frame loop, and the life of a match from loading to results. */
 import * as THREE from 'three';
-import { Commentary } from './audio/commentary';
+import { Commentary } from './game/commentary';
 import { Mixer } from './audio/mixer';
 import { ARENAS, type ArenaId } from './data/arenas';
 import { stoneById } from './data/cosmetics';
@@ -67,14 +67,16 @@ export class App {
     this.input = new Input(this.settings.keys);
     this.mixer = new Mixer(() => this.settings);
     this.talk = new Commentary(this.settings.commentary);
-    this.talk.playClip = (c, i, b) => this.mixer.voice(c, i, b);
     this.talk.onSpeak = (s) => this.hud?.say(s);
+    this.talk.onQuip = (who, text, shout) => { if (this.settings.banter) this.hud?.quip(who, text, shout); };
     this.input.onGamepadLost = (i) => this.gamepadLost(i);
     window.addEventListener('resize', () => this.resize());
     window.addEventListener('blur', () => this.autoPause());
     document.addEventListener('visibilitychange', () => { if (document.hidden) this.autoPause(); this.mixer.suspend(document.hidden); });
-    // Browsers unlock audio only inside a real gesture.
-    for (const ev of ['pointerdown', 'keydown']) window.addEventListener(ev, () => void this.mixer.unlock());
+    // Browsers unlock audio only inside a real gesture, so this runs straight from the event. Capture phase:
+    // nothing that handles the key first can swallow it.
+    for (const ev of ['pointerdown', 'pointerup', 'touchend', 'keydown', 'click']) window.addEventListener(ev, () => { if (!this.mixer.running || !this.mixer.ready) this.mixer.unlock(); }, true);
+    void this.mixer.preload();
     window.addEventListener('keydown', (e) => this.key(e));
     window.addEventListener('pointermove', () => document.body.classList.remove('nav-keys'));
     this.canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.quit(); this.show(errorScreen(this, 'The graphics card took a knock.', 'The browser lost its 3D context. Reloading the page usually fixes it.')); });
@@ -169,7 +171,7 @@ export class App {
       this.view = view;
       this.renderer.compile(view.scene, view.camera);
       this.session = new Session(match, view, { pads: () => this.pads(), onEvent: (e) => this.onEvent(e), onFrame: (dt) => this.onFrame(dt) });
-      this.hud = new Hud(match, view, this.input, spec.devices, s);
+      this.hud = new Hud(match, view, this.input, spec.devices);
       if (spec.mode === 'tutorial') {
         this.tutorial = new Tutorial(match, STEPS);
         this.tutorial.onAdvance = (done) => { this.hud?.flash(done ? 'Training complete' : 'Nicely done', '', 1.6); if (done) { this.store.data.tutorialDone = true; this.store.save(); } };
@@ -178,10 +180,11 @@ export class App {
       if (practice) this.hud.el.append(h('div', { class: 'practice-keys' },
         h('span', null, h('kbd', null, '1'), 'Give me the stone'), h('span', null, h('kbd', null, '2'), 'Fill momentum'),
         spec.mode === 'tutorial' ? h('span', null, h('kbd', null, '3'), 'Skip lesson') : null));
+      this.talk.newMatch();
       this.resultsIn = -1; this.scale = 1; this.frames = this.slowFrames = 0;
       this.play();
       this.resize();
-      this.mixer.play('crowd.bed');
+      this.mixer.loop('crowd.bed', 0.8);
     } catch (err) {
       if (token !== this.token) return;
       console.error(err);
@@ -195,12 +198,13 @@ export class App {
     this.screens = []; this.mount();
     (document.activeElement as HTMLElement | null)?.blur();
     this.input.reset();
-    if (this.session) this.session.paused = false;
+    if (this.session) { this.session.paused = false; this.mixer.hold(false); }
   }
 
   pause(note?: string) {
     if (!this.session || this.session.paused || this.resultsIn >= 0 || this.session.match.phase === 'finished') return;
     this.session.paused = true;
+    this.mixer.hold(true);
     this.show(pauseScreen(this, note));
   }
   private autoPause() { if (this.session && !this.top) this.pause('Paused because the window lost focus.'); }
@@ -220,6 +224,7 @@ export class App {
     this.view = null; this.session = null; this.hud = null; this.tutorial = null;
     this.talk.clear();
     this.mixer.stop('crowd.bed');
+    this.mixer.hold(false);
     this.renderer.clear();
   }
 
@@ -242,7 +247,7 @@ export class App {
 
   private onEvent(e: SimEvent) {
     const m = this.session!.match;
-    this.mixer.onEvent(e);
+    this.mixer.onEvent(e, m, this.pan);
     this.hud?.onEvent(e);
     this.tutorial?.event(e);
     this.talk.react(e, m);
@@ -253,6 +258,7 @@ export class App {
       this.resultsIn = 3.4;
     }
   }
+  private pan = (x: number, z: number) => { const p = this.view?.projectPoint(x, 1, z, 2, 1); return p ? (p.x - 1) * 0.7 : 0; };
   private extra: HTMLElement | null = null;
   private bookResult(m: Match) {
     const r = this.store.data.records, spec = this.spec!;
@@ -270,10 +276,21 @@ export class App {
     this.hud?.update(dt);
     this.tutorial?.update(dt);
     this.talk.update(dt);
+    this.heat(dt);
     if (this.resultsIn > 0 && (this.resultsIn -= dt) <= 0) {
       this.resultsIn = 0;
       this.show(resultsScreen(this, this.session!.match, this.spec!, this.extra));
     }
+  }
+
+  private heatT = 0;
+  /** Tell the crowd recording how exciting things look. */
+  private heat(dt: number) {
+    const m = this.session?.match;
+    if (!m || (this.heatT += dt) < 0.4) return;
+    this.heatT = 0;
+    const near = Math.max(0, (Math.abs(m.ball.pos.z) - 6) / 15), late = !m.cfg.practice && (m.period === 3 || (m.period === 2 && m.clock < 30)) ? 0.3 : 0;
+    this.mixer.mood(m.phase === 'halftime' ? 0 : Math.min(1, near * 0.45 + late + (m.forts.some((f) => f.open) ? 0.5 : 0) + (m.phase === 'goal' ? 0.6 : 0)));
   }
 
   // ---- loop ---------------------------------------------------------------
@@ -314,6 +331,6 @@ export class App {
     if (this.session?.paused && this.view) this.renderer.render(this.view.scene, this.view.camera);
   }
   /** For automated tests and debugging only. */
-  get debug() { return { match: this.session?.match ?? null, session: this.session, view: this.view, tutorial: this.tutorial, scale: this.scale }; }
+  get debug() { return { match: this.session?.match ?? null, session: this.session, view: this.view, tutorial: this.tutorial, scale: this.scale, mixer: this.mixer, talk: this.talk }; }
 }
 export const sideName = (m: Match, s: Side) => m.cfg.teams[s].name;

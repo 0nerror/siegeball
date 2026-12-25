@@ -18,10 +18,10 @@ export function settingsScreen(app: App): Screen {
 
   const pages: Record<Tab, () => (HTMLElement | null)[]> = {
     Sound: () => [
-      app.mixer.clipCount ? null : h('p', { class: 'warn' }, 'No sound recordings have been added to this build yet, so the match is silent. These levels are saved and will apply when recordings arrive.'),
+      app.mixer.clipCount !== 0 ? null : h('p', { class: 'warn' }, 'The sound recordings could not be loaded. Check your connection, then press any key to try again.'),
       onOff('Mute everything', get('muted'), set('muted')),
-      slider('Master', get('master'), set('master')), slider('Impacts and stone', get('sfx'), set('sfx')), slider('Crowd', get('crowd'), set('crowd')), slider('Commentators', get('voice'), set('voice')), slider('Music', get('music'), set('music')),
-      onOff('Commentary', get('commentary'), set('commentary'), 'Pip and Brann talk over the match'), onOff('Subtitles', get('subtitles'), set('subtitles')),
+      slider('Master', get('master'), set('master')), slider('Impacts and stone', get('sfx'), set('sfx')), slider('Crowd', get('crowd'), set('crowd')),
+      onOff('Commentary', get('commentary'), set('commentary'), 'Speech bubbles from Pip and Brann'), onOff('Athlete banter', get('banter'), set('banter'), 'Short bubbles over players at special moments'),
     ],
     Video: () => [
       choice('Graphics', [{ v: 'high' as const, label: 'High' }, { v: 'low' as const, label: 'Low' }], get('quality'), set('quality'), app.inMatch ? 'Crowd and particles change next match' : 'Low suits older laptops'),

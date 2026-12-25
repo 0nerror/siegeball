@@ -22,6 +22,73 @@ const frames = (p, n = 3) => p.evaluate((k) => new Promise((done) => { let i = 0
 const padTap = async (p, b, axes = [0, 0]) => { await p.evaluate(([x, a]) => __pad(0, a, x), [b, axes]); await frames(p); await p.evaluate(() => __pad(0)); await frames(p); };
 
 export const scenarios = {
+  /** Break wards, open the gate and breach it with a real key press, in the rendered game. */
+  async siege({ page: p, url, shot, log }) {
+    await open(p, url); await press(p, 'Enter'); await p.waitForSelector('.picker');
+    await press(p, 'Enter'); await frames(p); await press(p, 'ArrowRight', 'Enter'); await p.waitForSelector('.setup');
+    assert.equal(await p.getByRole('radio', { name: /^Siege/ }).getAttribute('aria-checked'), 'true');
+    await p.getByRole('button', { name: 'Kick off' }).click(); await inMatch(p);
+    await fast(p, 6, 'm.phase==="play"');
+    assert.equal(await p.locator('.wards i').count(), 6);
+    // Clear the pitch of everyone but one thrower at the edge of the ring, so the test is about the rules and not luck.
+    await p.evaluate(() => { const m = siegeball.debug.match; for (const a of m.athletes) if (a.id !== 4) m.out.add(a.id); m.controlled[0] = 4; });
+    const line = (x) => p.evaluate((x) => { const m = siegeball.debug.match, a = m.athletes[4]; a.state = 'move'; a.pos.x = x; a.pos.z = -8.5; a.vx = a.vz = 0; a.noCatchUntil = 0; m.controlled[0] = 4; m.gift(4); }, x);
+    const hurl = async (steer) => {
+      if (steer) await p.keyboard.down(steer);
+      await p.keyboard.down('KeyJ');
+      await p.waitForFunction(() => siegeball.debug.match.athletes[4].charge > 0.5, null, { timeout: 15000 });
+      await p.keyboard.up('KeyJ'); if (steer) await p.keyboard.up(steer);
+      await p.waitForFunction(() => siegeball.debug.match.ball.holder < 0, null, { timeout: 15000 });
+    };
+    const fort = () => p.evaluate(() => { const f = siegeball.debug.match.forts[1]; return { standing: f.standing, open: f.open, left: f.left }; });
+    for (const [want, x, key] of [[2, 6, 'KeyS'], [1, -6, 'KeyW']]) {
+      for (let k = 0; k < 6 && (await fort()).standing > want; k++) { await line(x); await hurl(key); await fast(p, 1.2, `m.forts[1].standing<=${want}`); }
+      assert.equal((await fort()).standing, want);
+      await frames(p, 4); await shot(`ward-${want}`);
+    }
+    assert.ok((await fort()).open, 'gate opened after two wards');
+    await p.waitForSelector('.countdown:not([hidden])'); assert.ok(await p.locator('.booth').isVisible());
+    await shot('gate');
+    for (let k = 0; k < 8 && (await state(p)).score[0] === 0; k++) { await p.evaluate(() => { const f = siegeball.debug.match.forts[1]; if (!f.open) f.jam(); }); await line(0); await hurl(); await fast(p, 1.5, 'm.score[0]>0'); }
+    assert.equal((await state(p)).score[0], 1, 'breach is one point'); await frames(p, 6); await shot('breach');
+    await fast(p, 6, 'm.phase==="play"');
+    assert.equal((await fort()).standing, 3, 'fortress rebuilt');
+    log('two wards, one gate, one breach, all thrown with the keyboard');
+  },
+
+  /** Sound starts from a real key press, is audible, and never outlives the match. */
+  async sound({ page: p, url, log }) {
+    await open(p, url);
+    const mix = (f) => p.evaluate(`(() => { const x = siegeball.debug.mixer; return ${f}; })()`);
+    const loud = () => p.evaluate(async () => { const x = siegeball.debug.mixer; x.level(); let top = 0; for (let i = 0; i < 24; i++) { await new Promise((r) => setTimeout(r, 25)); top = Math.max(top, x.level()); } return top; });
+    assert.equal(await mix('x.running'), false, 'silent until the player does something');
+    await press(p, 'Enter'); await p.waitForFunction(() => siegeball.debug.mixer.running && siegeball.debug.mixer.clipCount > 0, null, { timeout: 15000 });
+    assert.equal(await mix('x.clipCount'), 16); assert.equal(await mix('x.activeLoops'), 0);
+    // Start straight away with the loop requested before anything else.
+    await p.waitForSelector('.picker'); await press(p, 'Enter'); await frames(p); await press(p, 'ArrowRight', 'Enter');
+    await p.getByRole('button', { name: 'Kick off' }).click(); await inMatch(p);
+    await p.waitForFunction(() => siegeball.debug.mixer.activeLoops === 1, null, { timeout: 10000 });
+    await p.waitForTimeout(1000);
+    const bed = await loud(); assert.ok(bed > 0.002, `crowd audible (${bed.toFixed(4)})`);
+    await fast(p, 6, 'm.phase==="play"');
+    // The heaviest tackle in the game against a quiet moment.
+    await p.evaluate(() => { const { match: m, session: s } = siegeball.debug; s.hooks.onEvent({ type: 'hit', who: 1, target: 6, big: true, dislodged: true }); s.hooks.onEvent({ type: 'knockout', who: 1, target: 6 }); void m; });
+    const hit = await loud(); assert.ok(hit > bed * 1.8, `big hit (${hit.toFixed(3)}) stands out from the crowd (${bed.toFixed(3)})`);
+    await press(p, 'Escape'); await p.waitForSelector('.pause'); await p.waitForTimeout(700);
+    const paused = await loud(); assert.ok(paused < 0.0005, `paused is quiet (${paused})`);
+    await menu(p, 'Settings'); await p.getByRole('tab', { name: 'Sound' }).click();
+    await p.getByRole('radiogroup', { name: /Mute/ }).getByRole('radio', { name: 'On' }).click();
+    await press(p, 'Escape', 'Escape'); await p.waitForFunction(() => !siegeball.debug.session.paused); await p.waitForTimeout(500);
+    const muted = await loud(); assert.ok(muted < 0.0005, `muted is silent (${muted})`);
+    await p.evaluate(() => { siegeball.settings.muted = false; siegeball.settings.crowd = 0.1; siegeball.applySettings(); }); await p.waitForTimeout(400);
+    assert.equal(await mix('x.activeLoops'), 1, 'still exactly one crowd');
+    await p.evaluate(() => siegeball.rematch()); await p.waitForFunction(() => siegeball.debug.match?.now < 3, null, { timeout: 45000 }); await p.waitForTimeout(700);
+    assert.equal(await mix('x.activeLoops'), 1, 'one crowd after a rematch');
+    await p.evaluate(() => siegeball.title()); await p.waitForTimeout(900);
+    const left = await loud(); assert.ok(left < 0.0005 && await mix('x.activeLoops') === 0, `nothing plays on the title screen (${left})`);
+    log(`crowd ${bed.toFixed(3)}, big hit ${hit.toFixed(3)}, paused ${paused.toFixed(4)}, muted ${muted.toFixed(4)}`);
+  },
+
   /** Keyboard only, from the title to a result and into a rematch. */
   async exhibition({ page: p, url, shot, log }) {
     await open(p, url); await shot('1-title');

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Commentary } from '../src/audio/commentary';
+import { Commentary } from '../src/game/commentary';
 import { LINES, type Cue } from '../src/data/commentary';
 import { DEFAULT_KEYS, deadzone, rebind } from '../src/input/input';
 import { TEAMS } from '../src/data/teams';

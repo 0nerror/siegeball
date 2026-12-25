@@ -46,6 +46,8 @@ export class Arena {
   readonly flames: Flame[] = [];
   private spinners: { o: THREE.Object3D; rate: number }[] = [];
   private portals: THREE.ShaderMaterial[] = [];
+  /** 0 is the gate at -z. */
+  readonly portalMeshes: THREE.Mesh[] = [];
   private animated: { value: number }[] = [];
   private disposables: { dispose(): void }[] = [];
   private portalFlash: [number, number] = [0, 0];
@@ -287,6 +289,7 @@ export class Arena {
       const portal = new THREE.Mesh(new THREE.PlaneGeometry(7.1, 2.42), mat);
       portal.position.set(0, 2.01, z);
       portal.renderOrder = 6;
+      this.portalMeshes[e < 0 ? 0 : 1] = portal;
       this.group.add(portal);
 
       // Chain net behind the opening.

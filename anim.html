@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Animation viewer</title><style>
+body{margin:0;background:#241a1c;color:#f4e9d2;font:15px/1.35 system-ui}header{display:flex;flex-wrap:wrap;gap:14px;padding:10px 14px;background:#3a2226;align-items:center}
+main{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px}figure{margin:0;background:#6f8f58;position:relative}canvas{width:100%;display:block}figcaption{position:absolute;left:8px;top:6px;color:#fff;text-shadow:0 1px 3px #000}
+input[type=range]{width:120px;vertical-align:middle}button,select{font:inherit}</style></head><body>
+<header><b>Animation viewer</b>
+<label>Team <select id="team"></select></label><label>Action <select id="act"></select></label>
+<label>Running speed <input id="sp" type="range" min="1" max="12" step=".25"> <output></output></label>
+<label>Slow motion <input id="slow" type="range" min=".05" max="1" step=".05"> <output></output></label>
+<label><input id="old" type="checkbox"> Original key poses</label><label><input id="all" type="checkbox"> Every drawn frame</label><label><input id="turn" type="checkbox"> Keep turning</label>
+<button id="pause">Pause</button><button id="step">Next frame</button></header><main></main>
+<script type="module">
+import { DIRS, Animator, clipMs } from '/src/render/anim.ts';
+import { loadTeamSprites, releaseTeamSprites, packOptions } from '/src/render/atlas.ts';
+import { TEAM_IDS } from '/src/data/teams.ts';
+const $ = (s) => document.querySelector(s), q = new URLSearchParams(location.search);
+const ACTIONS = ['run', 'idle', 'sprint', 'carry', 'pass', 'windup', 'throw', 'catch', 'leap', 'dodge', 'tackle', 'stagger', 'fall', 'knockout', 'getup', 'celebrate', 'special'];
+TEAM_IDS.forEach((t) => $('#team').add(new Option(t))); ACTIONS.forEach((t) => $('#act').add(new Option(t)));
+$('#team').value = q.get('team') ?? 'ironjaw'; $('#sp').value = q.get('speed') ?? 6.5; $('#slow').value = q.get('slow') ?? 1; $('#old').checked = q.has('old'); $('#turn').checked = q.has('turn'); $('#all').checked = q.has('all');
+const PPU = 110, W = 448, H = 430, H0 = 400;
+const cells = DIRS.map((d) => { const f = document.createElement('figure'), c = document.createElement('canvas'), cap = document.createElement('figcaption'); c.width = W; c.height = H; f.append(c, cap); $('main').append(f); return { d, g: c.getContext('2d'), cap, a: new Animator(), x: 0, steps: 0 }; });
+for (const c of cells) c.a.onEvent = (n) => { if (n === 'step') c.steps++; };
+let S = null, paused = q.has('paused'), t0 = performance.now(), T = 0;
+const load = async () => { S = null; releaseTeamSprites([]); packOptions.off = $('#old').checked; packOptions.everyFrame = $('#all').checked; S = await loadTeamSprites($('#team').value); };
+$('#team').onchange = $('#old').onchange = $('#all').onchange = load; await load();
+const VEC = { S: [0, 1], SE: [.7, .7], E: [1, 0], NE: [.7, -.7], N: [0, -1], NW: [-.7, -.7], W: [-1, 0], SW: [-.7, .7] };
+function tick(dt) {
+  T += dt;
+  const act = $('#act').value, v = +$('#sp').value;
+  document.querySelectorAll('output')[0].value = v; document.querySelectorAll('output')[1].value = $('#slow').value;
+  cells.forEach((c, i) => {
+    if (!S) return;
+    const d = $('#turn').checked ? DIRS[(i + Math.floor(T / .8)) % 8] : c.d, left = d.includes('W') ? -1 : 1;
+    const run = ['run', 'sprint', 'carry'].includes(act);
+    const r = S.anims.resolve(act, d, undefined, left);
+    const f = run && r.clip.stride ? c.a.travel(r, v * dt, dt) : c.a.tick(r, dt);
+    if (run) c.x += v * dt;
+    const g = c.g; g.clearRect(0, 0, W, H);
+    // Scrolling pitch lines: feet should stick to these while planted.
+    const [vx, vz] = VEC[d]; g.strokeStyle = '#ffffff55'; g.lineWidth = 3;
+    for (let k = -8; k < 9; k++) { const s = (k * .5 - (c.x % .5)) * PPU; g.beginPath(); if (Math.abs(vx) > .1) { const X = W / 2 + s * Math.sign(vx) ; g.moveTo(X - vz * 26, H0 - 14); g.lineTo(X + vz * 26 , H0 + 22); } else { const Y = H0 + s * vz * .54; if (Y < H0 - 70) continue; g.moveTo(60, Y); g.lineTo(W - 60, Y); } g.stroke(); }
+    const F = f.frame, w = F.w * PPU, h = F.h * PPU; g.save(); g.translate(W / 2, H0); if (r.mirror !== f.mirror) g.scale(-1, 1); g.drawImage(F.tex.image, -F.ax * w, -(1 - F.ay) * h, w, h); g.restore();
+    c.cap.textContent = `${d}  frame ${c.a.index + 1}/${r.clip.frames.length}  ${Math.round(clipMs(r.clip))} ms  ${r.clip.authored ? 'drawn' : 'key pose'}`;
+  });
+}
+function loop(t) { const dt = Math.min(.1, (t - t0) / 1000) * +$('#slow').value; t0 = t; if (!paused) tick(dt); requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+$('#pause').onclick = () => { paused = !paused; $('#pause').textContent = paused ? 'Play' : 'Pause'; };
+$('#step').onclick = () => { paused = true; tick(4.4 / 8 / +$('#sp').value); };
+window.viewer = { tick, cells, pause() { paused = true; }, ready: true };
+</script></body></html>
