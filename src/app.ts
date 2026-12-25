@@ -11,7 +11,7 @@ import { STEPS, Tutorial } from './modes/tutorial';
 import { GameView } from './render/view';
 import { openStore } from './save/store';
 import { Match } from './sim/match';
-import type { Difficulty, PadState, SimEvent, Side } from './sim/types';
+import type { Difficulty, PadState, Rules, SimEvent, Side } from './sim/types';
 import { h } from './ui/dom';
 import { Hud } from './ui/hud';
 import { focusFirst, move } from './ui/nav';
@@ -26,6 +26,8 @@ export interface MatchSpec {
   difficulty: Difficulty;
   halfSeconds: number;
   hazards: boolean;
+  rules: Rules;
+  firstTo?: number;
   /** Input device for each side; null is computer controlled. */
   devices: [Device | null, Device | null];
   /** Called once, the moment the result is final. May return extra content for the results screen. */
@@ -155,7 +157,7 @@ export class App {
     try {
       const practice = spec.mode === 'practice' || spec.mode === 'tutorial';
       const match = new Match({
-        teams: spec.teams, humans: [spec.devices[0] !== null, spec.devices[1] !== null], difficulty: spec.difficulty,
+        rules: spec.rules, firstTo: spec.firstTo, teams: spec.teams, humans: [spec.devices[0] !== null, spec.devices[1] !== null], difficulty: spec.difficulty,
         halfSeconds: spec.halfSeconds, hazard: spec.hazards ? ARENAS[spec.arena].hazard.id : null,
         seed: (Math.random() * 2 ** 31) | 0, practice, autoSwitch: s.autoSwitch,
       });

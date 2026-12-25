@@ -33,7 +33,7 @@ export interface TeamDef {
   style: string;
   weakness: string;
   colors: { primary: string; secondary: string; accent: string };
-  special: { id: SpecialId; name: string; blurb: string };
+  special: { id: SpecialId; name: string; blurb: string; siege: string };
   /** Physical feel multipliers. */
   feel: {
     radius: number;
@@ -62,7 +62,7 @@ export const TEAMS: Record<TeamId, TeamDef> = {
     motto: 'We came. We saw. We bit it.',
     style: 'Heavy contact', weakness: 'Slow to recover from a missed tackle',
     colors: { primary: '#7d1f2a', secondary: '#6d8a34', accent: '#f0b13c' },
-    special: { id: 'earthshaker', name: 'Earthshaker', blurb: 'Pound the ground. Anyone standing nearby stops standing.' },
+    special: { id: 'earthshaker', name: 'Earthshaker', blurb: 'Pound the ground. Anyone standing nearby stops standing.', siege: 'Shakes an open gate so hard it sticks: 3 more seconds to throw.' },
     feel: { radius: 0.72, agility: 1, recovery: 1.2, endurance: 1 },
     roster: [
       { name: 'Grubba Doorslam', number: 1, role: 'keeper', ratings: r(5, 7, 8, 8, 6), bio: 'Has never let anything past her, including compliments.' },
@@ -77,7 +77,7 @@ export const TEAMS: Record<TeamId, TeamDef> = {
     motto: 'No.',
     style: 'Defence and blocks', weakness: 'Low top speed',
     colors: { primary: '#22304f', secondary: '#c8923a', accent: '#f4e3c2' },
-    special: { id: 'fortress', name: 'Iron Fortress', blurb: 'Plant your boots. Tackles bounce off you and everyone beside you.' },
+    special: { id: 'fortress', name: 'Iron Fortress', blurb: 'Plant your boots. Tackles bounce off you and everyone beside you.', siege: 'Every standing ward gets a stone shell that eats one hit.' },
     feel: { radius: 0.7, agility: 1.05, recovery: 0.9, endurance: 1.05 },
     roster: [
       { name: 'Hilda Portcullis', number: 1, role: 'keeper', ratings: r(4, 6, 9, 9, 5), bio: 'Legally classified as a wall in three kingdoms.' },
@@ -92,7 +92,7 @@ export const TEAMS: Record<TeamId, TeamDef> = {
     motto: 'You may applaud now.',
     style: 'Passing and evasion', weakness: 'Goes down easily, and theatrically',
     colors: { primary: '#1e5a3c', secondary: '#e9e3cf', accent: '#a9c3c9' },
-    special: { id: 'windstep', name: 'Windstep', blurb: 'Three seconds of pure pace. Tacklers grab nothing but breeze.' },
+    special: { id: 'windstep', name: 'Windstep', blurb: 'Three seconds of pure pace. Tacklers grab nothing but breeze.', siege: 'Break a ward while it lasts and the stone whistles back to your hand.' },
     feel: { radius: 0.55, agility: 1.15, recovery: 1.05, endurance: 1 },
     roster: [
       { name: 'Aelith Neverdive', number: 1, role: 'keeper', ratings: r(7, 4, 5, 9, 7), bio: 'Dives constantly. The name is marketing.' },
@@ -107,7 +107,7 @@ export const TEAMS: Record<TeamId, TeamDef> = {
     motto: 'It was like that when we got here!',
     style: 'Trick play', weakness: 'Feeble without the gadgets',
     colors: { primary: '#5b2a78', secondary: '#a7c22f', accent: '#ffc93c' },
-    special: { id: 'rocket', name: 'Rocket Toss', blurb: 'Strap a rocket to the stone. Needs the stone. Also needs a rocket.' },
+    special: { id: 'rocket', name: 'Rocket Toss', blurb: 'Strap a rocket to the stone. Needs the stone. Also needs a rocket.', siege: 'Hits from anywhere, cracks a shielded ward and flattens its guards.' },
     feel: { radius: 0.5, agility: 1.2, recovery: 0.95, endurance: 1 },
     roster: [
       { name: 'Nib Glueface', number: 1, role: 'keeper', ratings: r(7, 3, 5, 8, 5), bio: 'The glue is a competitive advantage. And permanent.' },
@@ -122,7 +122,7 @@ export const TEAMS: Record<TeamId, TeamDef> = {
     motto: 'Gate? What gate?',
     style: 'Breakthrough attacks', weakness: 'Turns like a loaded barge',
     colors: { primary: '#8f2a1e', secondary: '#efe0bd', accent: '#d08a3a' },
-    special: { id: 'stampede', name: 'Stampede', blurb: 'Lower the horns and go. Miss everybody and you will feel silly.' },
+    special: { id: 'stampede', name: 'Stampede', blurb: 'Lower the horns and go. Miss everybody and you will feel silly.', siege: 'The only way to carry the stone over the ward ring. Throw mid-gallop.' },
     feel: { radius: 0.82, agility: 0.76, recovery: 1, endurance: 0.95 },
     roster: [
       { name: 'Barnaby Gorehoof', number: 1, role: 'keeper', ratings: r(5, 8, 9, 7, 5), bio: 'Guards the gate because he does not fit through it.' },
@@ -137,7 +137,7 @@ export const TEAMS: Record<TeamId, TeamDef> = {
     motto: 'Over our dead bodies. Again.',
     style: 'Endurance', weakness: 'No real burst of speed',
     colors: { primary: '#4a2466', secondary: '#4f9d8b', accent: '#e8dcb5' },
-    special: { id: 'seconddeath', name: 'Second Death', blurb: 'Fallen Royals get straight back up. For a while, so does everyone else you had.' },
+    special: { id: 'seconddeath', name: 'Second Death', blurb: 'Fallen Royals get straight back up. For a while, so does everyone else you had.', siege: 'One broken ward knits itself back together.' },
     feel: { radius: 0.56, agility: 1.05, recovery: 0.95, endurance: 1.6 },
     roster: [
       { name: 'Lord Ossington', number: 1, role: 'keeper', ratings: r(6, 5, 7, 8, 6), bio: 'Two hundred seasons unbeaten. Two hundred seasons buried.' },

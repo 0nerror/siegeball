@@ -1,7 +1,7 @@
 /** Championship: five-round league, top four to semi-finals, then a final. Pure and serialisable. */
 import { ARENAS, ARENA_IDS, type ArenaId } from '../data/arenas';
 import { TEAMS, TEAM_IDS, overall, type TeamId } from '../data/teams';
-import { Rng } from '../sim/math';
+import { clamp, Rng } from '../sim/math';
 import type { Difficulty } from '../sim/types';
 
 export interface Fixture { home: TeamId; away: TeamId; score: [number, number] | null }
@@ -60,10 +60,10 @@ export const venueFor = (f: Fixture): ArenaId => ARENA_IDS.find((a) => ARENAS[a]
 export function simulate(home: TeamId, away: TeamId, rng: Rng): [number, number] {
   const str = (id: TeamId) => TEAMS[id].roster.reduce((n, a) => n + overall(a), 0) / 5;
   const edge = (str(home) - str(away)) * 0.08 + 0.6;
-  const pts = (bias: number) => Math.max(0, Math.round((rng.bell() * 6 + 12 + bias) / 1)) ;
+  // Breaches: usually one to three a side, now and then a rout.
+  const pts = (bias: number) => clamp(Math.round(rng.bell() * 2 + 1.7 + bias * 0.35), 0, 7);
   const s: [number, number] = [pts(edge), pts(-edge)];
-  for (const i of [0, 1] as const) if (s[i] === 1) s[i] = 2; // one point is unscorable
-  if (s[0] === s[1]) s[rng.chance(0.5 + edge * 0.05) ? 0 : 1] += 2;
+  if (s[0] === s[1]) s[rng.chance(0.5 + edge * 0.05) ? 0 : 1]++;
   return s;
 }
 

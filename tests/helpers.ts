@@ -7,7 +7,7 @@ export function makeMatch(over: Partial<Omit<MatchConfig, 'teams'>> & { home?: T
   const { home = 'ironjaw', away = 'stonewall', ...rest } = over;
   return new Match({
     teams: [TEAMS[home], TEAMS[away]], humans: [false, false], difficulty: 'pro',
-    halfSeconds: 180, hazard: null as HazardId | null, seed: 7, ...rest,
+    halfSeconds: 180, hazard: null as HazardId | null, seed: 7, rules: 'classic', ...rest,
   });
 }
 

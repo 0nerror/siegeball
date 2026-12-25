@@ -46,10 +46,10 @@ describe('championship', () => {
     expect(rows.every((r) => r.p === 5 && r.w + r.l === 5 && r.pts === r.w * 3)).toBe(true);
     expect(rows.reduce((n, r) => n + r.f - r.a, 0)).toBe(0);
   });
-  it('gives every fixture a venue and never simulates a draw or a single point', () => {
+  it('gives every fixture a venue and never simulates a draw or a silly score', () => {
     expect(currentRound(newSeason('ironjaw', 'pro', 60, 1)).every((f) => venueFor(f))).toBe(true);
     const rng = new Rng(5);
-    for (let i = 0; i < 500; i++) { const [a, b] = simulate('ironjaw', 'silverwind', rng); expect(a !== b && a !== 1 && b !== 1).toBe(true); }
+    for (let i = 0; i < 500; i++) { const [a, b] = simulate('ironjaw', 'silverwind', rng); expect(a !== b && Math.min(a, b) >= 0 && Math.max(a, b) <= 8).toBe(true); }
   });
 });
 
@@ -93,7 +93,7 @@ describe('career', () => {
 
 describe('tutorial', () => {
   it('can be completed with ordinary controls', () => {
-    const m = new Match({ teams: [TEAMS.ironjaw, TEAMS.stonewall], humans: [true, false], difficulty: 'rookie', halfSeconds: 60, hazard: null, seed: 2, practice: true });
+    const m = new Match({ teams: [TEAMS.ironjaw, TEAMS.stonewall], humans: [true, false], difficulty: 'rookie', halfSeconds: 60, hazard: null, seed: 2, rules: 'siege', practice: true });
     const t = new Tutorial(m);
     const reached: number[] = [];
     let held = 0;
@@ -105,12 +105,11 @@ describe('tutorial', () => {
         case 1: p.x = i % 120 < 60 ? 1 : -1; p.sprint = true; break;
         case 2: p.pass = has && k < 4; break;
         case 3: p.pass = has && k < 30; break;
-        case 4: p.shoot = has && k < 25; break;
+        case 4: case 6: case 7: p.x = has && me.pos.z > -11 ? 1 : 0; p.shoot = has && me.pos.z <= -10.5 && !(me.charge > 0.8); break;
         case 5: held = me.state === 'charge' ? held + 1 : 0; p.shoot = has && !(me.charge > 0.8); break;
-        case 6: p.x = has && me.pos.z > -14 ? 1 : 0; p.y = has ? -Math.sign(me.pos.x) * 0.4 : 0; p.shoot = has && me.pos.z <= -13 && !(me.charge > 0.8); break;
-        case 7: p.x = 1; p.tackle = has && k < 3; break;
-        case 8: { const dx = foe.pos.x - me.pos.x, dz = foe.pos.z - me.pos.z, d = Math.hypot(dx, dz); p.y = dx / d; p.x = -dz / d; p.tackle = !has && d < 2.6 && k % 25 < 3; break; }
-        case 9: p.special = k < 3; break;
+        case 8: p.x = 1; p.tackle = has && k < 3; break;
+        case 9: { const dx = foe.pos.x - me.pos.x, dz = foe.pos.z - me.pos.z, d = Math.hypot(dx, dz); p.y = dx / d; p.x = -dz / d; p.tackle = !has && d < 2.6 && k % 25 < 3; break; }
+        case 10: p.special = k < 3; break;
       }
       if (reached.at(-1) !== t.index) reached.push(t.index);
       m.step([p, null]);

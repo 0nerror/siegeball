@@ -89,6 +89,45 @@ export const MOMENTUM = {
   /** Repeated passes inside this window earn progressively less. */
   passWindow: 5,
   stealCooldown: 8,
+  seal: 12,
+  /** Consolation for the side that lost a seal. */
+  sealLost: 7,
+  breach: 18,
 } as const;
 
-export const PHASE = { warmup: 2.2, goal: 3.2, halftime: 6, whistle: 1.6 } as const;
+/** Fortress siege rules. */
+export const SIEGE = {
+  /** Seal positions across the end wall. One keeper can never cover all three. */
+  sealX: [-8.4, 0, 8.4],
+  sealY: 1.95,
+  /** Distance from the end wall to the seal's centre. */
+  sealInset: 1.15,
+  sealRadius: 1.12,
+  sealsToOpen: 2,
+  /** Seconds an opened gate stays up. */
+  window: 9,
+  warn: 3,
+  /** The stone cannot be carried this close to the enemy gate, only thrown. */
+  zone: 9,
+  /** Catch it inside the zone and you have this long to get rid of it. */
+  fuse: 1.25,
+  /** A stampeding minotaur drags the stone in with it for a little longer. */
+  rushFuse: 1.6,
+  holdLimit: 4,
+  holdWarning: 2.5,
+  wallBounce: 0.86,
+  /** A thrown stone slower than this has lost the punch to break a seal. */
+  breakSpeed: 8,
+  shield: 10,
+  /** How much harder it is to save a throw at an open gate. */
+  exposed: 0.24,
+  /** Seconds of sudden death before both gates jam open for good. */
+  jamAfter: 60,
+  quakeBonus: 3,
+  /** How quickly each signature move charges. The side with the frailest players gets to use its toys most. */
+  charge: { earthshaker: 0.95, fortress: 0.8, windstep: 0.95, rocket: 2.2, stampede: 2, seconddeath: 0.68 },
+  /** Defenders this close are knocked back when their gate blows open. */
+  blast: 7,
+} as const;
+
+export const PHASE = { warmup: 2.2, goal: 3.2, breach: 4.4, halftime: 6, whistle: 1.6 } as const;
