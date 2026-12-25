@@ -1,0 +1,365 @@
+{
+  "schemaVersion": 1,
+  "units": "meters-like",
+  "up": "Y",
+  "athleteForward": "+Z",
+  "pitch": {
+    "width": 30,
+    "length": 42,
+    "goalZ": 21,
+    "openingHalfWidth": 3.55,
+    "openingMinY": 0.8,
+    "openingMaxY": 3.22,
+    "siegeArcRadius": 9
+  },
+  "files": [
+    {
+      "path": "arenas/boneyard.glb",
+      "bytes": 870368,
+      "sha256": "8720f3542ce217163d24453d0e2748db66b5f9515d52d67d34972482f18fca98",
+      "nodes": 321,
+      "meshes": 320,
+      "materials": 7,
+      "animations": 0
+    },
+    {
+      "path": "arenas/great-forge.glb",
+      "bytes": 912324,
+      "sha256": "65d3a440743586634ea6341662d9b9b619f71f8d22f49693393b3c2765d985b3",
+      "nodes": 331,
+      "meshes": 330,
+      "materials": 7,
+      "animations": 0
+    },
+    {
+      "path": "arenas/iron-pit.glb",
+      "bytes": 863464,
+      "sha256": "ce521f0784f282e66651e6dd6a153f80c06e441b443bf0c5699b5d7965cae868",
+      "nodes": 321,
+      "meshes": 320,
+      "materials": 7,
+      "animations": 0
+    },
+    {
+      "path": "arenas/redhorn-coliseum.glb",
+      "bytes": 862776,
+      "sha256": "e4c8cf1138852ec9941f03a7fd998f9dabd839bd55e285034aed89d1376a62d5",
+      "nodes": 321,
+      "meshes": 320,
+      "materials": 7,
+      "animations": 0
+    },
+    {
+      "path": "arenas/scrapheap-bowl.glb",
+      "bytes": 1178348,
+      "sha256": "a311d1557fd84068c35477a1ec1191848fe7f97a93f02a6b73aec0f614e2a8c8",
+      "nodes": 331,
+      "meshes": 330,
+      "materials": 7,
+      "animations": 0
+    },
+    {
+      "path": "arenas/silverbough.glb",
+      "bytes": 929288,
+      "sha256": "80882dbe46bded1560f15db0f46d1239e241deb55d72ad0c5171b0b6972dc37a",
+      "nodes": 341,
+      "meshes": 340,
+      "materials": 7,
+      "animations": 0
+    },
+    {
+      "path": "characters/graveyard-athlete.glb",
+      "bytes": 430388,
+      "sha256": "07dc8d7fce37d04c9170109c5dc31b1743767fcf2e3e6162d091b1bc84c02c42",
+      "nodes": 95,
+      "meshes": 79,
+      "materials": 10,
+      "animations": 0,
+      "pivots": [
+        "AthleteRoot",
+        "Foot_L",
+        "Foot_R",
+        "Forearm_L",
+        "Forearm_R",
+        "Hand_L",
+        "Hand_R",
+        "Head",
+        "Hips",
+        "Shin_L",
+        "Shin_R",
+        "Spine",
+        "Thigh_L",
+        "Thigh_R",
+        "UpperArm_L",
+        "UpperArm_R"
+      ]
+    },
+    {
+      "path": "characters/ironjaw-athlete.glb",
+      "bytes": 396584,
+      "sha256": "34b63f6344b3ccc0d19dca374c30c9204f4e6a7f87031976985f26363b19fd58",
+      "nodes": 89,
+      "meshes": 73,
+      "materials": 9,
+      "animations": 0,
+      "pivots": [
+        "AthleteRoot",
+        "Foot_L",
+        "Foot_R",
+        "Forearm_L",
+        "Forearm_R",
+        "Hand_L",
+        "Hand_R",
+        "Head",
+        "Hips",
+        "Shin_L",
+        "Shin_R",
+        "Spine",
+        "Thigh_L",
+        "Thigh_R",
+        "UpperArm_L",
+        "UpperArm_R"
+      ]
+    },
+    {
+      "path": "characters/redhorn-athlete.glb",
+      "bytes": 427132,
+      "sha256": "3c8b47587d7f3d91c8d6bf95e329bd174cb717d3fe3d6200a65215b65737beaf",
+      "nodes": 90,
+      "meshes": 74,
+      "materials": 9,
+      "animations": 0,
+      "pivots": [
+        "AthleteRoot",
+        "Foot_L",
+        "Foot_R",
+        "Forearm_L",
+        "Forearm_R",
+        "Hand_L",
+        "Hand_R",
+        "Head",
+        "Hips",
+        "Shin_L",
+        "Shin_R",
+        "Spine",
+        "Thigh_L",
+        "Thigh_R",
+        "UpperArm_L",
+        "UpperArm_R"
+      ]
+    },
+    {
+      "path": "characters/scrapheap-athlete.glb",
+      "bytes": 455948,
+      "sha256": "9966fe6d06914e1c1aea592a586b7ce0d6af8f85335712a650af1967acf37db3",
+      "nodes": 101,
+      "meshes": 85,
+      "materials": 9,
+      "animations": 0,
+      "pivots": [
+        "AthleteRoot",
+        "Foot_L",
+        "Foot_R",
+        "Forearm_L",
+        "Forearm_R",
+        "Hand_L",
+        "Hand_R",
+        "Head",
+        "Hips",
+        "Shin_L",
+        "Shin_R",
+        "Spine",
+        "Thigh_L",
+        "Thigh_R",
+        "UpperArm_L",
+        "UpperArm_R"
+      ]
+    },
+    {
+      "path": "characters/silverwind-athlete.glb",
+      "bytes": 404660,
+      "sha256": "85cbbb87f188339b55025f15eec5febb237ed3b3e815c18ca26c3f1f0eecfda8",
+      "nodes": 90,
+      "meshes": 74,
+      "materials": 9,
+      "animations": 0,
+      "pivots": [
+        "AthleteRoot",
+        "Foot_L",
+        "Foot_R",
+        "Forearm_L",
+        "Forearm_R",
+        "Hand_L",
+        "Hand_R",
+        "Head",
+        "Hips",
+        "Shin_L",
+        "Shin_R",
+        "Spine",
+        "Thigh_L",
+        "Thigh_R",
+        "UpperArm_L",
+        "UpperArm_R"
+      ]
+    },
+    {
+      "path": "characters/stonewall-athlete.glb",
+      "bytes": 475388,
+      "sha256": "de97ec9861278993dd355b9d97eca026f6d158ba479b49e96fbf0cf596aa51fc",
+      "nodes": 94,
+      "meshes": 78,
+      "materials": 9,
+      "animations": 0,
+      "pivots": [
+        "AthleteRoot",
+        "Foot_L",
+        "Foot_R",
+        "Forearm_L",
+        "Forearm_R",
+        "Hand_L",
+        "Hand_R",
+        "Head",
+        "Hips",
+        "Shin_L",
+        "Shin_R",
+        "Spine",
+        "Thigh_L",
+        "Thigh_R",
+        "UpperArm_L",
+        "UpperArm_R"
+      ]
+    },
+    {
+      "path": "previews/athlete-lineup.png",
+      "bytes": 818175,
+      "sha256": "7f2b1d0ae1545a39b03e5808f4142a94a84fa7734da28543e125d6f73cd9a7ff",
+      "width": 1400,
+      "height": 550
+    },
+    {
+      "path": "previews/iron-pit.png",
+      "bytes": 1030450,
+      "sha256": "3752d8643af4e5f65bcc00a634112acbac4dcbdb0bb5c5b0a2131005d9584da1",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "path": "props/crate.glb",
+      "bytes": 31516,
+      "sha256": "29d3af00b27aaaa54cb60e09f93148fde822145c25a9314b8a4d637332aaa828",
+      "nodes": 11,
+      "meshes": 10,
+      "materials": 3,
+      "animations": 0
+    },
+    {
+      "path": "props/crowd-fan.glb",
+      "bytes": 16020,
+      "sha256": "6d90f62aa3c7bb42919ac7a1daec9dd9f63dcfb372c01cabc9ae10cc62ff78fe",
+      "nodes": 7,
+      "meshes": 6,
+      "materials": 3,
+      "animations": 0
+    },
+    {
+      "path": "props/siegestone.glb",
+      "bytes": 77044,
+      "sha256": "81a57488f9430f1596fe7f05ceefab2d400576cf8a8a8cd2688e7d28620ed65a",
+      "nodes": 11,
+      "meshes": 10,
+      "materials": 3,
+      "animations": 0
+    },
+    {
+      "path": "ui/graveyard-crest.png",
+      "bytes": 134719,
+      "sha256": "cea9be359dbeea160f36e04b00a13bac57f98409287d247e656db057506f8f49",
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "ui/graveyard-portrait.png",
+      "bytes": 190363,
+      "sha256": "a0e14bdb8d302c59bcfb3e6cbd8b11abd5462da88a51006007d32154d4c631a0",
+      "width": 400,
+      "height": 480
+    },
+    {
+      "path": "ui/ironjaw-crest.png",
+      "bytes": 133822,
+      "sha256": "5df019d6d709f88190ec868f17769eccfd098e56c42a1de6c93aca782ffbb000",
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "ui/ironjaw-portrait.png",
+      "bytes": 205008,
+      "sha256": "8a3f75fef954b1f65b9926dadef16e7d73706180d023c370720c72ee9eeb7eed",
+      "width": 400,
+      "height": 480
+    },
+    {
+      "path": "ui/redhorn-crest.png",
+      "bytes": 133833,
+      "sha256": "63e779c926ab63ee302c4c83cc03d389888b17720c520d50e0457aa31a943ea9",
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "ui/redhorn-portrait.png",
+      "bytes": 221719,
+      "sha256": "71f30106c2c1fa090a9376d1a394b384c7f2873524ac5f9c6adc020e87fa0eb2",
+      "width": 400,
+      "height": 480
+    },
+    {
+      "path": "ui/scrapheap-crest.png",
+      "bytes": 142178,
+      "sha256": "85ed1cce9e4cdd7c94656cf0ec606dad6d4e91c936a8fe715fffc5dfa90cb1a5",
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "ui/scrapheap-portrait.png",
+      "bytes": 182035,
+      "sha256": "88eff66b7bc95f6f245368481122c25afaf4857d982883b8e674d36ac313e5ce",
+      "width": 400,
+      "height": 480
+    },
+    {
+      "path": "ui/silverwind-crest.png",
+      "bytes": 135705,
+      "sha256": "958855a8e46f47af30a969b7fcc5f26f38a7d001a451c10873efb5816b5793dd",
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "ui/silverwind-portrait.png",
+      "bytes": 194995,
+      "sha256": "f0afe6a6eee73e2da968d337c0359f31f67f5de9021cddd4c1ae4707bcc4eb90",
+      "width": 400,
+      "height": 480
+    },
+    {
+      "path": "ui/stonewall-crest.png",
+      "bytes": 131058,
+      "sha256": "345a67c78f51ebcb395f538894738c1196c67381724e72ede3feab3ee15d4c51",
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "ui/stonewall-portrait.png",
+      "bytes": 196061,
+      "sha256": "a27bbbb504db62356a4937de81592126e5064bede20ca53c6a66c1cd91d31256",
+      "width": 400,
+      "height": 480
+    },
+    {
+      "path": "ui/title-art.png",
+      "bytes": 1796784,
+      "sha256": "14d594aa804d9948497df0c4c459cd8d2294f80511ff3ca391bc3d4a3df4b10b",
+      "width": 1400,
+      "height": 840
+    }
+  ]
+}
