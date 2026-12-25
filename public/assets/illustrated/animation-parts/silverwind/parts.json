@@ -1,0 +1,425 @@
+{
+  "version": 1,
+  "team": "silverwind",
+  "direction": "E",
+  "image": "silverwind-e-parts.png",
+  "imageSize": [
+    2048,
+    640
+  ],
+  "pixelsPerMetre": 202.88,
+  "nominalCharacterHeightMetres": 2.78,
+  "coordinateConvention": "Rects x,y,width,height in atlas pixels; joints and opaqueBounds use local crop coordinates from top left, x right y down.",
+  "jointQuality": "Hand-tuned starting anchors used in static preview; verify in baker.",
+  "parts": {
+    "head": {
+      "rect": [
+        32,
+        32,
+        202,
+        159
+      ],
+      "opaqueBounds": [
+        12,
+        12,
+        178,
+        135
+      ],
+      "joints": {
+        "neck": [
+          139,
+          136
+        ]
+      }
+    },
+    "torso_a": {
+      "rect": [
+        266,
+        32,
+        119,
+        220
+      ],
+      "opaqueBounds": [
+        12,
+        12,
+        95,
+        165
+      ],
+      "joints": {
+        "neck": [
+          68,
+          44
+        ],
+        "nearShoulder": [
+          51,
+          66
+        ],
+        "farShoulder": [
+          19,
+          78
+        ],
+        "waist": [
+          57,
+          168
+        ],
+        "nearHip": [
+          80,
+          190
+        ],
+        "farHip": [
+          41,
+          205
+        ]
+      }
+    },
+    "torso_c": {
+      "rect": [
+        417,
+        32,
+        119,
+        220
+      ],
+      "opaqueBounds": [
+        12,
+        12,
+        95,
+        165
+      ],
+      "joints": {
+        "neck": [
+          68,
+          44
+        ],
+        "nearShoulder": [
+          55,
+          66
+        ],
+        "farShoulder": [
+          19,
+          78
+        ],
+        "waist": [
+          57,
+          168
+        ],
+        "nearHip": [
+          80,
+          190
+        ],
+        "farHip": [
+          41,
+          205
+        ]
+      }
+    },
+    "torso_b": {
+      "rect": [
+        568,
+        32,
+        119,
+        220
+      ],
+      "opaqueBounds": [
+        12,
+        12,
+        95,
+        165
+      ],
+      "joints": {
+        "neck": [
+          68,
+          44
+        ],
+        "nearShoulder": [
+          59,
+          66
+        ],
+        "farShoulder": [
+          19,
+          78
+        ],
+        "waist": [
+          57,
+          168
+        ],
+        "nearHip": [
+          80,
+          190
+        ],
+        "farHip": [
+          41,
+          205
+        ]
+      }
+    },
+    "shoulder_pad": {
+      "rect": [
+        719,
+        32,
+        129,
+        87
+      ],
+      "opaqueBounds": [
+        12,
+        12,
+        105,
+        63
+      ],
+      "joints": {
+        "shoulder": [
+          73,
+          50
+        ]
+      }
+    },
+    "skirt": {
+      "rect": [
+        880,
+        32,
+        167,
+        149
+      ],
+      "opaqueBounds": [
+        12,
+        12,
+        143,
+        125
+      ],
+      "joints": {
+        "waist": [
+          119,
+          27
+        ]
+      }
+    },
+    "near_upper_arm": {
+      "rect": [
+        1079,
+        32,
+        69,
+        170
+      ],
+      "opaqueBounds": [
+        12,
+        12,
+        45,
+        146
+      ],
+      "joints": {
+        "shoulder": [
+          34,
+          37
+        ],
+        "elbow": [
+          37,
+          133
+        ]
+      }
+    },
+    "near_forearm": {
+      "rect": [
+        1180,
+        32,
+        81,
+        174
+      ],
+      "opaqueBounds": [
+        12,
+        12,
+        57,
+        150
+      ],
+      "joints": {
+        "elbow": [
+          33,
+          37
+        ],
+        "wrist": [
+          36,
+          117
+        ],
+        "grip": [
+          48,
+          142
+        ]
+      }
+    },
+    "far_upper_arm": {
+      "rect": [
+        1293,
+        32,
+        69,
+        170
+      ],
+      "opaqueBounds": [
+        12,
+        12,
+        45,
+        146
+      ],
+      "joints": {
+        "shoulder": [
+          36,
+          37
+        ],
+        "elbow": [
+          32,
+          133
+        ]
+      }
+    },
+    "far_forearm": {
+      "rect": [
+        1394,
+        32,
+        86,
+        174
+      ],
+      "opaqueBounds": [
+        12,
+        12,
+        62,
+        150
+      ],
+      "joints": {
+        "elbow": [
+          33,
+          37
+        ],
+        "wrist": [
+          39,
+          117
+        ],
+        "grip": [
+          51,
+          142
+        ]
+      }
+    },
+    "thigh": {
+      "rect": [
+        1512,
+        32,
+        102,
+        216
+      ],
+      "opaqueBounds": [
+        12,
+        12,
+        78,
+        192
+      ],
+      "joints": {
+        "hip": [
+          48,
+          37
+        ],
+        "knee": [
+          55,
+          179
+        ]
+      }
+    },
+    "shin": {
+      "rect": [
+        1646,
+        32,
+        86,
+        232
+      ],
+      "opaqueBounds": [
+        12,
+        12,
+        62,
+        208
+      ],
+      "joints": {
+        "knee": [
+          43,
+          37
+        ],
+        "ankle": [
+          46,
+          195
+        ]
+      }
+    },
+    "knee_guard": {
+      "rect": [
+        1764,
+        32,
+        62,
+        105
+      ],
+      "opaqueBounds": [
+        12,
+        12,
+        38,
+        81
+      ],
+      "joints": {
+        "knee": [
+          31,
+          53
+        ]
+      }
+    },
+    "boot": {
+      "rect": [
+        1858,
+        32,
+        128,
+        105
+      ],
+      "opaqueBounds": [
+        12,
+        12,
+        104,
+        81
+      ],
+      "joints": {
+        "ankle": [
+          39,
+          37
+        ],
+        "ground": [
+          64,
+          92
+        ]
+      }
+    },
+    "guide": {
+      "rect": [
+        32,
+        296,
+        324,
+        300
+      ],
+      "opaqueBounds": [
+        12,
+        12,
+        300,
+        276
+      ],
+      "referenceOnly": true,
+      "nominalScale": 0.5
+    }
+  },
+  "layering": [
+    "far leg: shin, boot, thigh, knee guard",
+    "far arm, far pad when applicable",
+    "near leg: shin, boot, thigh, knee guard",
+    "skirt",
+    "head behind torso collar",
+    "torso",
+    "strap when applicable",
+    "near arm",
+    "near pad if present"
+  ],
+  "notes": [
+    "Guide is the actual static assembly at half size, referenceOnly, not a run frame.",
+    "Three torso variants share exact alpha silhouette, back, neck, belt; only chest interior and shoulder pivot change.",
+    "Painted caps extend past pivot; tune depth ordering in the offline baker. Boot overlays shin, separate guard overlays knees.",
+    "Coordinates are starting pivots, not motion tested."
+  ]
+}
