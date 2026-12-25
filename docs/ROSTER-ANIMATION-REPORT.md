@@ -1,6 +1,6 @@
 # Roster animation: test report
 
-Covers the run, throw and tackle packs described in [ROSTER-ANIMATION-PACK.md](ROSTER-ANIMATION-PACK.md). Branch `feature/roster-animation`; not merged or published.
+Covers the run, throw and tackle packs described in [ROSTER-ANIMATION-PACK.md](ROSTER-ANIMATION-PACK.md).
 
 **In short:** all six teams now run, throw and tackle with the new drawings in real matches. Four run clips use only their good frames. The throws and tackles are the best animation in the game so far. The most valuable next art is **left-facing throws and tackles for Ironjaw and Scrapheap**, then true opposite steps for the side and diagonal runs.
 
