@@ -1,0 +1,18 @@
+<!doctype html><html><body style="margin:0;overflow:hidden;background:#000"><canvas id="c"></canvas><script type="module">
+import * as THREE from 'three';
+import { Match } from '/src/sim/match.ts'; import { TEAMS } from '/src/data/teams.ts'; import { ARENAS } from '/src/data/arenas.ts';
+import { GameView } from '/src/render/view.ts'; import { Session } from '/src/game/session.ts';
+import '@fontsource/bangers/400.css';
+await document.fonts.load('40px Bangers');
+const q = new URLSearchParams(location.search), g = (k, d) => q.get(k) ?? d;
+const arena = g('arena', 'iron-pit');
+const m = new Match({ teams: [TEAMS[g('home', 'ironjaw')], TEAMS[g('away', 'stonewall')]], humans: [false, false], difficulty: 'pro', halfSeconds: 180, hazard: ARENAS[arena].hazard.id, seed: +g('seed', 5) });
+if (g('human','')) { }
+const r = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true });
+r.setSize(innerWidth, innerHeight);
+const t0 = performance.now();
+const v = await GameView.create(m, arena, { quality: g('q','high'), shake: true, reducedMotion: false, teamOutlines: false });
+v.resize(innerWidth, innerHeight);
+const s = new Session(m, v, { pads: () => [null, null], onEvent() {}, onFrame() {} });
+window.dbg = { m, v, s, r, THREE, load: performance.now() - t0, run(sec) { const n = Math.round(sec * 60); for (let i = 0; i < n; i++) { m.step([null, null]); for (const e of m.drain()) v.onEvent(e); v.update(1, 1 / 60); } r.render(v.scene, v.camera); return { calls: r.info.render.calls, tris: r.info.render.triangles, phase: m.phase, score: m.score }; } };
+</script></body></html>

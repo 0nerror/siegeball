@@ -1,0 +1,326 @@
+/** Illustrated 2.5D athletes: real 3D positions, camera-parallel art planes, projected silhouettes. */
+import * as THREE from 'three';
+import { angleDelta, clamp, lerp } from '../sim/math';
+import type { Match } from '../sim/match';
+import type { Athlete } from '../sim/types';
+import { type Cardinal, type Frame, type TeamSprites } from './atlas';
+
+const VERT = /* glsl */ `
+uniform vec2 uSize; uniform vec2 uAnchor; uniform float uMirror; uniform vec2 uSquash; uniform float uLean; uniform float uPivot;
+uniform vec3 uFoot; uniform float uLift;
+varying vec2 vUv;
+vec2 art() {
+  vec2 p = vec2((uv.x - uAnchor.x) * uSize.x * uMirror, (uv.y - uAnchor.y) * uSize.y) * uSquash;
+  float c = cos(uLean), s = sin(uLean);
+  p.y -= uPivot;
+  p = vec2(p.x * c + p.y * s, -p.x * s + p.y * c);
+  p.y += uPivot;
+  return p;
+}`;
+
+const SPRITE_VERT = /* glsl */ `${VERT}
+void main() {
+  vUv = uv;
+  vec2 p = art();
+  vec3 right = vec3(viewMatrix[0][0], viewMatrix[1][0], viewMatrix[2][0]);
+  vec3 up = vec3(viewMatrix[0][1], viewMatrix[1][1], viewMatrix[2][1]);
+  vec3 base = uFoot + vec3(0., uLift, 0.) + right * p.x;
+  // Drawn parallel to the screen so the art is never foreshortened...
+  gl_Position = projectionMatrix * viewMatrix * vec4(base + up * p.y, 1.);
+  // ...but depth-tested as if standing upright, so heads do not sink into walls behind.
+  vec4 u = projectionMatrix * viewMatrix * vec4(base + vec3(0., max(p.y, 0.), 0.), 1.);
+  gl_Position.z = (u.z / u.w) * gl_Position.w;
+}`;
+
+const SPRITE_FRAG = /* glsl */ `
+uniform sampler2D uMap; uniform vec2 uTexel; uniform vec4 uOutline; uniform vec4 uFlash; uniform vec3 uTint; uniform float uAlpha;
+varying vec2 vUv;
+float al(vec2 o) { return texture2D(uMap, vUv + o * uTexel).a; }
+void main() {
+  vec4 t = texture2D(uMap, vUv);
+  float a = clamp((t.a - .5) / max(fwidth(t.a), 1e-3) + .5, 0., 1.);
+  vec3 col = t.rgb;
+  float lum = dot(col, vec3(.3, .59, .11));
+  // The scans are painted dark; lift the mid-tones so athletes pop off the pitch.
+  col = mix(vec3(lum), col, 1.12) * uTint;
+  col = col * 1.18 + col * (1. - col) * .22;
+  col = mix(col, uFlash.rgb, uFlash.a);
+  if (uOutline.a > 0.) {
+    float r = uOutline.a, d = r * .707, m = 0.;
+    m = max(m, al(vec2(r, 0.))); m = max(m, al(vec2(-r, 0.))); m = max(m, al(vec2(0., r))); m = max(m, al(vec2(0., -r)));
+    m = max(m, al(vec2(d, d))); m = max(m, al(vec2(-d, d))); m = max(m, al(vec2(d, -d))); m = max(m, al(vec2(-d, -d)));
+    float o = clamp((m - .5) / max(fwidth(m), 1e-3) + .5, 0., 1.);
+    col = mix(uOutline.rgb, col, a);
+    a = max(a, o);
+  }
+  a *= uAlpha;
+  if (a < .04) discard;
+  gl_FragColor = vec4(col, a);
+  #include <colorspace_fragment>
+}`;
+
+const SHADOW_VERT = /* glsl */ `${VERT}
+void main() {
+  vUv = uv;
+  vec2 p = art();
+  vec3 right = normalize(vec3(viewMatrix[0][0], 0., viewMatrix[2][0]));
+  // Silhouette laid on the ground, falling away from the key light.
+  vec3 w = vec3(uFoot.x, .035, uFoot.z) + right * p.x + (vec3(-.42, 0., -.34)) * max(p.y, 0.) + vec3(-.42, 0., -.34) * uLift;
+  gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.);
+}`;
+const SHADOW_FRAG = /* glsl */ `
+uniform sampler2D uMap; uniform float uShade; varying vec2 vUv;
+void main() { float a = smoothstep(.2, .7, texture2D(uMap, vUv).a) * uShade; if (a < .01) discard; gl_FragColor = vec4(.03, .01, .02, a); }`;
+
+const quad = new THREE.PlaneGeometry(1, 1);
+
+export const FLASH = new THREE.Color(1, 0.96, 0.85);
+
+function spriteMaterial(): THREE.ShaderMaterial {
+  return new THREE.ShaderMaterial({
+    vertexShader: SPRITE_VERT, fragmentShader: SPRITE_FRAG, side: THREE.DoubleSide, toneMapped: false,
+    alphaToCoverage: true,
+    uniforms: {
+      uMap: { value: null }, uTexel: { value: new THREE.Vector2() }, uSize: { value: new THREE.Vector2(1, 1) },
+      uAnchor: { value: new THREE.Vector2(0.5, 0) }, uMirror: { value: 1 }, uSquash: { value: new THREE.Vector2(1, 1) },
+      uLean: { value: 0 }, uPivot: { value: 0 }, uFoot: { value: new THREE.Vector3() }, uLift: { value: 0 },
+      uOutline: { value: new THREE.Vector4(1, 0.8, 0.2, 0) }, uFlash: { value: new THREE.Vector4(1, 1, 1, 0) },
+      uTint: { value: new THREE.Vector3(1, 1, 1) }, uAlpha: { value: 1 },
+    },
+  });
+}
+
+/** Screen-space heading: 0 faces the viewer, + turns toward screen right. Camera looks along -x. */
+export const screenAngle = (facing: number) => Math.atan2(-Math.cos(facing), Math.sin(facing));
+
+export class AthleteView {
+  readonly sprite: THREE.Mesh;
+  readonly shadow: THREE.Mesh;
+  private readonly mat: THREE.ShaderMaterial;
+  private readonly shadowMat: THREE.ShaderMaterial;
+  private dir8 = 0;
+  private card: Cardinal = 'S';
+  private side = 1;
+  private phase = 0;
+  private lastPose = 0;
+  private squash = 0;
+  private squashV = 0;
+  private lean = 0;
+  flash = 0;
+  private readonly tint = new THREE.Vector3();
+  private readonly scale: number;
+  /** Set each frame for effects and UI. */
+  readonly world = new THREE.Vector3();
+  height: number;
+  private frame: Frame;
+
+  constructor(readonly a: Athlete, private sprites: TeamSprites, scene: THREE.Object3D, tint: [number, number, number]) {
+    this.mat = spriteMaterial();
+    const u = this.mat.uniforms;
+    this.shadowMat = new THREE.ShaderMaterial({
+      vertexShader: SHADOW_VERT, fragmentShader: SHADOW_FRAG, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+      polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
+      uniforms: { ...pick(u, 'uMap', 'uSize', 'uAnchor', 'uMirror', 'uSquash', 'uLean', 'uPivot', 'uFoot', 'uLift'), uShade: { value: 0.6 } },
+    });
+    this.sprite = new THREE.Mesh(quad, this.mat);
+    this.shadow = new THREE.Mesh(quad, this.shadowMat);
+    this.sprite.frustumCulled = this.shadow.frustumCulled = false;
+    this.shadow.renderOrder = 2;
+    this.sprite.renderOrder = 5;
+    scene.add(this.shadow, this.sprite);
+    // Team mates share one illustration; vary build and tone a touch so they read as individuals.
+    this.scale = [1.04, 1.07, 0.96, 0.93, 1][a.slot]!;
+    const v = [1, 0.9, 1.07, 0.96, 1.03][a.slot]!, w = [0, 0.02, -0.02, 0.035, -0.03][a.slot]!;
+    this.tint.set(tint[0] * (v + w), tint[1] * v, tint[2] * (v - w));
+    this.height = sprites.height * this.scale;
+    this.frame = sprites.idle[0]!;
+  }
+
+  punch(amount: number) { this.squashV += amount; }
+
+  dispose() {
+    this.sprite.removeFromParent(); this.shadow.removeFromParent();
+    this.mat.dispose(); this.shadowMat.dispose();
+  }
+
+  update(m: Match, alpha: number, dt: number, time: number, outline: THREE.Color | null, outlineWidth: number) {
+    const a = this.a, u = this.mat.uniforms, S = this.sprites;
+    const x = lerp(a.prev.x, a.pos.x, alpha), y = lerp(a.prev.y, a.pos.y, alpha), z = lerp(a.prev.z, a.pos.z, alpha);
+    this.world.set(x, y, z);
+    const speed = Math.hypot(a.vx, a.vz);
+    const ang = screenAngle(a.facing);
+    const right = Math.sin(ang), toward = Math.cos(ang);
+    if (Math.abs(right) > 0.22) this.side = right > 0 ? 1 : -1;
+
+    // 8-way facing with hysteresis so slow turns do not flicker.
+    if (Math.abs(angleDelta(this.dir8 * (Math.PI / 4), ang)) > Math.PI / 8 + 0.14) {
+      this.dir8 = ((Math.round(ang / (Math.PI / 4)) % 8) + 8) % 8;
+    }
+    // Runs only exist for four headings. Side-on art reads best, so favour it a little.
+    const horiz = Math.abs(right) * (this.card === 'E' || this.card === 'W' ? 1.5 : 1.08);
+    this.card = horiz > Math.abs(toward) ? (right > 0 ? 'E' : 'W') : toward > 0 ? 'S' : 'N';
+
+    let frame: Frame = S.idle[this.dir8]!;
+    let mirror = 1, lean = 0, lift = y, sx = 1, sy = 1, pivot = 0, hop = 0;
+    const run = (rate: number) => {
+      this.phase += dt * rate;
+      const p = Math.floor(this.phase) % 2;
+      if (p !== this.lastPose) { this.lastPose = p; this.squashV -= 0.5; }
+      const r = S.run[this.card][p]!;
+      frame = r.frame; mirror = r.mirror ? -1 : 1;
+      hop = Math.abs(Math.sin((this.phase % 1) * Math.PI)) * 0.13;
+    };
+    const sideArt = (f: Frame) => { frame = f; mirror = this.side; };
+
+    switch (a.state) {
+      case 'move':
+        if (speed > 1.1) {
+          run(clamp(4.2 + speed * 0.72, 5, 12.5));
+          lean = clamp(right * speed * 0.011, -0.14, 0.14) * (a.sprinting ? 1.7 : 1);
+        } else {
+          // Idle breathing, offset per athlete.
+          sy = 1 + Math.sin(time * 3.1 + a.id * 1.9) * 0.012;
+        }
+        break;
+      case 'charge':
+        sideArt(S.windup);
+        sx = 1 + a.charge * 0.05; sy = 1 - a.charge * 0.07;
+        lean = -this.side * a.charge * 0.12;
+        lift += a.charge > 0.98 ? Math.sin(time * 70) * 0.02 : 0;
+        break;
+      case 'cast':
+        if (a.special === 'stampede') { sideArt(S.tackle); sy = 0.92 - Math.sin(a.t * 40) * 0.02; lean = -this.side * 0.12; }
+        else { sideArt(S.windup); sy = 1.05 + Math.sin(a.t * 30) * 0.03; }
+        break;
+      case 'throw':
+        sideArt(S.release); lean = this.side * 0.1 * (1 - a.t / Math.max(a.dur, 0.01));
+        break;
+      case 'windup':
+        sideArt(S.tackle); sx = 1.08; sy = 0.88; lean = -this.side * 0.14;
+        break;
+      case 'lunge':
+      case 'rush':
+        if (Math.abs(right) < 0.35) { const r = S.run[this.card][Math.floor(time * 14) % 2]!; frame = r.frame; mirror = r.mirror ? -1 : 1; sx = 1.08; sy = 0.92; }
+        else sideArt(S.tackle);
+        sx *= 1.1; lean = this.side * 0.16;
+        if (a.state === 'rush') lift += Math.abs(Math.sin(time * 26)) * 0.16;
+        break;
+      case 'recover':
+        sideArt(S.tackle); sy = 0.94; lean = this.side * (0.1 + Math.sin(a.t * 18) * 0.08);
+        break;
+      case 'leap':
+        sideArt(S.windup); sy = 1.07; sx = 0.96;
+        break;
+      case 'dodge':
+        // A full pirouette through the eight idle views.
+        frame = S.idle[(this.dir8 + Math.floor((a.t / 0.27) * 8)) % 8]!; lift += 0.18; lean = this.side * 0.12;
+        break;
+      case 'stagger': {
+        sideArt(S.stagger);
+        const k = clamp(a.t / Math.max(a.dur, 0.01), 0, 1);
+        lean = -this.side * 0.3 * (1 - k) + Math.sin(a.t * 22) * 0.07 * (1 - k);
+        break;
+      }
+      case 'down': {
+        // Pratfall: tip over, bounce, lie flat, then sit up at the end.
+        sideArt(S.stagger);
+        const fall = clamp(a.t / 0.32, 0, 1), rise = clamp((a.t - (a.dur - 0.35)) / 0.35, 0, 1);
+        const flat = fall * fall * (1 - rise);
+        lean = -this.side * 1.42 * flat;
+        pivot = this.height * 0.16 * flat;
+        lift += this.height * 0.02 * flat;
+        sy = 1 - flat * 0.04;
+        break;
+      }
+      case 'cheer': {
+        const beat = Math.floor(time * 3.2 + a.id * 0.37) % 2;
+        if (beat) sideArt(S.windup); else frame = S.idle[a.id % 2 ? 1 : 7]!;
+        hop = Math.abs(Math.sin((time * 3.2 + a.id * 0.37) * Math.PI)) * 0.55;
+        break;
+      }
+      case 'sulk':
+        frame = S.idle[a.id % 3 === 0 ? 0 : 4]!; sy = 0.95; lean = Math.sin(time * 1.4 + a.id) * 0.03;
+        break;
+    }
+
+    // Spring for landing and impact squash.
+    this.squashV += (-this.squash * 260 - this.squashV * 17) * dt;
+    this.squash = clamp(this.squash + this.squashV * dt, -0.28, 0.28);
+    sx *= 1 - this.squash * 0.7; sy *= 1 + this.squash;
+    this.lean += (lean - this.lean) * Math.min(1, dt * (a.state === 'down' ? 16 : 20));
+    this.flash = Math.max(0, this.flash - dt * 6);
+
+    this.frame = frame;
+    const k = this.scale;
+    u.uMap!.value = frame.tex;
+    u.uTexel!.value.set(frame.px, frame.py);
+    u.uSize!.value.set(frame.w * k, frame.h * k);
+    u.uAnchor!.value.set(frame.ax, frame.ay);
+    u.uMirror!.value = mirror;
+    u.uSquash!.value.set(sx, sy);
+    u.uLean!.value = this.lean;
+    u.uPivot!.value = pivot;
+    u.uFoot!.value.set(x, 0.02, z);
+    u.uLift!.value = lift + hop;
+    this.shadowMat.uniforms.uShade!.value = 0.62 / (1 + (lift + hop) * 0.5);
+
+    const now = m.now;
+    const fl = u.uFlash!.value as THREE.Vector4;
+    if (this.flash > 0) fl.set(FLASH.r, FLASH.g, FLASH.b, Math.min(0.85, this.flash));
+    else if (a.fortressUntil > now) fl.set(1, 0.72, 0.25, 0.2 + Math.sin(time * 9) * 0.1);
+    else if (a.windstepUntil > now) fl.set(0.7, 1, 0.9, 0.3);
+    else if (m.secondDeathUntil[a.side] > now) fl.set(0.45, 1, 0.8, 0.16 + Math.sin(time * 7 + a.id) * 0.08);
+    else if (a.state === 'cast') fl.set(1, 0.85, 0.4, 0.25 + Math.sin(time * 40) * 0.2);
+    else fl.w = 0;
+    // Just revived: blink so everyone can see they are untouchable.
+    u.uAlpha!.value = a.state === 'move' && a.safeUntil - now > 0.4 && !m.hasBall(a) ? 0.62 + Math.sin(time * 26) * 0.3 : 1;
+    (u.uTint!.value as THREE.Vector3).copy(this.tint);
+    const o = u.uOutline!.value as THREE.Vector4;
+    if (outline) o.set(outline.r, outline.g, outline.b, outlineWidth * (frame.px < 1 / 400 ? 1.24 : 1)); else o.w = 0;
+  }
+
+  /** Current art, for afterimages. */
+  snapshot() {
+    const u = this.mat.uniforms;
+    return { frame: this.frame, uniforms: u };
+  }
+}
+
+/** Fading copies of a sprite: Windstep, Stampede and sprinting carriers. */
+export class Afterimages {
+  private pool: { mesh: THREE.Mesh; mat: THREE.ShaderMaterial; life: number; max: number }[] = [];
+  private next = 0;
+  constructor(scene: THREE.Object3D, n = 14) {
+    for (let i = 0; i < n; i++) {
+      const mat = spriteMaterial();
+      mat.transparent = true; mat.depthWrite = false; mat.alphaToCoverage = false;
+      const mesh = new THREE.Mesh(quad, mat);
+      mesh.visible = false; mesh.frustumCulled = false; mesh.renderOrder = 4;
+      scene.add(mesh);
+      this.pool.push({ mesh, mat, life: 0, max: 1 });
+    }
+  }
+  spawn(v: AthleteView, color: THREE.Color, life = 0.32) {
+    const p = this.pool[this.next++ % this.pool.length]!;
+    const src = v.snapshot().uniforms;
+    for (const k of ['uMap', 'uMirror', 'uLean', 'uPivot', 'uLift']) p.mat.uniforms[k]!.value = src[k]!.value;
+    for (const k of ['uSize', 'uAnchor', 'uSquash', 'uFoot', 'uTexel']) p.mat.uniforms[k]!.value.copy(src[k]!.value);
+    p.mat.uniforms.uFlash!.value.set(color.r, color.g, color.b, 0.75);
+    p.life = p.max = life;
+    p.mesh.visible = true;
+  }
+  update(dt: number) {
+    for (const p of this.pool) {
+      if (p.life <= 0) continue;
+      p.life -= dt;
+      p.mat.uniforms.uAlpha!.value = Math.max(0, p.life / p.max) * 0.5;
+      if (p.life <= 0) p.mesh.visible = false;
+    }
+  }
+}
+
+function pick<T extends Record<string, THREE.IUniform>>(o: T, ...k: string[]) {
+  const out: Record<string, THREE.IUniform> = {};
+  for (const n of k) out[n] = o[n]!;
+  return out;
+}
