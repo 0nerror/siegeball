@@ -1,6 +1,6 @@
-# Siegeball vNext — proposed gameplay, audio and animation improvements
+# Siegeball vNext — approved gameplay, audio and animation direction
 
-Chris reports that the initial published build looks beautiful and is fun, but plays too much like rugby, has no sound, and the character animations are poor. Preserve the established artwork, functioning menus, modes, saves and controls. This is a **proposal**, not an approved rules change; discuss the sport changes with Chris before implementing them. A sound asset pack has been added separately for the existing game.
+Chris reports that the initial published build looks beautiful and is fun, but plays too much like rugby, has no sound, and the character animations are poor. Preserve the established artwork, functioning menus, modes, saves and controls. Chris has approved the siege redesign, audio improvements and animation direction below. He explicitly prefers cartoon-style speech bubbles over AI voice acting. A sound asset pack has been added separately for the existing game.
 
 ## 1. Make it a siege, not another ball game
 Keep the 5v5 live arcade combat and ball physics, but make the primary scoring objective breaching a magical fortress instead of scoring conventional 2/3-point goals.
@@ -11,9 +11,9 @@ Keep the 5v5 live arcade combat and ball physics, but make the primary scoring o
 - The carrier cannot simply stroll into the fortress's siege zone: use a clearly marked arc (start with existing radius 9). The stone's wards repel a carried stone on entry and force a pass or throw, but free athletes can enter to intercept, jump, tackle, defend and recover rebounds. Test whether a less punitive boundary is more fun.
 - Reduce hold limit from 12s to approximately 3.5–4s, with a visible charge/unstable countdown. Skillful rapid passes, bank shots, rebounds, formations and tackles become important. Avoid artificially punitive transitions; tune through actual matches.
 - Add one optional high-value tactical feature: neutral rune pads that, when struck by a rolling/thrown stone, charge its next throw for stronger ricochet or a second ward hit. Clear visual signal, brief cooldown, no stacking. Don't implement before core siege scoring is fun.
-- Keep 3-minute halves or allow a first-to-3-breaches exhibition. Tie-break is one sudden-death breach. Explore tuning by seeded AI vs AI and actual human input; one breach must not take forever. If desired preserve original sport as Classic mode rather than delete the working game.
+- Keep 3-minute halves or allow a first-to-3-breaches exhibition. Tie-break is one sudden-death breach. Explore tuning by seeded AI vs AI and actual human input; one breach must not take forever. Preserve the original sport as an optional Classic mode where practical rather than delete the working game.
 - Racial signature moves matter in new rules: minotaurs clear a shot lane, elves make rapid rune/ward attacks, dwarves defend gate briefly, goblin rocket makes a spectacular ranged shot; retain balance and allow counterplay. Existing momentum and AI must be revised for ward targeting, gate opportunity, support, rebounds, interception and time pressure.
-- Do not implement proposed rules until Chris approves. If approved keep these changes as a separate ruleset/feature branch until tested. Preserve working version.
+- Implement the approved siege direction as a separate ruleset/feature branch until tested. Preserve the working version.
 
 ## 2. Audio — files are now available
 See `docs/AUDIO.md` and `public/assets/audio/manifest.json`. New actual original generated recordings: throws, bounces, glove catches, hits, knockouts, saves, whooshes and looping/reaction crowd. Do not replace with synthesized tones or music. Missing events must remain silent rather than invent audio.
@@ -22,10 +22,18 @@ The mixer already has event hooks and volume settings (`src/audio/mixer.ts`, `sr
 - Create/resume the AudioContext in the real user gesture. Do not assume awaited fetch preserves user activation.
 - `unlock()` currently populates clips asynchronously and returns immediately if ctx already exists. Implement a shared readiness promise, resume gesture, and ensure `crowd.bed` starts after the decode is complete if in active match (prevent losing it when kickoff begins before loading).
 - Verify no duplicate crowd loops or audio after leaving/pause, bus sliders and mute; gameplay sounds should be punchy, crowd audible but not overwhelm effects. Trigger effects at actual impact, not repeated every frame.
-- No magic/horn/voice/music asset files were successfully included in the current pack. For now the goal crowd roar is the scoring response. No audio assets or gameplay code were added for new proposed ward events yet.
-- Existing commentary is subtitles only; voiced Pip and Brann can be a later commissioned/generated audio pass. Keep distinct speaker timing and cooldown.
+- No magic/horn/music asset files were successfully included in the current pack. Spoken commentary is intentionally excluded. For now the goal crowd roar is the scoring response. No audio assets or gameplay code were added for new proposed ward events yet.
+- Replace the existing subtitle presentation with expressive cartoon speech bubbles. **Do not add recorded, generated, or browser text-to-speech voices.** Keep distinct speaker timing and cooldown.
 
-## 3. Animation — current 2-frame artwork is insufficient
+## 3. Comic-book commentary — no spoken voices
+
+- Give Pip and Brann distinct, recognizable comic speech bubbles with speaker name or portrait, inked outlines and readable lettering. Use jagged outlines and a brief pop animation for dramatic calls; ordinary remarks use rounded balloons.
+- Show commentary in a designated unobtrusive HUD area, with short-lived player speech bubbles only for special events such as a tackle, a broken seal, a missed shot or a victory. Keep the stone, targets, player indicators and timer unobstructed.
+- Keep lines short, contextual and funny. Avoid repeating a joke within the same match where possible; prioritize scoring and seal-break events over routine play. Cap simultaneous bubbles and respect a commentary-off setting and reduced-motion preference.
+- Example lines (original, adapt freely): “THAT WAS A LOAD-BEARING RUNE!”, “The gate is open! So is his dental plan.”, “That's a tactical concussion!”, “Somebody scrape him off the grass.”, “He shoots! He misses! He blames the wizard.”
+- Use the existing crowd and impact sounds to punctuate the moment; no AI voice, narrated lines, or voice fallback. Optional comic impact lettering such as KRAK! and WHAM! should be brief and clearly distinguishable from spoken dialogue.
+
+## 4. Animation — current 2-frame artwork is insufficient
 The approved still art is strong. Do NOT substitute low-poly GLBs. In `src/render/athletes.ts`, the run animation is `Math.floor(this.phase) % 2`, so it flips between two full-body pose images; front/diagonal run direction changes snap to cardinal, and many other actions reuse sideways throw/stagger/tackle images with rotation or squash. These are known limitations of the original asset kit, not a problem that higher FPS alone can solve.
 
 - New visual deliverable should be real matched multi-frame pose cycles: 6–8 (ideally 8–12) consistent frames per camera-relative run direction, covering contact, weight compression, passing, push-off and flight, then opposite leg. Front/away and diagonals need the correct directional views, not just flipping side sprites. Build from one locked athlete design and stable body proportions, uniform and pivot. Keep the same camera inclination. Avoid generated frames with different faces, duplicate limb positions, or mismatched size. Produce/test one orc cycle first before creating all teams; use dedicated professionally drawn key poses if generated artwork does not maintain continuity.
@@ -35,4 +43,4 @@ The approved still art is strong. Do NOT substitute low-poly GLBs. In `src/rende
 - Source new graphical animation art with ChatGPT/approved original asset workflow; Claude handles engine integration. Do not fabricate completed animation sequences from the existing two images. A real replacement set is future asset work.
 
 ## Acceptance
-Keep the game as beautiful and immediately responsive as the current build. With Chris's approval, actual rules make fortress defenses and time-limited breach windows the central strategy. The deployed game must produce audible source effects and crowd after a real gesture. New animation clips must improve motion in a real game, including accurate all-direction runs, action reads and stable feet. Verify via a recorded or observed match, Gamepad and keyboard; check test suite and production build. Do not deploy automatically. Follow existing manual Publish to Pages workflow after Chris approves the updated build.
+Keep the game as beautiful and immediately responsive as the current build. The approved rules make fortress defenses and time-limited breach windows the central strategy. The deployed game must produce audible source effects and crowd after a real gesture. Cartoon speech bubbles must convey commentary without any spoken voice, remain legible and never obscure important gameplay. New animation clips must improve motion in a real game, including accurate all-direction runs, action reads and stable feet. Verify via a recorded or observed match, Gamepad and keyboard; check test suite and production build. Do not deploy automatically. Follow existing manual Publish to Pages workflow after Chris approves the updated build.
