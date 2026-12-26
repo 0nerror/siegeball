@@ -211,5 +211,9 @@ Single, fully drawn results pictures (not frames). Each is a centered 1024 × 10
 - `public/assets/illustrated/results/graveyard-victory.webp`: 1024 × 1024, character bounds 543 × 922, 90% canvas height, minimum 51px transparent margin. Checked decoded alpha and light/dark backgrounds, entire figure and costume/pose.
 - Skeleton raises its own single skull like a hat with right hand, left on hip, visible clean neck-bones and tattered purple cape; no duplicate head or gore. Green-bronze armor and cyan eyes checked. Slightly more ornate engraved trim than the sprites.
 
+### Graveyard — defeat (12/12)
+- `public/assets/illustrated/results/graveyard-defeat.webp`: 1024 × 1024, character bounds 922 × 801, 78.2% canvas height, minimum 51px transparent margin. Checked decoded alpha and light/dark backgrounds, entire figure and costume/pose.
+- Revised to an actual disassembled pile of bones, boots, armor, and cape, detached skull perched over chest cloth giving a weary humorous look. Width fills 90%, height 78.2%: natural heap proportions are wider than standing poses, so retained full silhouette and 51px side padding rather than distorting or clipping. Skull eye color, cape, clasp, and armor checked; no gore. No live results-screen integration tested.
+
 ### Stage 4 continuation
-11/12 results pictures finished; 39/60 assets cumulatively. Next: Graveyard defeat. Stages 5–6 not started.
+Stage 4 complete: all 12 results illustrations, 40/60 assets cumulatively. Next is Stage 5, Ironjaw `moves-e.webp`, then `moves-w.webp`. Stages 5–6 not started.
