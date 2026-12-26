@@ -225,5 +225,10 @@ Each sheet is 4 × 4 in the specified tall cells. Four independently drawn frame
 - Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, correct exact ground line on every frame, posture and gear inspected against guide, idle and action art, sequence checked in timed playback, four new atlas entries only.
 - Ready catch pose 401px; reach/cup/hug/settle; dip/twist/slip/stride; leap crouch, lift, full 464px stretch and landing; Earthshaker two fists drive down after overhead windup. Right spiked shoulder plate stays on near shoulder. Leap source drawings scaled as a group to match head/body scale; dodge frame 2 has comparatively long stride. Check stone-hand sync and slam timing in gameplay.
 
+### Ironjaw — west (2/8)
+- `public/assets/illustrated/animation-reactions/ironjaw/moves-w.webp`, 1792 × 2048, 16 frames, anchor (224,499), 4 × 4. `catch:W`, `dodge:W`, `leap:W`, `special:W`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, correct exact ground line on every frame, posture and gear inspected against guide, idle and action art, sequence checked in timed playback, four new atlas entries only.
+- Separately drawn left-facing reach/cup/hug/settle, dip/twist/slip/stride, leap with full extension (461px), and Earthshaker slam. Catch settling 401px. Near left shoulder unarmored; right pauldron becomes visible during frontward twist. Special slam is slightly more frontward-facing than east due to body rotation, and catch frame 0 hands are at different heights. Test the hand/stone timing and facing in play.
+
 ### Stage 5 continuation
-1/8 Stage 5 sheets finished; 41/60 assets cumulatively. Next: Ironjaw `moves-w.webp`. Stage 6 not yet started.
+2/8 Stage 5 sheets finished; 42/60 assets cumulatively. Next: Stonewall `moves-e.webp`. Stage 6 not yet started.
