@@ -171,5 +171,9 @@ Single, fully drawn results pictures (not frames). Each is a centered 1024 × 10
 - `public/assets/illustrated/results/ironjaw-victory.webp`: 1024 × 1024, character bounds 787 × 922, 90% canvas height, minimum 51px transparent margin. Checked decoded alpha and light/dark backgrounds, entire figure and costume/pose.
 - Proud roaring double-biceps flex; fanged mouth crest, right spiked shoulder pad and bare left shoulder, tusks and red wraps observed. Cover-style close detail rather than exact sprite line weight. No integration tested.
 
+### Ironjaw — defeat (2/12)
+- `public/assets/illustrated/results/ironjaw-defeat.webp`: 1024 × 1024, character bounds 813 × 922, 90% canvas height, minimum 51px transparent margin. Checked decoded alpha and light/dark backgrounds, entire figure and costume/pose.
+- One-knee ground-punching tantrum, fist down and opposite hand braced; right spiked pauldron and strap retained. Lower leg tucked behind knee; near heel visible. Enlarged kneeling portrait to the same visual height as victory per brief. No integration tested.
+
 ### Stage 4 continuation
-1/12 results pictures finished; 29/60 assets cumulatively. Next: Ironjaw defeat. Stages 5–6 not started.
+2/12 results pictures finished; 30/60 assets cumulatively. Next: Stonewall victory. Stages 5–6 not started.
