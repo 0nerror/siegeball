@@ -91,5 +91,10 @@ These are separately drawn complete-character frames, not jointed parts or rotat
 - Checklist: original idle, scale guide and win art inspected; 282 px standing size; purple and gold costume, hair, goggles, own-right spring bracer and own-right single knee pad preserved. Ears droop, shoulders shrug, points accusingly, returns; goblin grabs his own flexible ear tips and pulls them down over eyes, then partially opens them. Hips centered, soles grounded, no added effects, clean alpha verified, exact grid and atlas bounds, dark/light previews and timed playback checked. New assets only.
 - Uncertainty: the ears are comically flexible and fold inward farther than usual; slight adjustment in the head and grin across the loop. Verify effect at 100–150 px gameplay scale.
 
+### Redhorn — win (complete)
+- `public/assets/illustrated/animation-reactions/redhorn/win-s.webp`: 1792 × 1920, 16 drawn front-facing frames, 448 × 480 cells, anchor (224,467). `celebrate:S` eight looping frames at 110 ms; `victory:S` eight looping frames at 130 ms.
+- Checklist: original idle, scale guide and action artwork viewed; normal upright 340 px; original russet fur, horns, nose ring, red cream skull jersey, shoulder plates, split cloven hooves (no boots). Alternating hoof lifts, head/horn tosses, proud bellow with both fists high. All silhouettes complete and grounded on at least one hoof, hips centered; exact alpha WebP grid and atlas measured, dark/light previews inspected, timed loops sampled. New assets only.
+- Uncertainty: head and horn perspective varies as he turns and rears; the loop is a grounded stomp and pump, no full airborne hop. Check game integration for motion readability.
+
 ### Stage 2 continuation
-Next sheet: Redhorn `win-s.webp`, then Redhorn `lose-s.webp`, Graveyard win and lose. Stage 1 complete; stages 3–6 not started.
+Next sheet: Redhorn `lose-s.webp`, then Graveyard win and lose. Stage 1 complete; stages 3–6 not started.

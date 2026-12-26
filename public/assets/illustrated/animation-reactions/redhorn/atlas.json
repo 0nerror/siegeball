@@ -390,6 +390,358 @@
       ],
       "qualityNote": "Individually illustrated frames; inspect in gameplay for timing and transitional alignment.",
       "sha256": "26a1ff202d8eaa3198e6111dbb3d8bbf5eadbdecc9d55dea095ff11a4bb2e21c"
+    },
+    "celebrate:S": {
+      "file": "win-s.webp",
+      "imageSize": [
+        1792,
+        1920
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "cell": [
+            0,
+            0,
+            448,
+            480
+          ],
+          "anchor": [
+            224,
+            467
+          ],
+          "opaqueBounds": [
+            88,
+            128,
+            272,
+            340
+          ],
+          "sourceIndex": 0,
+          "durationMs": 110
+        },
+        {
+          "cell": [
+            448,
+            0,
+            448,
+            480
+          ],
+          "anchor": [
+            224,
+            467
+          ],
+          "opaqueBounds": [
+            80,
+            131,
+            257,
+            337
+          ],
+          "sourceIndex": 1,
+          "durationMs": 110
+        },
+        {
+          "cell": [
+            896,
+            0,
+            448,
+            480
+          ],
+          "anchor": [
+            224,
+            467
+          ],
+          "opaqueBounds": [
+            83,
+            151,
+            283,
+            317
+          ],
+          "sourceIndex": 2,
+          "durationMs": 110
+        },
+        {
+          "cell": [
+            1344,
+            0,
+            448,
+            480
+          ],
+          "anchor": [
+            224,
+            467
+          ],
+          "opaqueBounds": [
+            88,
+            127,
+            273,
+            341
+          ],
+          "sourceIndex": 3,
+          "durationMs": 110
+        },
+        {
+          "cell": [
+            0,
+            480,
+            448,
+            480
+          ],
+          "anchor": [
+            224,
+            467
+          ],
+          "opaqueBounds": [
+            87,
+            127,
+            275,
+            341
+          ],
+          "sourceIndex": 4,
+          "durationMs": 110
+        },
+        {
+          "cell": [
+            448,
+            480,
+            448,
+            480
+          ],
+          "anchor": [
+            224,
+            467
+          ],
+          "opaqueBounds": [
+            109,
+            126,
+            255,
+            342
+          ],
+          "sourceIndex": 5,
+          "durationMs": 110
+        },
+        {
+          "cell": [
+            896,
+            480,
+            448,
+            480
+          ],
+          "anchor": [
+            224,
+            467
+          ],
+          "opaqueBounds": [
+            81,
+            138,
+            286,
+            330
+          ],
+          "sourceIndex": 6,
+          "durationMs": 110
+        },
+        {
+          "cell": [
+            1344,
+            480,
+            448,
+            480
+          ],
+          "anchor": [
+            224,
+            467
+          ],
+          "opaqueBounds": [
+            89,
+            127,
+            270,
+            341
+          ],
+          "sourceIndex": 7,
+          "durationMs": 110
+        }
+      ],
+      "qualityNote": "Individually illustrated frames; inspect in gameplay for timing and transitional alignment.",
+      "sha256": "969f0e319a28b2e5447ac98aea14a2b33c2d7ce74875900df218b8fec4b3f8ac"
+    },
+    "victory:S": {
+      "file": "win-s.webp",
+      "imageSize": [
+        1792,
+        1920
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "cell": [
+            0,
+            960,
+            448,
+            480
+          ],
+          "anchor": [
+            224,
+            467
+          ],
+          "opaqueBounds": [
+            81,
+            128,
+            287,
+            340
+          ],
+          "sourceIndex": 8,
+          "durationMs": 130
+        },
+        {
+          "cell": [
+            448,
+            960,
+            448,
+            480
+          ],
+          "anchor": [
+            224,
+            467
+          ],
+          "opaqueBounds": [
+            80,
+            120,
+            289,
+            348
+          ],
+          "sourceIndex": 9,
+          "durationMs": 130
+        },
+        {
+          "cell": [
+            896,
+            960,
+            448,
+            480
+          ],
+          "anchor": [
+            224,
+            467
+          ],
+          "opaqueBounds": [
+            96,
+            97,
+            256,
+            371
+          ],
+          "sourceIndex": 10,
+          "durationMs": 130
+        },
+        {
+          "cell": [
+            1344,
+            960,
+            448,
+            480
+          ],
+          "anchor": [
+            224,
+            467
+          ],
+          "opaqueBounds": [
+            81,
+            126,
+            287,
+            342
+          ],
+          "sourceIndex": 11,
+          "durationMs": 130
+        },
+        {
+          "cell": [
+            0,
+            1440,
+            448,
+            480
+          ],
+          "anchor": [
+            224,
+            467
+          ],
+          "opaqueBounds": [
+            82,
+            123,
+            284,
+            345
+          ],
+          "sourceIndex": 12,
+          "durationMs": 130
+        },
+        {
+          "cell": [
+            448,
+            1440,
+            448,
+            480
+          ],
+          "anchor": [
+            224,
+            467
+          ],
+          "opaqueBounds": [
+            77,
+            138,
+            294,
+            330
+          ],
+          "sourceIndex": 13,
+          "durationMs": 130
+        },
+        {
+          "cell": [
+            896,
+            1440,
+            448,
+            480
+          ],
+          "anchor": [
+            224,
+            467
+          ],
+          "opaqueBounds": [
+            79,
+            115,
+            291,
+            353
+          ],
+          "sourceIndex": 14,
+          "durationMs": 130
+        },
+        {
+          "cell": [
+            1344,
+            1440,
+            448,
+            480
+          ],
+          "anchor": [
+            224,
+            467
+          ],
+          "opaqueBounds": [
+            78,
+            120,
+            292,
+            348
+          ],
+          "sourceIndex": 15,
+          "durationMs": 130
+        }
+      ],
+      "qualityNote": "Individually illustrated frames; inspect in gameplay for timing and transitional alignment.",
+      "sha256": "969f0e319a28b2e5447ac98aea14a2b33c2d7ce74875900df218b8fec4b3f8ac"
     }
   }
 }
