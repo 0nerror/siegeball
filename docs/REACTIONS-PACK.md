@@ -162,5 +162,58 @@ These are separately drawn complete-character frames, not jointed parts or rotat
 ### Stage 3 complete
 All six teams have the new east knockdown sheet; Ironjaw and Scrapheap also have separately drawn west sheets. Stages 1–3 now total 28 sheets / 400 frames.
 
-### Stage 3 continuation
-Next: Stage 4, Ironjaw `public/assets/illustrated/results/ironjaw-victory.webp`, followed by `ironjaw-defeat.webp`. Then the remaining five teams in the brief’s order. Stages 1–3 complete; stages 4–6 not started.
+## Stage 4 — Results screen illustrations
+
+Single, fully drawn results pictures (not frames). Each is a centered 1024 × 1024 WebP with transparent alpha. Original cover/idle art and Stage 2 pose references reviewed; no trophies, props, text or scenery. Animation row/anchor/playback checks are not applicable to stills. No atlas/game code edits.
+
+
+### Ironjaw — victory (1/12)
+- `public/assets/illustrated/results/ironjaw-victory.webp`: 1024 × 1024, character bounds 787 × 922, 90% canvas height, minimum 51px transparent margin. Checked decoded alpha and light/dark backgrounds, entire figure and costume/pose.
+- Proud roaring double-biceps flex; fanged mouth crest, right spiked shoulder pad and bare left shoulder, tusks and red wraps observed. Cover-style close detail rather than exact sprite line weight. No integration tested.
+
+### Ironjaw — defeat (2/12)
+- `public/assets/illustrated/results/ironjaw-defeat.webp`: 1024 × 1024, character bounds 813 × 922, 90% canvas height, minimum 51px transparent margin. Checked decoded alpha and light/dark backgrounds, entire figure and costume/pose.
+- One-knee ground-punching tantrum, fist down and opposite hand braced; right spiked pauldron and strap retained. Lower leg tucked behind knee; near heel visible. Enlarged kneeling portrait to the same visual height as victory per brief. No integration tested.
+
+### Stonewall — victory (3/12)
+- `public/assets/illustrated/results/stonewall-victory.webp`: 1024 × 1024, character bounds 736 × 922, 90% canvas height, minimum 51px transparent margin. Checked decoded alpha and light/dark backgrounds, entire figure and costume/pose.
+- Fists planted on hips, chin thrown back in booming laughter, paired braided beard, blue and gold mountain-crest jersey and bandage wraps. Slightly more elaborate rivets/texture than sprites as intended for cover-style illustration.
+
+### Stonewall — defeat (4/12)
+- `public/assets/illustrated/results/stonewall-defeat.webp`: 1024 × 1024, character bounds 861 × 922, 90% canvas height, minimum 51px transparent margin. Checked decoded alpha and light/dark backgrounds, entire figure and costume/pose.
+- Seated with elbows on knees and both fists squashing the beard/chin, exaggerated scowl; both boots and round gold knee plates visible. Enlarged seated pose per sizing brief. Both shoulders and team colors retained.
+
+### Silverwind — victory (5/12)
+- `public/assets/illustrated/results/silverwind-victory.webp`: 1024 × 1024, character bounds 544 × 922, 90% canvas height, minimum 51px transparent margin. Checked decoded alpha and light/dark backgrounds, entire figure and costume/pose.
+- Smug blow-kiss toward viewer, elegant hip shift and outstretched palm, windswept blonde hair and green/gold feather-armored costume. No hearts or effects.
+
+### Silverwind — defeat (6/12)
+- `public/assets/illustrated/results/silverwind-defeat.webp`: 1024 × 1024, character bounds 766 × 922, 90% canvas height, minimum 51px transparent margin. Checked decoded alpha and light/dark backgrounds, entire figure and costume/pose.
+- Overacted kneeling swoon, one hand on brow and one on heart, both knee plates and boots visible. Costume remains recognizable, though the bronze buckle is rendered more rectangular than the round buckle in the victory picture (minor detail difference).
+
+### Scrapheap — victory (7/12)
+- `public/assets/illustrated/results/scrapheap-victory.webp`: 1024 × 1024, character bounds 686 × 922, 90% canvas height, minimum 51px transparent margin. Checked decoded alpha and light/dark backgrounds, entire figure and costume/pose.
+- Manic cackling jig, raised right knee and reaching right hand, goggles on forehead, purple-and-gold gear crest. Exactly one spring around own right forearm and one bronze pad on own right knee; other knee is bare green.
+
+### Scrapheap — defeat (8/12)
+- `public/assets/illustrated/results/scrapheap-defeat.webp`: 1024 × 1024, character bounds 624 × 922, 90% canvas height, minimum 51px transparent margin. Checked decoded alpha and light/dark backgrounds, entire figure and costume/pose.
+- Pulls both ears over his eyes like an improvised blindfold, spectacles remain on forehead, exaggerated open-mouthed despair; right coil and right knee plate only, left cuff and exposed left knee. Costume checked in both pictures. No integration tested.
+
+### Redhorn — victory (9/12)
+- `public/assets/illustrated/results/redhorn-victory.webp`: 1024 × 1024, character bounds 746 × 922, 90% canvas height, minimum 51px transparent margin. Checked decoded alpha and light/dark backgrounds, entire figure and costume/pose.
+- Reared chest, raised fists, giant jubilant bellow; horns, red jersey with bull crest, bronze gear and two anatomically split hooves checked. Shoulder engravings more detailed than sprites in the cover-art manner.
+
+### Redhorn — defeat (10/12)
+- `public/assets/illustrated/results/redhorn-defeat.webp`: 1024 × 1024, character bounds 922 × 906, 88.5% canvas height, minimum 51px transparent margin. Checked decoded alpha and light/dark backgrounds, entire figure and costume/pose.
+- Comically glum seated bull with sagging shoulders and muzzle, both cloven hoof soles plainly split rather than boots. The width of the sitting silhouette limits height to 88.5%, still near the requested 90%, preserving a 51px margin.
+
+### Graveyard — victory (11/12)
+- `public/assets/illustrated/results/graveyard-victory.webp`: 1024 × 1024, character bounds 543 × 922, 90% canvas height, minimum 51px transparent margin. Checked decoded alpha and light/dark backgrounds, entire figure and costume/pose.
+- Skeleton raises its own single skull like a hat with right hand, left on hip, visible clean neck-bones and tattered purple cape; no duplicate head or gore. Green-bronze armor and cyan eyes checked. Slightly more ornate engraved trim than the sprites.
+
+### Graveyard — defeat (12/12)
+- `public/assets/illustrated/results/graveyard-defeat.webp`: 1024 × 1024, character bounds 922 × 801, 78.2% canvas height, minimum 51px transparent margin. Checked decoded alpha and light/dark backgrounds, entire figure and costume/pose.
+- Revised to an actual disassembled pile of bones, boots, armor, and cape, detached skull perched over chest cloth giving a weary humorous look. Width fills 90%, height 78.2%: natural heap proportions are wider than standing poses, so retained full silhouette and 51px side padding rather than distorting or clipping. Skull eye color, cape, clasp, and armor checked; no gore. No live results-screen integration tested.
+
+### Stage 4 continuation
+Stage 4 complete: all 12 results illustrations, 40/60 assets cumulatively. Next is Stage 5, Ironjaw `moves-e.webp`, then `moves-w.webp`. Stages 5–6 not started.

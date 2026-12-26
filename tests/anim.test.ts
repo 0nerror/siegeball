@@ -112,6 +112,9 @@ describe('animation packs on disk', () => {
       for (const a of loops) expect(clips[`${a}:S`]?.loop, `${team} ${a}`).toBe(true);
     }
   });
+  it('has a winning and a losing picture for every team', () => {
+    for (const team of Object.keys(ANIMATION_PACKS)) for (const k of ['victory', 'defeat']) expect(existsSync(new URL(`results/${team}-${k}.webp`, root)), `${team} ${k}`).toBe(true);
+  });
   it('keeps art on trial out of the game', () => {
     const live = new Set(packs.map(({ p }) => p.folder));
     for (const p of Object.values(TRIAL_PACKS).flat()) {

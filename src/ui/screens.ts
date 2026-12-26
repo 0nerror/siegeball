@@ -9,7 +9,7 @@ import type { Match } from '../sim/match';
 import type { AthleteStats, Difficulty, Rules, Side } from '../sim/types';
 import { button, choice, h, onOff } from './dom';
 import { careerScreen, seasonScreen } from './modes';
-import { figure, teamPicker } from './picker';
+import { figure, outcome, teamPicker } from './picker';
 import { settingsScreen } from './settings';
 
 export const DIFFICULTIES: { v: Difficulty; label: string; hint: string }[] = [
@@ -169,13 +169,14 @@ export function resultsScreen(app: App, m: Match, spec: MatchSpec, extra: HTMLEl
   const line = [s.goals && (m.siege ? `${s.goals} breach${s.goals > 1 ? 'es' : ''}` : `${s.goals} goal${s.goals > 1 ? 's' : ''}`), s.seals && `${s.seals} ward${s.seals > 1 ? 's' : ''}`, s.assists && `${s.assists} assist${s.assists > 1 ? 's' : ''}`, s.saves && `${s.saves} save${s.saves > 1 ? 's' : ''}`, s.knockouts && `${s.knockouts} knockout${s.knockouts > 1 ? 's' : ''}`].filter(Boolean).join(', ');
   const face = h('img', { alt: '' });
   void portrait(mvp.team.id, 420, 0.72).then((u) => { face.src = u; });
-  const el = h('section', { class: 'panel results', role: 'dialog', 'aria-label': 'Result' },
+  const sheet = h('section', { class: 'panel results', role: 'dialog', 'aria-label': 'Result' },
     h('h1', null, title), h('p', { class: 'sub' }, `${m.cfg.teams[w].name} take it${m.period === 3 ? ' in overtime' : ''}.`), bigScore(m), extra,
     h('div', { class: 'res-body' }, statTable(m),
       h('div', { class: 'mvp', style: `--team:${mvp.team.colors.primary};--accent:${mvp.team.colors.accent}` }, face, h('div', null, h('small', null, 'Player of the match'), h('strong', null, mvp.def.name), h('p', null, `${ROLE_NAMES[mvp.role]}, ${mvp.team.name}`), h('p', null, line || 'Mostly shouting')))),
     h('div', { class: 'actions' }, spec.next ? button(spec.next.label, spec.next.run, 'btn primary', { 'data-focus': true }) : [
       button('Rematch', () => app.rematch(), 'btn primary', { 'data-focus': true }), button('Change teams', () => { app.quit(); exhibition(app, spec.mode === 'versus'); }), button('Main menu', app.title)]));
-  return { el, back: spec.next ? undefined : app.title };
+  const pic = (side: Side) => outcome(m.cfg.teams[side].id, side === w, side ? 'right' : 'left');
+  return { el: h('div', { class: 'aftermath' }, pic(0), sheet, pic(1)), back: spec.next ? undefined : app.title };
 }
 
 export function helpScreen(app: App): Screen {

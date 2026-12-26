@@ -181,7 +181,16 @@ kbd { font: 800 .92em/1 'Barlow Condensed', sans-serif; display: inline-block; m
 .stats td { width: 4.5rem; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
 .stats th { font-weight: 600; }
 .stats .win { background: var(--maroon); color: #fff; font-weight: 800; }
-.results { width: min(58rem, 96vw); padding-bottom: 0; }
+/* The score sheet with the two teams either side of it, the winners larger. --sheet is its width, --side what is left. */
+.aftermath { --sheet: min(45rem, 96vw); --side: calc((100vw - var(--sheet)) / 2); position: absolute; inset: 0; overflow: hidden; display: grid; place-items: center; }
+.outcome { pointer-events: none; }
+body:has(.aftermath) .hud { visibility: hidden; }
+.aftermath .outcome { --size: min(calc(var(--side) * 1.22), 88vh); position: absolute; bottom: 5vh; width: var(--size); height: var(--size); filter: drop-shadow(0 .5rem .7rem rgb(0 0 0 / .6)); }
+.aftermath .lost { --size: min(calc(var(--side) * 1.02), 64vh); }
+.aftermath .left { left: calc((var(--side) - var(--size)) / 2); animation: from-left .45s cubic-bezier(.2, 1.3, .4, 1) backwards; }
+.aftermath .right { right: calc((var(--side) - var(--size)) / 2); animation: from-right .45s cubic-bezier(.2, 1.3, .4, 1) backwards; }
+@keyframes from-left { from { translate: -60% 0; opacity: 0; } } @keyframes from-right { from { translate: 60% 0; opacity: 0; } }
+.results { width: var(--sheet); padding-bottom: 0; }
 .results > .actions { position: sticky; bottom: 0; margin-inline: -1.6rem; padding: .7rem 0 1.4rem; background: var(--paper); }
 .results .big-score { margin: .2rem 0 .7rem; } .results .big-score b { font-size: 4.4rem; } .results .big-score .crest { height: 4.6rem; width: auto; }
 .results .sub { text-align: center; font-size: 1.35rem; }
@@ -220,7 +229,7 @@ kbd { font: 800 .92em/1 'Barlow Condensed', sans-serif; display: inline-block; m
 .fixtures b { text-align: center; font-weight: 800; }
 .fixtures span:nth-child(2) { text-align: right; }
 .ceremony { display: grid; grid-template-columns: auto minmax(0, 40rem); justify-content: center; align-items: center; gap: 4rem; background: radial-gradient(circle at 60% 40%, var(--team), var(--ink) 75%); }
-.ceremony .figure { height: 88vh; }
+.ceremony .outcome { height: min(88vh, 46vw); filter: drop-shadow(0 .6rem .9rem rgb(0 0 0 / .55)); }
 .ceremony h1 { font-size: 5rem; margin-bottom: .8rem; }
 .ceremony p { font-size: 1.4rem; margin-bottom: .8rem; }
 .ceremony .actions { justify-content: flex-start; }
@@ -396,6 +405,7 @@ kbd { font: 800 .92em/1 'Barlow Condensed', sans-serif; display: inline-block; m
   .venues, .stones { grid-template-columns: repeat(2, 1fr); }
   .moves { grid-template-columns: auto 1fr; }
   .sb-name { min-width: 0; font-size: 1.3rem; }
+  .aftermath { --sheet: min(30rem, 96vw); }
   .bar h1 { font-size: 2.1rem; } .bar { gap: .8rem; padding-inline: 1.2rem; }
   .booth { bottom: 11rem; left: 1.2rem; right: 1.2rem; }
   .prompts { max-width: 60vw; }
@@ -411,12 +421,25 @@ kbd { font: 800 .92em/1 'Barlow Condensed', sans-serif; display: inline-block; m
   .venues { grid-template-columns: repeat(3, 1fr); } .vs { padding-bottom: .6rem; } .vs .crest, .vs svg { height: 3.6rem; width: auto; }
   .team-info { padding-block: .8rem; }
   .poster .figure { height: 40vh; }
+  .results { padding-top: 1rem; } .results h1 { font-size: 2.5rem; } .results .sub { font-size: 1.15rem; } .results .big-score { margin: 0 0 .4rem; gap: 1rem; } .results .big-score b { font-size: 3rem; } .results .big-score .crest { height: 3rem; }
+  .results > .actions { padding: .5rem 0 .9rem; }
   .hud.touch .scoreboard { zoom: .8; } .hud.touch .athlete { zoom: .9; }
   .hud.touch .flash { top: 6.6rem; } .hud.touch .flash.low { top: auto; bottom: 6.6rem; }
   .hud.touch .countdown { top: 5.4rem; zoom: .75; }
   .hud.touch .lesson { width: 21rem; padding: .6rem .9rem .7rem; top: 5.2rem; } .hud.touch .lesson h3 { font-size: 1.5rem; } .hud.touch .lesson p { font-size: 1.12rem; line-height: 1.4; margin-bottom: .4rem; }
   .hud.touch .booth { gap: 1.6rem; } .hud.touch .booth figure, .hud.touch .booth img { width: 3.8rem; } .hud.touch .booth img { height: 3.8rem; }
   .hud.touch .bubble p { font-size: 1.12rem; max-width: 15rem; } .hud.touch .bubble.shout p { font-size: 1.35rem; }
+}
+/* ---- narrow and upright: the teams stand on top of the sheet ---- */
+@media (max-aspect-ratio: 11/10) {
+  .aftermath { --sheet: min(45rem, 96vw); align-items: end; padding-bottom: 1.5vh; }
+  .aftermath .outcome { --size: min(48vw, 27vh); top: 1vh; bottom: auto; } .aftermath .lost { --size: min(40vw, 22vh); top: 6vh; }
+  .aftermath .left { left: 2vw; } .aftermath .right { right: 2vw; }
+  .results { max-height: 70vh; }
+  .ceremony { grid-template-columns: minmax(0, 32rem); align-content: center; justify-items: center; gap: 1rem; padding-inline: 1.5rem; text-align: center; } .ceremony .outcome { height: 42vh; } .ceremony .trophy { display: none; } .ceremony .actions { justify-content: center; }
+}
+@media (max-width: 900px) {
+  .results { padding-inline: 1.4rem; } .results > .actions { margin-inline: -.6rem; gap: .4rem; } .results .btn { font-size: 1.1rem; padding: .65rem 1.4rem .7rem .9rem; }
 }
 /* phones with a notch */
 .sheet-screen, .picker, .setup, .choose, .ceremony { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }

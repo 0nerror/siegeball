@@ -262,6 +262,10 @@ export const scenarios = {
     log(`final ${end.score.join(' to ')} in period ${end.period}`);
     await fast(p, 4); await p.waitForSelector('.results'); await shot('5-results');
     assert.equal(await text(p, '.results h1'), end.score[0] > end.score[1] ? 'Victory' : 'Defeat');
+    // The teams stand either side of the sheet, each on the side of its own score, and neither covers a button.
+    await p.waitForFunction(() => { const i = [...document.querySelectorAll('.aftermath .outcome')]; return i.length === 2 && i.every((x) => x.complete && x.naturalWidth === 1024); }, null, { timeout: 15000 });
+    const [homeWon, art] = [end.score[0] > end.score[1], await p.evaluate(() => { const ids = siegeball.debug.match.cfg.teams.map((t) => t.id); return ['.left', '.right'].map((s, i) => document.querySelector(`.aftermath ${s}`).src.split('/').pop() === `${ids[i]}-victory.webp` ? 'won' : document.querySelector(`.aftermath ${s}`).src.split('/').pop() === `${ids[i]}-defeat.webp` ? 'lost' : 'wrong'); })];
+    assert.deepEqual(art, homeWon ? ['won', 'lost'] : ['lost', 'won']);
     assert.equal(await p.evaluate(() => JSON.parse(localStorage['siegeball.save']).records.played), 1);
     await press(p, 'Enter'); await p.waitForFunction(() => siegeball.debug.match?.now < 5 && siegeball.debug.match.phase === 'warmup', null, { timeout: 45000 });
     assert.deepEqual((await state(p)).score, [0, 0]);

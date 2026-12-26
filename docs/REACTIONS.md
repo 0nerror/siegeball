@@ -28,14 +28,21 @@ The face-first fall and the shock, stage 3 of the brief:
 - **Left:** Ironjaw and Scrapheap use their own left drawings. The other four are mirrored.
 - **Memory:** empty space around each drawing is now cut away on loading, for all drawn art. That offsets the new frames for most teams.
 
+## The results screen
+
+![Results and trophy screens](images/results-pictures.jpg)
+
+The large pictures, stage 4 of the brief, stand either side of the score sheet. Each team is on the side of its own score, and the winners are larger. They are fetched at the final whistle, so they are ready when the sheet appears. If one cannot be loaded, the sheet shows without it. On a narrow upright screen they stand above the sheet.
+
+The winning picture is also on the trophy screen at the end of a championship.
+
 ## Still to draw
 
 | Stage in the brief | Left to do |
 |---|---|
-| 4. Large results pictures | All 12 |
 | 5. Catch, dodge, leap, special move | All 8 sheets |
 | 6. Throws and tackles toward and away | All 12 sheets |
 
-Nothing is broken without these: the game plays its older version of each until the art arrives. Stages 4 to 6 need a little code as well as the art.
+Nothing is broken without these: the game plays its older version of each until the art arrives. Stages 5 and 6 need a little code as well as the art.
 
 One small touch-up, if there are credits to spare: `scrapheap/knockdown-e.webp` has a thin light edge around the figure that the other sheets do not. It cannot be seen at playing size, but would show in a close-up.
