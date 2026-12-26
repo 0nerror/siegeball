@@ -101,5 +101,10 @@ These are separately drawn complete-character frames, not jointed parts or rotat
 - Checklist: idle, scale guide and celebration artwork viewed; standing 340 px, same russet fur, horn shape, nose ring, red breastplate, cream emblem and straps, two clearly exposed split hooves throughout. Sulk is an angry head dip/snort and regain; defeat is a truly seated, hands-on-thighs sad-cow pose, head tilting and slumping. Hips center, soles on ground line, exact alpha WebP grid and atlas measured, dark/light previews inspected and timed loops sampled. New assets only.
 - Uncertainty: no drawn snort cloud (per no effects rule); the snort reads mainly through the lowered muzzle. Head/horn angle changes with the downward nod rather than bending the horns. Check in-game expression readability.
 
+### Graveyard — win (complete)
+- `public/assets/illustrated/animation-reactions/graveyard/win-s.webp`: 1536 × 1664, 16 front-facing drawn frames, 384 × 416 cells, anchor (192,403). `celebrate:S` eight looping frames at 110 ms; `victory:S` eight looping frames at 130 ms.
+- Checklist: original idle, scale guide and action sprites viewed; 282 px standing reference, ivory skull and turquoise eyes, gold sunburst purple tunic, teal-gold armor, tattered cape and original skeletal proportions. Rattling dance with alternating knees and loose elbows; rejected repeated knee lift and drew replacement opposite-knee pose separately. Victory lifts only its own skull in one hand like a hat, then lowers it onto bare neck; one skull in every frame. Ground line and anchor checked, exact transparent WebP grid and atlas bounds, dark/light previews reviewed and both timed loops sampled. New assets only.
+- Uncertainty: individually painted replacement knee pose has slightly different skull ornament/size and a more pronounced cloak sweep; check its transition and skull handling at game scale.
+
 ### Stage 2 continuation
-Next sheet: Graveyard `win-s.webp`, then Graveyard `lose-s.webp`. Stage 1 complete; stages 3–6 not started.
+Next sheet: Graveyard `lose-s.webp`; Stage 1 complete; stages 3–6 not started.
