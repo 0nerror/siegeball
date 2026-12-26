@@ -141,5 +141,11 @@ These are separately drawn complete-character frames, not jointed parts or rotat
 - Checklist: guide, side idle and action references viewed; 282 px standing recovery, single coil on own right forearm, single bronze disk on own right knee. Revision passes corrected leftward belly-down flight and removed visible metallic knee disks from left-facing prone poses (far right knee occluded, visible left knee green); only the far right spring bracer remains visible. Head left boots right, chin-first landing, flat on face, hand slowly lifts and flops; chest push, hands and knees, kneel facing right and ready stance. Right-facing shock with clenched teeth, open fingers, hair and ears raised. Same figure scale, all grounded, checked fall/prone/recovery alignment, exact alpha WebP grid and atlas bounds, timed playback and light/dark previews. New sheet; existing clips unchanged.
 - Uncertainty: the green near knee still has a round outline in a few prone poses, but no bronze disk; prone movement is deliberately small, and chest push is relatively high. Shock poses lean a little. Check these in actual gameplay.
 
+
+### Scrapheap — west (complete)
+- New `knockdown-w.webp`, 1792 × 1280, 4 × 4, 448 × 320 cells, anchor (224,307). Independently drawn west-facing recoil/fall, face-down surrender wave, rise, and rigid shock. Near left cuff/bare knee and far right plated bracer/kneepad observed where visible. Four frames per clip; timings as brief.
+- Checklist: verified 16 occupied cells, exact dimensions and anchors, alpha and padding, relative size, direction/gear, silhouette and sequence on light/dark backgrounds and timed clip playback; atlas adds four W clips without changing existing entries.
+- Uncertainty: shock is very close to full profile, with much of the far arm/leg naturally occluded; the hair and extended knees add slight height. The transition between kneeling and ready turns fairly quickly. No in-game integration/test performed.
+
 ### Stage 3 continuation
-Next sheet: Scrapheap `knockdown-w.webp`, then Redhorn, Graveyard. Stages 1–2 complete; Ironjaw E/W, Stonewall, Silverwind and Scrapheap E complete in Stage 3; stages 4–6 not started.
+Next sheet: Redhorn `knockdown-e.webp`, then Graveyard. Stages 1–2 complete; Ironjaw E/W, Stonewall E, Silverwind E, Scrapheap E/W complete in Stage 3; stages 4–6 not started.
