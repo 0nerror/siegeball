@@ -98,7 +98,7 @@ Two style notes, no redraw needed: Scrapheap stands with feet together when thro
 Same cell sizes, scale, feet position and file layout as now.
 
 1. **Done: jointed side runs for all six teams.** See [JOINTED-ANIMATION.md](JOINTED-ANIMATION.md).
-2. **Hits, falls, winning, losing and the missing moves,** for all six teams. Everything needed is in [REACTIONS-BRIEF.md](REACTIONS-BRIEF.md), which also covers throws and tackles toward (S) and away from (N) the viewer.
+2. **Hits, falls, winning and losing are done** for all six teams; [REACTIONS.md](REACTIONS.md) lists what is left. **The missing moves are next.** Everything needed is in [REACTIONS-BRIEF.md](REACTIONS-BRIEF.md), which also covers throws and tackles toward (S) and away from (N) the viewer.
 
 ### Frame order for every new run
 

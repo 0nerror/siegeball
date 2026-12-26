@@ -13,7 +13,7 @@ import { DIRS, Animator, clipMs } from '/src/render/anim.ts';
 import { loadTeamSprites, releaseTeamSprites, packOptions } from '/src/render/atlas.ts';
 import { TEAM_IDS } from '/src/data/teams.ts';
 const $ = (s) => document.querySelector(s), q = new URLSearchParams(location.search);
-const ACTIONS = ['run', 'idle', 'sprint', 'carry', 'pass', 'windup', 'throw', 'catch', 'leap', 'dodge', 'tackle', 'stagger', 'fall', 'knockout', 'getup', 'celebrate', 'special'];
+const ACTIONS = ['run', 'idle', 'sprint', 'carry', 'pass', 'windup', 'throw', 'catch', 'leap', 'dodge', 'tackle', 'stagger', 'fall', 'knockout', 'getup', 'fall2', 'knockout2', 'getup2', 'shock', 'celebrate', 'victory', 'sulk', 'defeat', 'special'];
 TEAM_IDS.forEach((t) => $('#team').add(new Option(t))); ACTIONS.forEach((t) => $('#act').add(new Option(t)));
 $('#team').value = q.get('team') ?? 'ironjaw'; $('#sp').value = q.get('speed') ?? 6.5; $('#slow').value = q.get('slow') ?? 1; $('#old').checked = q.has('old'); $('#turn').checked = q.has('turn'); $('#all').checked = q.has('all'); $('#trial').checked = q.has('trial');
 const PPU = 110, W = 448, H = 430, H0 = 400;

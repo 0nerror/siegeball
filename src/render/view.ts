@@ -437,7 +437,7 @@ export class GameView {
       case 'leap': V(e.who).punch(2); fx.dust(V(e.who).world.x, V(e.who).world.z, th.dust, 3); break;
       case 'momentum': this.arena.crowd.cheer(0.6); break;
       case 'special': this.special(e); break;
-      case 'hazardhit': { const v = V(e.who); v.flash = 0.8; v.punch(3); fx.word(pick({ steam: ['TOASTY!', 'HOT HOT!'], bumpers: ['BOING!', 'SPROING!'], dustdevil: ['WHEEE!', 'DIZZY!'], barriers: ['BUMP!'], wind: ['WHOOSH!'], mist: ['BRRR!'] }[e.id]), v.world.x, v.height + 1.2, v.world.z, { fill: '#ffe14a', size: 3 }); this.shake(0.3); break; }
+      case 'hazardhit': { const v = V(e.who); v.flash = 0.8; v.punch(3); v.zapped = e.id === 'steam'; fx.word(pick({ steam: ['TOASTY!', 'HOT HOT!'], bumpers: ['BOING!', 'SPROING!'], dustdevil: ['WHEEE!', 'DIZZY!'], barriers: ['BUMP!'], wind: ['WHOOSH!'], mist: ['BRRR!'] }[e.id]), v.world.x, v.height + 1.2, v.world.z, { fill: '#ffe14a', size: 3 }); this.shake(0.3); break; }
       case 'hazard':
         if (e.id === 'bumpers' && e.stage === 'fire') { fx.word('BOING!', e.pos.x, 2.8, e.pos.z, { fill: '#d8ff52', size: 2.8 }); fx.emit({ cell: 'gear', x: e.pos.x, y: 1.2, z: e.pos.z, color: 0xe0b050, n: 4, speed: [2, 5], up: [3, 6], gravity: 14, size: [0.35, 0.25], life: [0.4, 0.8] }); }
         break;
@@ -469,7 +469,7 @@ export class GameView {
       case 'jam': fx.word('+3 SECONDS!', 3, 4.6, this.match.forts[e.side].end * 17, { fill: '#ffe14a', burst: '#e0381c', size: 4.4 }); this.siege?.shudder(e.side); break;
       case 'repel': { const v = V(e.who); v.punch(-1.5); fx.word('BZZT!', v.world.x, v.height + 1, v.world.z, { fill: '#e8d0ff', size: 2.4, life: 0.6 }); break; }
       case 'overload': {
-        const v = V(e.who); v.flash = 0.9; v.punch(-3);
+        const v = V(e.who); v.flash = 0.9; v.punch(-3); v.zapped = true;
         fx.word(pick(['POP!', 'ZAP!', 'TOO SLOW!', 'KA-ZAP!']), v.world.x, v.height + 1.2, v.world.z, { fill: '#fff', burst: '#8a2ad0', size: 3.6 });
         fx.emit({ cell: 'bolt', ...this.at(v), color: 0xe0b0ff, n: 9, speed: [3, 8], up: [0, 6], size: [0.8, 0.2], life: [0.25, 0.5] }, true);
         fx.ring(v.world.x, v.world.z, 0.4, 3, 0xc98bff, 0.35); this.shake(0.4);

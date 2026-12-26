@@ -4,7 +4,7 @@ import { angleDelta, clamp, lerp } from '../sim/math';
 import type { Match } from '../sim/match';
 import type { Athlete } from '../sim/types';
 import { TACKLE } from '../sim/constants';
-import { Animator, tackleStages, DIRS, type Action, type ClipFrame, type Dir } from './anim';
+import { Animator, clipMs, tackleStages, DIRS, type Action, type ClipFrame, type Dir } from './anim';
 import type { Frame, TeamSprites } from './atlas';
 
 const VERT = /* glsl */ `
@@ -108,6 +108,10 @@ export class AthleteView {
   /** A short extra gesture (such as a catch) that plays only when a team has art for it. */
   private gesture: Action | null = null;
   readonly anim = new Animator<Frame>();
+  /** Lying down: which of the two falls this is, and when the body met the ground. */
+  private fall = { t: Infinity, face: false, landed: -1 };
+  /** Zapped or scalded rather than knocked: shake instead of stumbling. Set by the event, cleared on recovery. */
+  zapped = false;
   private squash = 0;
   private squashV = 0;
   private lean = 0;
@@ -189,6 +193,16 @@ export class AthleteView {
     };
     /** Side-on tackle art makes no sense for a lunge straight up or down the screen. */
     const across = Math.abs(right) >= 0.35 || S.anims.has('tackle', dir);
+    /** Face the crowd and act up, each athlete a little out of step with the rest. */
+    const perform = (act: Action) => {
+      const r = find(act, 'S');
+      if (!r.clip.authored) return false;
+      show(A.tick(r, A.current === r.action ? dt : ((a.id * 0.37) % 1) * clipMs(r.clip) / 1000, 0.93 + a.slot * 0.035), r.mirror);
+      return true;
+    };
+    const over = m.phase === 'finished', odd = a.slot % 2 === 1;
+    if (a.state !== 'down') this.fall.t = Infinity;
+    if (a.state !== 'stagger') this.zapped = false;
     this.hand = null;
     if (a.state === 'lunge') this.lunged = true; else if (a.state !== 'recover') this.lunged = false;
     if (this.gesture && (a.state !== 'move' || A.finished)) this.gesture = null;
@@ -262,9 +276,23 @@ export class AthleteView {
         lift += 0.18; lean = this.side * 0.12;
         break;
       case 'stagger':
+        if (this.zapped && S.anims.has('shock', 'E')) { const r = find('shock'); show(A.tick(r, dt), r.mirror); break; }
         if (!pose('stagger')) lean = -this.side * 0.3 * (1 - done) + Math.sin(a.t * 22) * 0.07 * (1 - done);
         break;
       case 'down': {
+        const F = this.fall;
+        if (a.t < F.t) { F.landed = -1; F.face = S.anims.has('fall2', 'E') && Math.random() < 0.5; }
+        F.t = a.t;
+        if (find('fall').clip.authored) {
+          // The rules throw the body up first: stay in the air for as long as it does, and land when it lands.
+          if (F.landed < 0 && a.t > 0.1 && y < 0.03) F.landed = a.t;
+          const down = F.landed < 0 ? Math.min(0.49, a.t * 2.5) : 0.5 + (a.t - F.landed) / 0.36;
+          const up = Math.min(0.6, Math.max(0.3, (a.dur - Math.max(F.landed, 0.4)) * 0.45)), rise = (a.t - (a.dur - up)) / up;
+          if (rise > 0) pose(F.face ? 'getup2' : 'getup', rise);
+          else if (down < 1) pose(F.face ? 'fall2' : 'fall', down);
+          else { const r = find(F.face ? 'knockout2' : 'knockout'); show(A.tick(r, dt), r.mirror); }
+          break;
+        }
         const fall = clamp(a.t / 0.32, 0, 1), rise = clamp((a.t - (a.dur - 0.35)) / 0.35, 0, 1);
         const drawn = rise > 0 ? pose('getup', rise) : fall < 1 ? pose('fall', fall) : pose('knockout', clamp((a.t - 0.32) / Math.max(0.1, a.dur - 0.67), 0, 1));
         if (drawn) break;
@@ -277,13 +305,14 @@ export class AthleteView {
         break;
       }
       case 'cheer': {
-        if (S.anims.has('celebrate', dir)) { const r = find('celebrate'); show(A.tick(r, dt), r.mirror); break; }
+        if (perform(over && !odd ? 'victory' : 'celebrate')) break;
         const beat = Math.floor(time * 3.2 + a.id * 0.37) % 2, r = beat ? find('windup') : find('idle', a.id % 2 ? 'SE' : 'SW');
         show(A.sync(r, 0), r.mirror);
         hop = Math.abs(Math.sin((time * 3.2 + a.id * 0.37) * Math.PI)) * 0.55;
         break;
       }
       case 'sulk': {
+        if (perform(over && !odd ? 'defeat' : 'sulk')) break;
         const r = find('sulk', a.id % 3 === 0 ? 'S' : 'N');
         show(A.tick(r, dt), r.mirror);
         if (!r.clip.authored) { sy = 0.95; lean = Math.sin(time * 1.4 + a.id) * 0.03; }

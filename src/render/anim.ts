@@ -6,7 +6,9 @@ export const DIRS = ['S', 'SE', 'E', 'NE', 'N', 'NW', 'W', 'SW'] as const;
 export type Dir = (typeof DIRS)[number];
 export type Action =
   | 'idle' | 'run' | 'sprint' | 'carry' | 'pass' | 'windup' | 'throw' | 'catch' | 'leap' | 'dodge' | 'tackle'
-  | 'stagger' | 'fall' | 'knockout' | 'getup' | 'celebrate' | 'sulk' | 'special';
+  | 'stagger' | 'fall' | 'knockout' | 'getup' | 'celebrate' | 'sulk' | 'special'
+  /** At the final whistle, and a second way to go down. 'shock' is being zapped or scalded on your feet. */
+  | 'victory' | 'defeat' | 'fall2' | 'knockout2' | 'getup2' | 'shock';
 
 export interface ClipFrame<F> {
   frame: F;
@@ -60,6 +62,7 @@ export function frameAt(c: Clip<unknown>, phase: number): number {
 const FALLBACK: Partial<Record<Action, Action>> = {
   sprint: 'run', carry: 'run', pass: 'throw', throw: 'windup', catch: 'idle', leap: 'windup', dodge: 'idle',
   fall: 'stagger', knockout: 'fall', getup: 'knockout', celebrate: 'windup', sulk: 'idle', special: 'windup', run: 'idle',
+  victory: 'celebrate', defeat: 'sulk', fall2: 'fall', knockout2: 'knockout', getup2: 'getup', shock: 'stagger',
 };
 const MOVING = new Set<Action>(['run', 'sprint', 'carry']);
 const CARDINAL: Record<Dir, Dir> = { S: 'S', SE: 'E', E: 'E', NE: 'E', N: 'N', NW: 'W', W: 'W', SW: 'W' };
@@ -159,4 +162,5 @@ export class Animator<F> {
     return c.frames[to]!;
   }
   get finished() { return this.done; }
+  get current() { return this.action; }
 }

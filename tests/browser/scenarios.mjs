@@ -156,15 +156,24 @@ export const scenarios = {
       await p.getByRole('button', { name: 'Kick off' }).click(); await inMatch(p); await fast(p, 6, 'm.phase==="play"'); await frames(p, 6);
     };
     const drawn = () => p.evaluate(() => { const { view, match } = siegeball.debug; return [0, 5].map((i) => { const s = view.athletes[i].sprites.anims; const id = match.cfg.teams[i ? 1 : 0].id, own = ['ironjaw', 'scrapheap'].includes(id); // lopsided armour: both sides drawn
-      return [id, ['run', 'windup', 'throw', 'tackle'].filter((a) => s.has(a, 'E') && (!own || a === 'run' || (s.has(a, 'W') && !s.resolve(a, 'W', 'W', -1).mirror))).length]; }); });
+      return [id, ['run', 'windup', 'throw', 'tackle', 'stagger', 'fall', 'knockout', 'getup'].filter((a) => s.has(a, 'E') && (!own || a === 'run' || (s.has(a, 'W') && !s.resolve(a, 'W', 'W', -1).mirror))).length + ['celebrate', 'victory', 'sulk', 'defeat'].filter((a) => s.has(a, 'S')).length]; }); });
     const seen = {};
     for (const [h, a] of [[0, 1], [2, 3], [4, 5]]) { await start(h, a); for (const [t, n] of await drawn()) seen[t] = n; await shot(`${h}${a}`); }
-    assert.equal(Object.keys(seen).length, 6); assert.ok(Object.values(seen).every((n) => n === 4), JSON.stringify(seen));
+    assert.equal(Object.keys(seen).length, 6); assert.ok(Object.values(seen).every((n) => n === 12), JSON.stringify(seen));
+    // A knockout: up in the air, down on the ground, and back up at the end. Then the final whistle.
+    const showing = (id) => p.evaluate((id) => siegeball.debug.view.athletes[id].anim.current.replace('2', ''), id);
+    await p.evaluate(() => { const m = siegeball.debug.match; for (const a of m.athletes) if (a.id !== 7) m.out.add(a.id); m.stagger(m.athletes[7], 0, 1, 5, true); siegeball.debug.session.paused = false; });
+    const till = async (t) => { await p.evaluate((t) => { const s = siegeball.debug.session, a = s.match.athletes[7]; for (let i = 0; i < 400 && a.state === 'down' && a.t < t; i++) s.frame({ render() {} }, 1 / 60); }, t); };
+    await till(0.4); assert.equal(await showing(7), 'fall'); assert.ok(await p.evaluate(() => siegeball.debug.match.athletes[7].pos.y > 0.3));
+    await till(1.6); assert.equal(await showing(7), 'knockout'); await till(3.7); assert.equal(await showing(7), 'getup');
+    await p.evaluate(() => { const m = siegeball.debug.match; m.out.clear(); m.stagger(m.athletes[8], 0, 1, 5, true); m.concede(1); }); await fast(p, 1);
+    assert.deepEqual([await showing(0), await showing(1), await showing(5), await showing(6)], ['victory', 'celebrate', 'defeat', 'sulk']); await shot('whistle');
+    await fast(p, 4); assert.equal(await showing(8), 'sulk', 'whoever was out cold joins in');
     p.removeAllListeners('console'); p.removeAllListeners('response'); // the failures below are ours
     await ctx.route('**/animation-*/**', (r) => r.abort());
     await start(0, 4); assert.deepEqual((await drawn()).map((x) => x[1]), [0, 0]);
     await fast(p, 20); await frames(p, 4); assert.ok((await state(p)).now > 10); await ctx.unroute('**/animation-*/**');
-    log('six teams with drawn run, throw and tackle; plays on with key poses when they fail to load');
+    log('six teams with drawn runs, throws, tackles, falls, wins and losses; plays on with key poses when they fail to load');
   },
 
   /** The original rules still play through, with the gate mouths always open and no wards. */

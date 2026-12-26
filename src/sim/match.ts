@@ -432,6 +432,9 @@ export class Match {
         steer(a, 0, 0, 13);
         if (a.t >= a.dur) {
           setState(a, 'move');
+          // Come round after a score or the final whistle and you join in.
+          if (this.phase === 'finished') setState(a, a.side === this.winner ? 'cheer' : 'sulk');
+          else if (this.phase === 'goal' && this.lastConceded !== null) setState(a, a.side === this.lastConceded ? 'sulk' : 'cheer');
           a.grit = a.maxGrit; a.safeUntil = now + 1.6;
           this.emit({ type: 'revive', who: a.id });
         }
