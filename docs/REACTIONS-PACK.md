@@ -106,5 +106,12 @@ These are separately drawn complete-character frames, not jointed parts or rotat
 - Checklist: original idle, scale guide and action sprites viewed; 282 px standing reference, ivory skull and turquoise eyes, gold sunburst purple tunic, teal-gold armor, tattered cape and original skeletal proportions. Rattling dance with alternating knees and loose elbows; rejected repeated knee lift and drew replacement opposite-knee pose separately. Victory lifts only its own skull in one hand like a hat, then lowers it onto bare neck; one skull in every frame. Ground line and anchor checked, exact transparent WebP grid and atlas bounds, dark/light previews reviewed and both timed loops sampled. New assets only.
 - Uncertainty: individually painted replacement knee pose has slightly different skull ornament/size and a more pronounced cloak sweep; check its transition and skull handling at game scale.
 
-### Stage 2 continuation
-Next sheet: Graveyard `lose-s.webp`; Stage 1 complete; stages 3–6 not started.
+### Graveyard — loss (complete)
+- `public/assets/illustrated/animation-reactions/graveyard/lose-s.webp`: 1536 × 832, eight front-facing drawn frames, 384 × 416 cells, anchor (192,403). `sulk:S` four looping frames at 260 ms; `defeat:S` four looping frames at 320 ms.
+- Checklist: original idle, size guide and victory drawings used; standing 282 px, matching skull, cyan eyes, purple gold sunburst tunic, teal/gold armor and bone proportions. Sulk has an exaggerated dropped mandible, reaching hand and jaw pushed closed; defeat is a compact disassembled pile of bones, two boots, cape and armor with the single skull on top, sighing. Hips/pile center fixed, all lowest points grounded, clean alpha margins, exact grid, measured atlas bounds, dark and light previews and timed playback inspected. New assets only.
+- Uncertainty: the bone heap motion is deliberately tiny (mainly the skull's tilt and mandible); the open jaw in sulk is exaggerated beyond realistic anatomy for comic effect. Verify in game at sprite scale.
+
+**Stage 2 complete.** All 12 win/loss sheets committed and checked; 144 additional drawn frame slots. Stages 1–2 total: 20 sheets, 272 frame slots.
+
+### Stage 3 continuation
+Next sheet: Ironjaw `knockdown-e.webp`, then `knockdown-w.webp`, Stonewall, Silverwind, Scrapheap E/W, Redhorn, Graveyard. Stage 3 not yet started; stages 4–6 not started.
