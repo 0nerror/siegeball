@@ -255,10 +255,10 @@ export class Hud {
     this.lesson.hidden = false;
     if (!s) { this.lesson.replaceChildren(h('h3', null, 'Fully trained'), h('p', null, 'You know everything we know. Keep playing, or pause to leave.')); return; }
     const body = h('p');
-    for (const part of s.text.split(/(\{\w+\})/)) {
+    for (const part of (this.input.lastDevice === 'touch' && s.touch ? s.touch : s.text).split(/(\{\w+\})/)) {
       const a = /^\{(\w+)\}$/.exec(part)?.[1] as Action | undefined;
       if (!a) body.append(part);
-      else if (this.input.lastDevice === 'gamepad' && (a === 'left' || a === 'down' || a === 'right')) continue; // one stick, one prompt
+      else if (this.input.lastDevice !== 'keyboard' && (a === 'left' || a === 'down' || a === 'right')) continue; // one stick, one prompt
       else body.append(h('kbd', null, this.input.prompt(a, 'auto')));
     }
     this.lesson.replaceChildren(h('small', null, `Lesson ${t.index + 1} of ${t.count}`), h('h3', null, s.title), body,
