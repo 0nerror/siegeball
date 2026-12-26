@@ -240,5 +240,10 @@ Each sheet is 4 × 4 in the specified tall cells. Four independently drawn frame
 - Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, correct exact ground line on every frame, posture and gear inspected against guide, idle and action art, sequence checked in timed playback, four new atlas entries only.
 - Catch settles at 282px and full stretch leap at 325px. Direct right-facing four-pose sequences, kept green tunic, ivory feathers and leaf hip flaps/pointed boots. Windstep progresses from ready to heels lifted and arms swept behind, finishing on pointed toes leaning forward, with hair flowing back. The final lean is slightly exaggerated and may need match review; lowest toe is grounded. No effect artwork or stone added.
 
+### Scrapheap — east (5/8)
+- `public/assets/illustrated/animation-reactions/scrapheap/moves-e.webp`, 1536 × 1664, 16 frames, anchor (192,403), 4 × 4. `catch:E`, `dodge:E`, `leap:E`, `special:E`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, correct exact ground line on every frame, posture and gear inspected against guide, idle and action art, sequence checked in timed playback, four new atlas entries only.
+- 282px catch settled stance. Corrected leap frame 2 with full overhead reach from a separate drawing (370px extended, body slightly straighter/slimmer than surrounding crouched frames). Single near-side right bronze spring bracer and knee disk, bare green left knee and plain cuff; naturally occluded in some twists. Rocket Toss winds right arm back with protruding tongue, final shoulder twist and aim; wink may read as squint at playing size. No rocket drawn. Test leap scale, wind-up and hand/stone alignment in game.
+
 ### Stage 5 continuation
-4/8 Stage 5 sheets finished; 44/60 assets cumulatively. Next: Scrapheap `moves-e.webp`, then `moves-w.webp`. Stage 6 not yet started.
+5/8 Stage 5 sheets finished; 45/60 assets cumulatively. Next: Scrapheap `moves-w.webp`. Stage 6 not yet started.
