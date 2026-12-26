@@ -191,5 +191,9 @@ Single, fully drawn results pictures (not frames). Each is a centered 1024 × 10
 - `public/assets/illustrated/results/silverwind-defeat.webp`: 1024 × 1024, character bounds 766 × 922, 90% canvas height, minimum 51px transparent margin. Checked decoded alpha and light/dark backgrounds, entire figure and costume/pose.
 - Overacted kneeling swoon, one hand on brow and one on heart, both knee plates and boots visible. Costume remains recognizable, though the bronze buckle is rendered more rectangular than the round buckle in the victory picture (minor detail difference).
 
+### Scrapheap — victory (7/12)
+- `public/assets/illustrated/results/scrapheap-victory.webp`: 1024 × 1024, character bounds 686 × 922, 90% canvas height, minimum 51px transparent margin. Checked decoded alpha and light/dark backgrounds, entire figure and costume/pose.
+- Manic cackling jig, raised right knee and reaching right hand, goggles on forehead, purple-and-gold gear crest. Exactly one spring around own right forearm and one bronze pad on own right knee; other knee is bare green.
+
 ### Stage 4 continuation
-6/12 results pictures finished; 34/60 assets cumulatively. Next: Scrapheap victory. Stages 5–6 not started.
+7/12 results pictures finished; 35/60 assets cumulatively. Next: Scrapheap defeat. Stages 5–6 not started.
