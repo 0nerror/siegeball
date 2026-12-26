@@ -179,5 +179,9 @@ Single, fully drawn results pictures (not frames). Each is a centered 1024 × 10
 - `public/assets/illustrated/results/stonewall-victory.webp`: 1024 × 1024, character bounds 736 × 922, 90% canvas height, minimum 51px transparent margin. Checked decoded alpha and light/dark backgrounds, entire figure and costume/pose.
 - Fists planted on hips, chin thrown back in booming laughter, paired braided beard, blue and gold mountain-crest jersey and bandage wraps. Slightly more elaborate rivets/texture than sprites as intended for cover-style illustration.
 
+### Stonewall — defeat (4/12)
+- `public/assets/illustrated/results/stonewall-defeat.webp`: 1024 × 1024, character bounds 861 × 922, 90% canvas height, minimum 51px transparent margin. Checked decoded alpha and light/dark backgrounds, entire figure and costume/pose.
+- Seated with elbows on knees and both fists squashing the beard/chin, exaggerated scowl; both boots and round gold knee plates visible. Enlarged seated pose per sizing brief. Both shoulders and team colors retained.
+
 ### Stage 4 continuation
-3/12 results pictures finished; 31/60 assets cumulatively. Next: Stonewall defeat. Stages 5–6 not started.
+4/12 results pictures finished; 32/60 assets cumulatively. Next: Silverwind victory. Stages 5–6 not started.
