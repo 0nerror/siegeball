@@ -156,10 +156,10 @@ export const scenarios = {
       await p.getByRole('button', { name: 'Kick off' }).click(); await inMatch(p); await fast(p, 6, 'm.phase==="play"'); await frames(p, 6);
     };
     const drawn = () => p.evaluate(() => { const { view, match } = siegeball.debug; return [0, 5].map((i) => { const s = view.athletes[i].sprites.anims; const id = match.cfg.teams[i ? 1 : 0].id, own = ['ironjaw', 'scrapheap'].includes(id); // lopsided armour: both sides drawn
-      return [id, ['run', 'windup', 'throw', 'tackle', 'stagger', 'fall', 'knockout', 'getup'].filter((a) => s.has(a, 'E') && (!own || a === 'run' || (s.has(a, 'W') && !s.resolve(a, 'W', 'W', -1).mirror))).length + ['celebrate', 'victory', 'sulk', 'defeat'].filter((a) => s.has(a, 'S')).length]; }); });
+      return [id, ['run', 'windup', 'throw', 'tackle', 'stagger', 'fall', 'knockout', 'getup', 'fall2', 'knockout2', 'getup2', 'shock'].filter((a) => s.has(a, 'E') && (!own || a === 'run' || (s.has(a, 'W') && !s.resolve(a, 'W', 'W', -1).mirror))).length + ['celebrate', 'victory', 'sulk', 'defeat'].filter((a) => s.has(a, 'S')).length]; }); });
     const seen = {};
     for (const [h, a] of [[0, 1], [2, 3], [4, 5]]) { await start(h, a); for (const [t, n] of await drawn()) seen[t] = n; await shot(`${h}${a}`); }
-    assert.equal(Object.keys(seen).length, 6); assert.ok(Object.values(seen).every((n) => n === 12), JSON.stringify(seen));
+    assert.equal(Object.keys(seen).length, 6); assert.ok(Object.values(seen).every((n) => n === 16), JSON.stringify(seen));
     // A knockout: up in the air, down on the ground, and back up at the end. Then the final whistle.
     const showing = (id) => p.evaluate((id) => siegeball.debug.view.athletes[id].anim.current.replace('2', ''), id);
     await p.evaluate(() => { const m = siegeball.debug.match; for (const a of m.athletes) if (a.id !== 7) m.out.add(a.id); m.stagger(m.athletes[7], 0, 1, 5, true); siegeball.debug.session.paused = false; });

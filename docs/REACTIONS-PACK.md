@@ -135,5 +135,32 @@ These are separately drawn complete-character frames, not jointed parts or rotat
 - Checklist: original scale guide, side idle/action viewed, standing recovery 282 px. Matched blonde short swept hair, pointed ears, green leather, ivory feather armor and silver knee guards, green laced boots. Right-facing recoil to left, airborne belly down and chin-first landing, head left boots right. Prone torso and legs remain in place while one arm waves; chest lift, hands and knees, one knee turning right and ready stance. Shock shows clenched teeth, wide eyes and spreading hands, upright with hair slightly raised. Same figure scale, grounded all frames, matched cross-row placements, exact alpha WebP grid/atlas bounds, dark/light previews and timed rows inspected. New assets only.
 - Uncertainty: the initial recoil reads more strongly as the start of the turn than a full spin; shock hair is subtler than Ironjaw's, and standing shock is slightly taller than idle due to stance/hair. Prone face is turned partly toward the camera to emphasize expression. Check actual in-game transitions.
 
+
+### Scrapheap — east (complete)
+- `public/assets/illustrated/animation-reactions/scrapheap/knockdown-e.webp`: 1792 × 1280, 16 individually painted frames, 448 × 320 cells, anchor (224,307). `fall2:E` 4 at 80 ms nonloop; `knockout2:E` 4 at 220 ms loop; `getup2:E` 4 at 150 ms nonloop; `shock:E` 4 at 80 ms loop.
+- Checklist: guide, side idle and action references viewed; 282 px standing recovery, single coil on own right forearm, single bronze disk on own right knee. Revision passes corrected leftward belly-down flight and removed visible metallic knee disks from left-facing prone poses (far right knee occluded, visible left knee green); only the far right spring bracer remains visible. Head left boots right, chin-first landing, flat on face, hand slowly lifts and flops; chest push, hands and knees, kneel facing right and ready stance. Right-facing shock with clenched teeth, open fingers, hair and ears raised. Same figure scale, all grounded, checked fall/prone/recovery alignment, exact alpha WebP grid and atlas bounds, timed playback and light/dark previews. New sheet; existing clips unchanged.
+- Uncertainty: the green near knee still has a round outline in a few prone poses, but no bronze disk; prone movement is deliberately small, and chest push is relatively high. Shock poses lean a little. Check these in actual gameplay.
+
+
+### Scrapheap — west (complete)
+- New `knockdown-w.webp`, 1792 × 1280, 4 × 4, 448 × 320 cells, anchor (224,307). Independently drawn west-facing recoil/fall, face-down surrender wave, rise, and rigid shock. Near left cuff/bare knee and far right plated bracer/kneepad observed where visible. Four frames per clip; timings as brief.
+- Checklist: verified 16 occupied cells, exact dimensions and anchors, alpha and padding, relative size, direction/gear, silhouette and sequence on light/dark backgrounds and timed clip playback; atlas adds four W clips without changing existing entries.
+- Uncertainty: shock is very close to full profile, with much of the far arm/leg naturally occluded; the hair and extended knees add slight height. The transition between kneeling and ready turns fairly quickly. No in-game integration/test performed.
+
+
+### Redhorn — east (complete)
+- New `knockdown-e.webp`, 1792 × 1536, 4 × 4, 448 × 384 cells, anchor (224,371). Sixteen separately drawn frames: backward hit, airborne belly-down turn, chin-first landing, flat face-down knockout and weak wave, push from floor to hands-and-knees, kneel/turn, ready stance, and rigid shock. Revised airborne and first two rise poses for the correct body orientation.
+- Checklist: all cells occupied and padded, exact dimension/ground anchor, transparent WebP decoded and reviewed on dark/light backgrounds, standing ready height 340px; two split cloven hooves visible where not occluded, no boots; directions checked and each row reviewed in timed playback. Four E atlas clips added, existing clips unchanged.
+- Uncertainty: prone body extends somewhat further in impact than in resting knockout (roughly 10% width difference), and the horn/mane silhouette grows slightly in the rigid shock poses (345–365px). Turning toward the viewer between hands-and-knees and the kneel is quick. Test these transitions in-match.
+
+
+### Graveyard — east (complete)
+- New `knockdown-e.webp`, 1792 × 1280, 4 × 4, 448 × 320 cells, anchor (224,307). New normal illustrated poses for the skeleton: right-looking hit/recoil, belly-down flight and chin-first fall to left, face-down help wave, chest-up/hands-and-knees/reorient/ready, and four rigid shock twitches. Tattered purple cape and green-bronze armor retained.
+- Checklist: exact pixel dimensions, 16 occupied cells, alpha/bounds and 5px minimum padding verified after WebP decode, lowest opaque pixel at 307 in every frame, ready stance 282px, head/gear/direction checked, row transitions/loop poses reviewed on light and dark backgrounds and in timed playback; atlas adds the four E clips and keeps prior entries unchanged.
+- Uncertainty: shock height varies 280–300px as spine straightens and knees bend (shock drawings scaled as a group to avoid clipping). The cape changes fold slightly during recovery and the chin/torso turn rapidly; use real-match review. No gameplay integration performed.
+
+### Stage 3 complete
+All six teams have the new east knockdown sheet; Ironjaw and Scrapheap also have separately drawn west sheets. Stages 1–3 now total 28 sheets / 400 frames.
+
 ### Stage 3 continuation
-Next sheet: Scrapheap `knockdown-e.webp`, then Scrapheap W, Redhorn, Graveyard. Stages 1–2 complete; Ironjaw E/W, Stonewall E and Silverwind E complete in Stage 3; stages 4–6 not started.
+Next: Stage 4, Ironjaw `public/assets/illustrated/results/ironjaw-victory.webp`, followed by `ironjaw-defeat.webp`. Then the remaining five teams in the brief’s order. Stages 1–3 complete; stages 4–6 not started.
