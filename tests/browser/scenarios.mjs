@@ -132,7 +132,7 @@ export const scenarios = {
     await p.setViewportSize({ width: 390, height: 844 }); await p.waitForSelector('.pause .warn'); await snap('upright');
     await p.setViewportSize({ width: 844, height: 390 }); await p.waitForFunction(() => !document.querySelector('.pause'));
     // Halftime moves on with a tap anywhere.
-    await p.evaluate(() => { siegeball.debug.match.clock = 0.05; }); await fast(p, 8, 'm.phase==="halftime"'); await fast(p, 1); await p.waitForSelector('.halftime'); await snap('halftime');
+    await p.evaluate(() => { siegeball.debug.match.clock = 0.05; }); await fast(p, 8, 'm.phase==="halftime"'); await fast(p, 1); await p.waitForSelector('.halftime'); await frames(p); await snap('halftime');
     assert.match(await text(p, '.halftime .foot'), /Tap/); assert.ok(!(await p.locator('.tp-btn.main').isVisible())); assert.ok(await p.locator('.tp-pause').isVisible()); await touch('touchStart', [420, 200, 7]); await touch('touchEnd');
     await p.waitForFunction(() => siegeball.debug.match.phase !== 'halftime', null, { timeout: 3000 });
     // A gamepad takes over, and the screen takes it back.
