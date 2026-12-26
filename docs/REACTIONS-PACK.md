@@ -203,5 +203,9 @@ Single, fully drawn results pictures (not frames). Each is a centered 1024 × 10
 - `public/assets/illustrated/results/redhorn-victory.webp`: 1024 × 1024, character bounds 746 × 922, 90% canvas height, minimum 51px transparent margin. Checked decoded alpha and light/dark backgrounds, entire figure and costume/pose.
 - Reared chest, raised fists, giant jubilant bellow; horns, red jersey with bull crest, bronze gear and two anatomically split hooves checked. Shoulder engravings more detailed than sprites in the cover-art manner.
 
+### Redhorn — defeat (10/12)
+- `public/assets/illustrated/results/redhorn-defeat.webp`: 1024 × 1024, character bounds 922 × 906, 88.5% canvas height, minimum 51px transparent margin. Checked decoded alpha and light/dark backgrounds, entire figure and costume/pose.
+- Comically glum seated bull with sagging shoulders and muzzle, both cloven hoof soles plainly split rather than boots. The width of the sitting silhouette limits height to 88.5%, still near the requested 90%, preserving a 51px margin.
+
 ### Stage 4 continuation
-9/12 results pictures finished; 37/60 assets cumulatively. Next: Redhorn defeat. Stages 5–6 not started.
+10/12 results pictures finished; 38/60 assets cumulatively. Next: Graveyard victory. Stages 5–6 not started.
