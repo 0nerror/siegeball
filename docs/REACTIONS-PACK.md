@@ -245,5 +245,10 @@ Each sheet is 4 × 4 in the specified tall cells. Four independently drawn frame
 - Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, correct exact ground line on every frame, posture and gear inspected against guide, idle and action art, sequence checked in timed playback, four new atlas entries only.
 - 282px catch settled stance. Corrected leap frame 2 with full overhead reach from a separate drawing (370px extended, body slightly straighter/slimmer than surrounding crouched frames). Single near-side right bronze spring bracer and knee disk, bare green left knee and plain cuff; naturally occluded in some twists. Rocket Toss winds right arm back with protruding tongue, final shoulder twist and aim; wink may read as squint at playing size. No rocket drawn. Test leap scale, wind-up and hand/stone alignment in game.
 
+### Scrapheap — west (6/8)
+- `public/assets/illustrated/animation-reactions/scrapheap/moves-w.webp`, 1536 × 1664, 16 frames, anchor (192,403), 4 × 4. `catch:W`, `dodge:W`, `leap:W`, `special:W`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, correct exact ground line on every frame, posture and gear inspected against guide, idle and action art, sequence checked in timed playback, four new atlas entries only.
+- Independently drawn west poses, catch settling 282px, full leap approximately 328px (knees remain softer than longer east extended pose). Foreground left cuff/bare knee; right bracer and knee disk visible when the right leg is forward or torso turns. Rocket Toss distinctly winds the far right coil arm back while left arm aims left, final pose with long stride and tongue out. No projectile. Actual wink and stone placement should be checked at gameplay size.
+
 ### Stage 5 continuation
-5/8 Stage 5 sheets finished; 45/60 assets cumulatively. Next: Scrapheap `moves-w.webp`. Stage 6 not yet started.
+6/8 Stage 5 sheets finished; 46/60 assets cumulatively. Next: Redhorn `moves-e.webp`. Stage 6 not yet started.
