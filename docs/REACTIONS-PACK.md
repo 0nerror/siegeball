@@ -199,5 +199,9 @@ Single, fully drawn results pictures (not frames). Each is a centered 1024 × 10
 - `public/assets/illustrated/results/scrapheap-defeat.webp`: 1024 × 1024, character bounds 624 × 922, 90% canvas height, minimum 51px transparent margin. Checked decoded alpha and light/dark backgrounds, entire figure and costume/pose.
 - Pulls both ears over his eyes like an improvised blindfold, spectacles remain on forehead, exaggerated open-mouthed despair; right coil and right knee plate only, left cuff and exposed left knee. Costume checked in both pictures. No integration tested.
 
+### Redhorn — victory (9/12)
+- `public/assets/illustrated/results/redhorn-victory.webp`: 1024 × 1024, character bounds 746 × 922, 90% canvas height, minimum 51px transparent margin. Checked decoded alpha and light/dark backgrounds, entire figure and costume/pose.
+- Reared chest, raised fists, giant jubilant bellow; horns, red jersey with bull crest, bronze gear and two anatomically split hooves checked. Shoulder engravings more detailed than sprites in the cover-art manner.
+
 ### Stage 4 continuation
-8/12 results pictures finished; 36/60 assets cumulatively. Next: Redhorn victory. Stages 5–6 not started.
+9/12 results pictures finished; 37/60 assets cumulatively. Next: Redhorn defeat. Stages 5–6 not started.
