@@ -102,6 +102,19 @@ describe('animation packs on disk', () => {
       if (act === 'tackle') expect(c.frames[4]!.events).toContain('contact');
     }
   });
+  it('gives every team a full set of reactions, and lopsided teams a left-hand set of their own', () => {
+    const once = ['stagger', 'fall', 'getup'], loops = ['celebrate', 'victory', 'sulk', 'defeat'];
+    for (const [team, list] of Object.entries(ANIMATION_PACKS)) {
+      const p = list!.find((q) => q.folder.startsWith('animation-reactions/'))!, own = ['ironjaw', 'scrapheap'].includes(team);
+      const { clips } = JSON.parse(readFileSync(new URL(`${p.folder}/atlas.json`, root), 'utf8')) as { clips: Record<string, { loop: boolean; frames: { cell: number[] }[] }> };
+      expect(!!p.oneSided, team).toBe(own);
+      for (const d of own ? ['E', 'W'] : ['E']) { for (const a of once) expect(clips[`${a}:${d}`]?.loop, `${team} ${a}:${d}`).toBe(false); expect(clips[`knockout:${d}`]?.loop).toBe(true); }
+      for (const a of loops) expect(clips[`${a}:S`]?.loop, `${team} ${a}`).toBe(true);
+      // The second fall comes as a set: a team never goes down one way and gets up the other.
+      for (const d of ['E', 'W']) expect(new Set(['fall2', 'knockout2', 'getup2'].map((a) => !!clips[`${a}:${d}`])).size, `${team} ${d}`).toBe(1);
+      if (own) expect(!!clips['fall2:E']).toBe(!!clips['fall2:W']);
+    }
+  });
   it('keeps art on trial out of the game', () => {
     const live = new Set(packs.map(({ p }) => p.folder));
     for (const p of Object.values(TRIAL_PACKS).flat()) {

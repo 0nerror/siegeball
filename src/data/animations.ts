@@ -36,6 +36,9 @@ type Hands = [number, number][];
 /** Throw and tackle sheets share one layout; only the hands and symmetry differ. Teams with their own W art are never mirrored. */
 const actions = (team: TeamId, E: Hands, W?: Hands): AnimationPack => ({ folder: `animation-actions/${team}`, action: 'throw', hands: { E, W }, oneSided: !!W });
 
+/** Hits, falls, winning and losing. Every clip names its own action; the default is never used. See docs/REACTIONS.md. */
+const reactions = (team: TeamId, oneSided = false): AnimationPack => ({ folder: `animation-reactions/${team}`, action: 'stagger', oneSided });
+
 /**
  * Front and rear sheets hold two landings (0 and 4), each followed by its flight. In the art the leg reaching
  * forward in a flight is the one that lands at the start of the *same* half, so the flights are swapped here:
@@ -65,7 +68,8 @@ export const ANIMATION_PACKS: Partial<Record<TeamId, AnimationPack[]>> = {
   // Baked by scripts/bake-roster.py, like the other three below. The feet are posed for exactly these strides.
   // Different gear on each side, so left and right are baked separately and never mirrored.
   { folder: 'animation-jointed/ironjaw', action: 'run', stride: 4.8, oneSided: true },
-  actions('ironjaw', [[-0.3, 1.23], [-0.49, 1.74], [-0.68, 2.22], [-0.68, 2.69]], [[0.07, 1.27], [-0.22, 1.6], [-0.47, 1.82], [-0.33, 2.67]])],
+  actions('ironjaw', [[-0.3, 1.23], [-0.49, 1.74], [-0.68, 2.22], [-0.68, 2.69]], [[0.07, 1.27], [-0.22, 1.6], [-0.47, 1.82], [-0.33, 2.67]]),
+  reactions('ironjaw', true)],
   // Side-on and diagonal runs have four poses. Strides sit a little under what the drawn feet cover, which keeps
   // the poses from holding long enough to look like a slideshow. See docs/ROSTER-ANIMATION-REPORT.md.
   stonewall: [{
@@ -73,14 +77,16 @@ export const ANIMATION_PACKS: Partial<Record<TeamId, AnimationPack[]>> = {
     skip: { E: 'Replaced by the jointed run below. To go back, remove this line and that pack.', W: 'The same run, mirrored.' },
   },
   { folder: 'animation-jointed/stonewall', action: 'run', stride: 3.5, flip: true },
-    actions('stonewall', [[-0.19, 1.14], [-0.59, 1.5], [-0.64, 1.88], [-0.66, 2]])],
+    actions('stonewall', [[-0.19, 1.14], [-0.59, 1.5], [-0.64, 1.88], [-0.66, 2]]),
+  reactions('stonewall')],
   silverwind: [{
     folder: 'animation-roster/silverwind', action: 'run', stride: 4.5,
     only: { S: [0, 1, 7, 6, 4, 5, 2, 3], N: rightFirst([0, 1, 2, 7, 4, 5, 6, 3]) },
     skip: { E: 'Replaced by the jointed run below. To go back, remove this line and that pack.', W: 'The same run, mirrored.' },
   },
   { folder: 'animation-jointed/silverwind', action: 'run', stride: 5, flip: true },
-    actions('silverwind', [[0.09, 1.57], [-0.53, 1.78], [-0.56, 2.39], [-0.82, 2.56]])],
+    actions('silverwind', [[0.09, 1.57], [-0.53, 1.78], [-0.56, 2.39], [-0.82, 2.56]]),
+  reactions('silverwind')],
   scrapheap: [{
     folder: 'animation-roster/scrapheap', action: 'run', stride: 3.3, maxRate: 3,
     // The spring bracer jumps to the wrong arm on the other frames of these three.
@@ -88,7 +94,8 @@ export const ANIMATION_PACKS: Partial<Record<TeamId, AnimationPack[]>> = {
     skip: { E: 'Replaced by the jointed run below. To go back, remove this line and that pack.', W: 'The same.' },
   },
   { folder: 'animation-jointed/scrapheap', action: 'run', stride: 3.3, maxRate: 3, oneSided: true },
-  actions('scrapheap', [[-0.08, 0.84], [-0.63, 0.99], [-0.41, 1.43], [-0.49, 1.68]], [[0.065, 1.04], [-0.05, 1.01], [-0.26, 1.13], [-0.375, 1.5]])],
+  actions('scrapheap', [[-0.08, 0.84], [-0.63, 0.99], [-0.41, 1.43], [-0.49, 1.68]], [[0.065, 1.04], [-0.05, 1.01], [-0.26, 1.13], [-0.375, 1.5]]),
+  reactions('scrapheap', true)],
   redhorn: [{
     folder: 'animation-roster/redhorn', action: 'run', stride: 5.2,
     // The first true eight-frame diagonals. Their drawn feet cover more ground than the four-pose sheets.
@@ -100,7 +107,8 @@ export const ANIMATION_PACKS: Partial<Record<TeamId, AnimationPack[]>> = {
   },
   // Baked by scripts/bake-jointed.py. The feet are posed for exactly this stride. See docs/JOINTED-ANIMATION.md.
   { folder: 'animation-jointed/redhorn', action: 'run', stride: 5.2, flip: true },
-  actions('redhorn', [[-0.09, 1.72], [-0.39, 2.22], [-0.77, 2.71], [-0.47, 3.13]])],
+  actions('redhorn', [[-0.09, 1.72], [-0.39, 2.22], [-0.77, 2.71], [-0.47, 3.13]]),
+  reactions('redhorn')],
   // N is drawn left foot first; start on the right, as S and the side runs do, so a turn keeps its feet.
   graveyard: [{
     folder: 'animation-roster/graveyard', action: 'run', stride: 5, only: { S: [0, 1, 6, 7, 4, 5, 3, 2], N: [4, 5, 6, 7, 0, 1, 2, 3] },
@@ -108,7 +116,8 @@ export const ANIMATION_PACKS: Partial<Record<TeamId, AnimationPack[]>> = {
   },
   // Baked by scripts/bake-graveyard.py. The feet are posed for exactly this stride.
   { folder: 'animation-jointed/graveyard', action: 'run', stride: 5, flip: true },
-    actions('graveyard', [[0.15, 1.8], [-0.67, 1.85], [-0.65, 2.49], [-0.51, 2.64]])],
+    actions('graveyard', [[0.15, 1.8], [-0.67, 1.85], [-0.65, 2.49], [-0.51, 2.64]]),
+  reactions('graveyard')],
 };
 
 /**

@@ -1,0 +1,36 @@
+# Hits, falls, winning and losing in the game
+
+ChatGPT's art from [REACTIONS-PACK.md](REACTIONS-PACK.md), drawn to [REACTIONS-BRIEF.md](REACTIONS-BRIEF.md). It replaces the old tipped-over single poses and bouncing. No drawing was changed.
+
+![Graveyard and Redhorn](images/reactions-graveyard-redhorn.webp)
+![Ironjaw and Silverwind](images/reactions-ironjaw-silverwind.webp)
+![Scrapheap and Stonewall](images/reactions-scrapheap-stonewall.webp)
+
+## What shows when
+
+| Moment | Drawing |
+|---|---|
+| Hit, still standing | `stagger`, stretched over however long that player stumbles |
+| Knocked out | `fall`, `knockout`, `getup` |
+| Knocked out, second version | `fall2`, `knockout2`, `getup2`, half the time, for teams that have it |
+| Zapped by the stone or scalded by steam | `shock`; teams without it stagger |
+| Just scored, just conceded | `celebrate`, `sulk` |
+| Final whistle | Winners `victory`, losers `defeat`. Two of the five do `celebrate` or `sulk` instead, so a team never moves as one |
+
+- **Falls follow the physics.** A knocked-out player is really thrown into the air for about 0.7 seconds. The flying frame holds until they come down, and the landing frame plays when they land.
+- **Everyone faces the viewer** to celebrate or sulk. Players on a team start at different points and run at slightly different speeds.
+- **Knocked out when the whistle goes?** They get up, then join in.
+- **Hit from the front or behind:** the side drawings are used, facing the way the player last turned.
+- **Left:** Ironjaw and Scrapheap use their own left drawings. The other four are mirrored.
+- **Memory:** empty space around each drawing is now cut away on loading, for all drawn art. That offsets the new frames for most teams.
+
+## Still to draw
+
+| Stage in the brief | Left to do |
+|---|---|
+| 3. Second knockdown and shock | Scrapheap (E and W), Redhorn, Graveyard |
+| 4. Large results pictures | All 12 |
+| 5. Catch, dodge, leap, special move | All 8 sheets |
+| 6. Throws and tackles toward and away | All 12 sheets |
+
+Nothing is broken without these: the game plays its older version of each until the art arrives. The rest of stage 3 is picked up as soon as it is in a team's folder and `atlas.json`. Stages 4 to 6 need a little code as well.

@@ -1,0 +1,139 @@
+# Siegeball reaction and missing-action art pack
+
+Asset-only handoff for [REACTIONS-BRIEF.md](REACTIONS-BRIEF.md). Branch: `assets/reactions`, created from main at `6186f71a21ee091cf264d489ce7f5d57a63b4ba7`. Each delivered sheet is a separate commit with its team's additive atlas data and this handoff. All six size guides, original idle poses and checked-in throw/tackle references are the costume/scale sources; no game code or pre-existing files changed.
+
+These are separately drawn complete-character frames, not jointed parts or rotated idle art. WebP alpha, exact brief grid/cell dimensions, fixed anchor, measured cell-local alpha bounds, clip names and timing per brief. Each finished sheet is checked individually; static registration and authored preview are not a replacement for Claude's in-game motion testing.
+
+## Stage 1 — hit, fall, knockout, get up
+
+
+### Ironjaw — east hits (complete)
+- `public/assets/illustrated/animation-reactions/ironjaw/hits-e.webp`: 2048 × 1792, 16 separately drawn right-facing poses, 512 × 448 cells, anchor (256,435). Rows: stagger (150 ms), fall (80 ms), knockout (220 ms loop), get up (150 ms). Atlas entries `stagger:E`, `fall:E`, `knockout:E`, `getup:E`.
+- Checklist: exact grid, alpha and empty margins; every frame measured and grounded to anchor; gray and white background inspection; reference size/costume inspection; four rows rendered and inspected as timed playback; fall endpoint exactly matches knockout start; near armored shoulder, far bare shoulder; lying head left and boots right. The final rise returns to a standing silhouette.
+- Uncertainty: hand lift during knockout changes the lowest point, so the grounded torso rises/settles slightly in that loop. Hand/boot sizes vary slightly with foreshortening between drawings; check in-game at actual sprite scale. No in-game test or code changes performed.
+
+### Ironjaw — west hits (complete)
+- `public/assets/illustrated/animation-reactions/ironjaw/hits-w.webp`: 2048 × 1792, 16 separately drawn left-facing poses, 512 × 448 cells, anchor (256,435). Rows: stagger (150 ms), fall (80 ms), knockout (220 ms loop), get up (150 ms). Atlas entries `stagger:W`, `fall:W`, `knockout:W`, `getup:W`.
+- Checklist: exact grid, alpha and empty margins; every frame measured and grounded to anchor; gray and white background inspection; reference size/costume inspection; all four rows rendered and checked in timed playback; fall endpoint exactly matches knockout start; near bare shoulder and far armored shoulder, not a mirror of east; lying head right and boots left. Final rise returns to standing silhouette.
+- Uncertainty: small torso repositioning during the knocked-out hand lift and slight variation in hand/boot sizes; verify at actual sprite scale. No in-game test or code changes performed.
+
+### Stonewall — east hits (complete)
+- `public/assets/illustrated/animation-reactions/stonewall/hits-e.webp`: 1792 × 1280, 16 frame slots with individually drawn poses, 448 × 320 cells, anchor (224,307). Rows: stagger (150 ms), fall (80 ms), knockout (220 ms loop), get up (150 ms). Atlas entries `stagger:E`, `fall:E`, `knockout:E`, `getup:E`.
+- Checklist: exact grid and alpha bounds; final standing height 282 px, head/boots kept consistent across the poses; every frame grounded against (224,307), hips centered; right-facing character falls head-left and boots-right; crossed arms, rigid back and boots pointing upward for knockout; matched fall endpoint and KO start; inspected alpha on gray and white backgrounds and cleaned knockout edge halo; rendered all four rows and watched timed playback. No existing assets or game code changed.
+- Uncertainty: knockout loop has deliberately very small movement; the elbow-propped rise shifts feet and shoulders slightly as the hips stay planted. Some subtle head/boot proportion variation may remain; review at actual gameplay scale. No in-game test performed.
+
+### Silverwind — east hits (complete)
+- `public/assets/illustrated/animation-reactions/silverwind/hits-e.webp`: 1792 × 1280, 16 frame slots, 448 × 320 cells, anchor (224,307). Rows: stagger (150 ms), fall (80 ms), knockout (220 ms loop), get up (150 ms). Atlas entries `stagger:E`, `fall:E`, `knockout:E`, `getup:E`.
+- Checklist: guide, idle and existing action art viewed; 282 px standing target, proportional scale across poses; measured grounding and alpha bounds in every cell; facing right, falling head-left and boots-right; exact final fall frame shared with knockout start; hand to forehead, raised knee and small hand lift in knockout; matching silhouette and a subtle return to first loop frame. Inspected sheet on gray and white, all four rows rendered in timed playback and inspected. No existing game code or assets changed.
+- Uncertainty: minor head/boot-size differences between independently drawn rows, and the first recovery frame props the torso on hands rather than elbows. Body positions change slightly as the hands take weight; check motion in-game.
+
+### Scrapheap — east hits (complete)
+- `public/assets/illustrated/animation-reactions/scrapheap/hits-e.webp`: 1792 × 1280, 16 frame slots, 448 × 320 cells, anchor (224,307). Rows: stagger (150 ms), fall (80 ms), knockout (220 ms loop), get up (150 ms). Atlas entries `stagger:E`, `fall:E`, `knockout:E`, `getup:E`.
+- Checklist: guide, original idle and east action sheet inspected; standing height normalized to 282 px, head and boots matched visually; grounded alpha bounds measured for all cells, hips registered; east-facing, falls head-left with boot soles right; large bronze spring on near/right arm and metal pad on near/right knee, far arm and knee simpler. Regenerated the knockout row to flatten pose and eliminate edge halo; fall end exactly shares first knockout drawing, knockout shows four-direction sprawl, grin and small boot/hand twitches. Light/dark transparency previews inspected and all four rows played and inspected at brief timings. No existing files changed relative to main.
+- Uncertainty: middle recovery poses independently drawn and scaled to match the head/boots, some foreshortening remains; first get-up pose braces with near forearm/hand, and the goblin’s goggles stay on his forehead but their crooked angle is quite subtle. Review transitions in real matches.
+
+### Scrapheap — west hits (complete)
+- `public/assets/illustrated/animation-reactions/scrapheap/hits-w.webp`: 1792 × 1280, 16 frame slots, 448 × 320 cells, anchor (224,307). Rows: stagger (150 ms), fall (80 ms), knockout (220 ms loop), get up (150 ms). Atlas entries `stagger:W`, `fall:W`, `knockout:W`, `getup:W`. East clips retained unchanged.
+- Checklist: guide, idle, existing west action and east reaction art inspected; 282 px standing target, same costume with copper spring and round knee pad on far/right limbs and plain near/left limbs; corrected the stagger strip's misplaced gear in an independent redraw. West-facing falling head-right/boots-left, fall end equals knockout start, subtle foot twitch and giddy sprawl, centered hips and measured ground-line/alpha bounds; sheet checked on gray/white and timed animation reviewed. No pre-existing files changed relative to main.
+- Uncertainty: some slight variation in head/boot proportions and visual angle between four individually drawn rows; the recovery sits up and props on forearm/hand rather than strictly both elbows. Crooked goggles remain subtle. Verify motion and gear visibility at actual gameplay scale.
+
+### Redhorn — east hits (complete)
+- `public/assets/illustrated/animation-reactions/redhorn/hits-e.webp`: 1792 × 1536, 16 frame slots, 448 × 384 cells, anchor (224,371). Rows: stagger (150 ms), fall (80 ms), knockout (220 ms loop), get up (150 ms). Atlas entries `stagger:E`, `fall:E`, `knockout:E`, `getup:E`.
+- Checklist: guide, idle and original action sheet viewed; normal standing poses 340 px, body parts matched by proportional scaling; all frames grounded and alpha bounds measured, hips registered, east-facing head-left/back-down fall; matched fall endpoint to knockout start, tongue-out heavy heap with subtle hoof flick; both feet depicted as exposed cloven hooves under armor cuffs; inspected gray/white transparency and watched each row in timed preview. No existing files changed.
+- Uncertainty: hoof split is less obvious when viewing soles edge-on or where legs obscure one another; check readability at game size. Knockout movement is intentionally subtle and body shifts a little as he props himself up. Mild head/armor-angle differences between strips. No in-game test performed.
+
+### Graveyard — east hits (complete)
+- `public/assets/illustrated/animation-reactions/graveyard/hits-e.webp`: 1792 × 1280, 16 frame slots, 448 × 320 cells, anchor (224,307). Rows: stagger (150 ms), fall (80 ms), knockout (220 ms loop), get up (150 ms). Atlas entries `stagger:E`, `fall:E`, `knockout:E`, `getup:E`.
+- Checklist: guide, idle and existing east action reference viewed; standing target 282 px; skeleton costume and skull scale visually matched across rows; exact measured floor/anchor, alpha bounds and clear margins, east-facing falling head-left, back down, feet right. Final fall and initial knockout are identical; hands folded over chest and tiny finger/chest/foot twitches, loop joins; gray/white previews inspected and all four rows sampled in timed playback. No existing files changed.
+- Uncertainty: cape position and ground contact shift as body gets up; slight differences in skull/boot scale across independently drawn strips. Get-up starts supported on a hand/forearm. Check visual transitions in live matches.
+ 
+**Stage 1 complete:** all eight hit/fall/knockout/get-up sheets, including both asymmetric west sheets, pushed in roster order.
+
+## Stage 2 — winning and losing
+
+### Ironjaw — win (complete)
+- `public/assets/illustrated/animation-reactions/ironjaw/win-s.webp`: 1792 × 2048, 16 front-facing drawn frames, 448 × 512 cells, anchor (224,499). `celebrate:S` eight looping frames at 110 ms; `victory:S` eight looping frames at 130 ms.
+- Checklist: original idle, scale guide and action reference viewed; normal upright 401 px, corresponding head and boot proportions, hips centered and every frame grounded; one spiked shoulder on own right (viewer left) with strap, opposite shoulder bare. Alternating chest pounds and roar, double-biceps flex with forward bite and return to flex. Both loops inspected in timed playback and light/dark transparency previews, clean margins, exact grid/atlas and measured bounds; no existing files changed.
+- Uncertainty: bite is a small forward jaw/torso snap, not a large leap; loops have grounded bounces rather than literal hops. Minor dimensional/pose variation between individually drawn frames; check gameplay.
+
+### Ironjaw — loss (complete)
+- `public/assets/illustrated/animation-reactions/ironjaw/lose-s.webp`: 1792 × 1024, eight front-facing drawn frames, 448 × 512 cells, anchor (224,499). `sulk:S` four looping frames at 260 ms; `defeat:S` four looping frames at 320 ms.
+- Checklist: idle, scale guide and previous front victory art referenced; normal standing 401 px, one correctly oriented spiked shoulder, all eight complete silhouettes, same scale; arms crossed, protruding lip, glances and head tilt; one knee down, fist lifted, driven down, and raised again. Hips centered, feet/knee planted, visual loop checked at match speed; dark and white backgrounds checked, exact WebP alpha grid, atlas and bounds verified. No original files changed.
+- Uncertainty: the bottom of the striking fist is very close to the ground line and the other hand and planted foot shift slightly; gameplay check recommended.
+
+### Stonewall — win (complete)
+- `public/assets/illustrated/animation-reactions/stonewall/win-s.webp`: 1536 × 1664, 16 front-facing drawn frames, 384 × 416 cells, anchor (192,403). `celebrate:S` eight looping frames at 110 ms; `victory:S` eight looping frames at 130 ms.
+- Checklist: original idle, size guide and throwing art inspected; standing reference 282 px; same boots, braids, gold shoulder and knee plates, navy jersey and mountain mark; subtle stiff nod and alternating small boot stomps; hands on hips with repeated beard-tossing laugh and return. Atlas, measured bounds, transparent margins and dark/light previews checked; both loops sampled in timed playback. New assets only.
+- Uncertainty: feet and beard shift a small amount between drawings, and laugh is in place not a hop; verify visually in match.
+
+### Stonewall — loss (complete)
+- `public/assets/illustrated/animation-reactions/stonewall/lose-s.webp`: 1536 × 832, eight front-facing drawn frames, 384 × 416 cells, anchor (192,403). `sulk:S` four looping frames at 260 ms; `defeat:S` four looping frames at 320 ms.
+- Checklist: original idle, scale guide, and win artwork referenced; same costume, mountain mark, beard and anatomical scale, 282 px standing; head shakes left/right, then sits low with chin in both fists and sighs. Rejected opaque first draft and used actual alpha correction; all eight isolated silhouettes, ground line and hips aligned; exact WebP dimensions, atlas, bounds, dark/light preview and both timed loops checked. New assets only.
+- Uncertainty: defeat is a low seated squat with the legs splayed (rather than a fully reclined seat), and movement is small, concentrating on his face and shoulders. Check in-game readability.
+
+### Silverwind — win (complete)
+- `public/assets/illustrated/animation-reactions/silverwind/win-s.webp`: 1536 × 1664, 16 drawn frames in a front-facing clip, 384 × 416 cells, anchor (192,403). `celebrate:S` eight looping frames at 110 ms; `victory:S` eight looping frames at 130 ms.
+- Checklist: idle, guide and throw/tackle artwork referenced; standing 282 px; matching blonde hair, feather shoulder/hip armor, forest-green clothing, knee plates and gold-laced boots. Celebration turns through the profiles and rear briefly as an intentional full twirl, ends on front-facing hair flick. Victory has a deep bow and two blown kisses. Repositioned asymmetric silhouettes to center hips, checked exact grid, WebP alpha, dark/light previews, bounds, and both timed loops. New assets only.
+- Uncertainty: twirl is grounded pivoting at the same anchor rather than a hop; no distinct rear three-quarter pose between profile and rear. The bow and kisses use a little natural foot placement variation; verify smoothness at game speed.
+
+### Silverwind — loss (complete)
+- `public/assets/illustrated/animation-reactions/silverwind/lose-s.webp`: 1536 × 832, eight front-facing drawn frames, 384 × 416 cells, anchor (192,403). `sulk:S` four looping frames at 260 ms; `defeat:S` four looping frames at 320 ms.
+- Checklist: idle, size guide, and front-facing win art inspected; height 282 px for normal standing, original head, hair, feather armor, costume and boots preserved. Looking away with hand to brow and haughty head tilt; kneeling on both armored knees, hand to chest, slump and rise. Hips aligned, knees/feet grounded, transparent margins and light/dark backgrounds checked, exact atlas and alpha WebP bounds, timed playback sampled. New assets only.
+- Uncertainty: first two sulk frames are fairly similar; the third head tilt gives the most noticeable gesture, and kneeling loop is more dramatic. Check readability at gameplay scale.
+
+### Scrapheap — win (complete)
+- `public/assets/illustrated/animation-reactions/scrapheap/win-s.webp`: 1536 × 1664, 16 front-facing individually drawn frames, 384 × 416 cells, anchor (192,403). `celebrate:S` eight looping frames at 110 ms; `victory:S` eight looping frames at 130 ms.
+- Checklist: idle, guide, and existing actions inspected; 282 px upright reference, correct purple/gold jersey and goggles, single coil bracer on own right (viewer left) and matching knee pad on the same side, other knee bare. Two frantic hops with arms opening and knees tucked; elbows and knees alternate in cackling jig. Ground placement for stationary frames; intentional hop heights 10–36 px for win-only rule, hips centered by silhouette offsets, exact atlas and transparent WebP dimensions/bounds checked. Both dark/light backgrounds and timed loops inspected. New assets only.
+- Uncertainty: the jump crouch makes his head dip in the tucked-knee pose, and his stance shifts slightly between paintings; the airborne offset is an art-side choice permitted by the brief. Check if the game adds separate vertical movement in this clip.
+
+### Scrapheap — loss (complete)
+- `public/assets/illustrated/animation-reactions/scrapheap/lose-s.webp`: 1536 × 832, eight front-facing individually drawn frames, 384 × 416 cells, anchor (192,403). `sulk:S` four looping frames at 260 ms; `defeat:S` four looping frames at 320 ms.
+- Checklist: original idle, scale guide and win art inspected; 282 px standing size; purple and gold costume, hair, goggles, own-right spring bracer and own-right single knee pad preserved. Ears droop, shoulders shrug, points accusingly, returns; goblin grabs his own flexible ear tips and pulls them down over eyes, then partially opens them. Hips centered, soles grounded, no added effects, clean alpha verified, exact grid and atlas bounds, dark/light previews and timed playback checked. New assets only.
+- Uncertainty: the ears are comically flexible and fold inward farther than usual; slight adjustment in the head and grin across the loop. Verify effect at 100–150 px gameplay scale.
+
+### Redhorn — win (complete)
+- `public/assets/illustrated/animation-reactions/redhorn/win-s.webp`: 1792 × 1920, 16 drawn front-facing frames, 448 × 480 cells, anchor (224,467). `celebrate:S` eight looping frames at 110 ms; `victory:S` eight looping frames at 130 ms.
+- Checklist: original idle, scale guide and action artwork viewed; normal upright 340 px; original russet fur, horns, nose ring, red cream skull jersey, shoulder plates, split cloven hooves (no boots). Alternating hoof lifts, head/horn tosses, proud bellow with both fists high. All silhouettes complete and grounded on at least one hoof, hips centered; exact alpha WebP grid and atlas measured, dark/light previews inspected, timed loops sampled. New assets only.
+- Uncertainty: head and horn perspective varies as he turns and rears; the loop is a grounded stomp and pump, no full airborne hop. Check game integration for motion readability.
+
+### Redhorn — loss (complete)
+- `public/assets/illustrated/animation-reactions/redhorn/lose-s.webp`: 1792 × 960, eight front-facing drawn frames, 448 × 480 cells, anchor (224,467). `sulk:S` four looping frames at 260 ms; `defeat:S` four looping frames at 320 ms.
+- Checklist: idle, scale guide and celebration artwork viewed; standing 340 px, same russet fur, horn shape, nose ring, red breastplate, cream emblem and straps, two clearly exposed split hooves throughout. Sulk is an angry head dip/snort and regain; defeat is a truly seated, hands-on-thighs sad-cow pose, head tilting and slumping. Hips center, soles on ground line, exact alpha WebP grid and atlas measured, dark/light previews inspected and timed loops sampled. New assets only.
+- Uncertainty: no drawn snort cloud (per no effects rule); the snort reads mainly through the lowered muzzle. Head/horn angle changes with the downward nod rather than bending the horns. Check in-game expression readability.
+
+### Graveyard — win (complete)
+- `public/assets/illustrated/animation-reactions/graveyard/win-s.webp`: 1536 × 1664, 16 front-facing drawn frames, 384 × 416 cells, anchor (192,403). `celebrate:S` eight looping frames at 110 ms; `victory:S` eight looping frames at 130 ms.
+- Checklist: original idle, scale guide and action sprites viewed; 282 px standing reference, ivory skull and turquoise eyes, gold sunburst purple tunic, teal-gold armor, tattered cape and original skeletal proportions. Rattling dance with alternating knees and loose elbows; rejected repeated knee lift and drew replacement opposite-knee pose separately. Victory lifts only its own skull in one hand like a hat, then lowers it onto bare neck; one skull in every frame. Ground line and anchor checked, exact transparent WebP grid and atlas bounds, dark/light previews reviewed and both timed loops sampled. New assets only.
+- Uncertainty: individually painted replacement knee pose has slightly different skull ornament/size and a more pronounced cloak sweep; check its transition and skull handling at game scale.
+
+### Graveyard — loss (complete)
+- `public/assets/illustrated/animation-reactions/graveyard/lose-s.webp`: 1536 × 832, eight front-facing drawn frames, 384 × 416 cells, anchor (192,403). `sulk:S` four looping frames at 260 ms; `defeat:S` four looping frames at 320 ms.
+- Checklist: original idle, size guide and victory drawings used; standing 282 px, matching skull, cyan eyes, purple gold sunburst tunic, teal/gold armor and bone proportions. Sulk has an exaggerated dropped mandible, reaching hand and jaw pushed closed; defeat is a compact disassembled pile of bones, two boots, cape and armor with the single skull on top, sighing. Hips/pile center fixed, all lowest points grounded, clean alpha margins, exact grid, measured atlas bounds, dark and light previews and timed playback inspected. New assets only.
+- Uncertainty: the bone heap motion is deliberately tiny (mainly the skull's tilt and mandible); the open jaw in sulk is exaggerated beyond realistic anatomy for comic effect. Verify in game at sprite scale.
+
+**Stage 2 complete.** All 12 win/loss sheets committed and checked; 144 additional drawn frame slots. Stages 1–2 total: 20 sheets, 272 frame slots.
+
+## Stage 3 — alternate knockdown and shock
+
+### Ironjaw — east (complete)
+- `public/assets/illustrated/animation-reactions/ironjaw/knockdown-e.webp`: 2048 × 1792, 16 individually painted frames, 512 × 448 cells, anchor (256,435). `fall2:E` four frames at 80 ms nonloop; `knockout2:E` four frames at 220 ms loop; `getup2:E` four frames at 150 ms nonloop; `shock:E` four frames at 80 ms loop.
+- Checklist: original idle, scale guide, east action reference and original hits used; upright recovery frame 401 px, same boots/head, one correctly sided spiked shoulder. Turn from facing right to flying belly-down, chin-first landing head left and boots right, face-down hand flops/waves, push chest a little up, hands and knees, one knee facing right, return to right-facing stance; hair and fingers bristle, teeth clench in standing shock. Last fall/prone/recovery bounds matched, lowest points grounded, individual hip offsets checked; alpha corrected from initial opaque draft, exact measured grid and atlas, dark/light previews and all four timed animations inspected. New assets only.
+- Uncertainty: the first recovery pose raises chest only a little and the hand remains near the floor; standing shock has slight lean/hair-height variations and looks more like shaking than a rigid freeze. The initial fall twists most clearly on the second frame. Verify in live gameplay.
+
+### Ironjaw — west (complete)
+- `public/assets/illustrated/animation-reactions/ironjaw/knockdown-w.webp`: 2048 × 1792; 16 separately painted frames, 512 × 448 cells, anchor (256,435). `fall2:W` 4 frames at 80 ms nonloop; `knockout2:W` 4 at 220 ms loop; `getup2:W` 4 at 150 ms nonloop; `shock:W` 4 at 80 ms loop.
+- Checklist: original west idle/action and guide viewed; standing recovery 401 px; own left near shoulder bare, only own right far spiked pad, not a mirrored sheet. Corrected initial recoil drawing so he faces left and leans right, turns head right and lands face-down with head right and boots left. Prone wave, chest push, hands and knees, one knee turning left, return to left-facing idle. Replaced shock row with clenched teeth, open fingers and short upright hair. Matched fall/knockout/recovery placement, aligned ground and hips, verified exact alpha WebP grid and atlas/bounds, checked light/dark previews and all timed rows. New assets only.
+- Uncertainty: replacement initial recoil has slightly longer flowing hair and longer-looking silhouette, and shock poses are somewhat more frontal than west idle; exaggerated short spiky topknot and widened eyes are intentional. First recovery chest rise is small. Please verify proportions/flow at gameplay scale.
+
+### Stonewall — east (complete)
+- `public/assets/illustrated/animation-reactions/stonewall/knockdown-e.webp`: 1792 × 1280; 16 individually painted frames, 448 × 320 cells, anchor (224,307). `fall2:E` four frames at 80 ms nonloop; `knockout2:E` four at 220 ms loop; `getup2:E` four at 150 ms nonloop; `shock:E` four at 80 ms loop.
+- Checklist: original idle/action and guide viewed; standing recovery exactly 282 px. Navy mountain emblem tunic, paired gold pauldrons, red braided beard, tattooed arms and wrapped hands, brown boots. Right-facing recoil twists left, belly-down flight, chin-first landing and flat on face, head left boots right; near hand waves and flops with the torso stable; chest pushed up, hands and knees, one knee turning right, ready stance. Shock fingers spread, clenched teeth and bristling ponytail. Checked every ground line and normalized scale, fall-to-prone-to-recovery placement, exact WebP alpha grid and atlas coordinates, dark/light previews and actual timing playback for four clips. New assets only.
+- Uncertainty: frame 0 is more of a backward recoil than a full spin; shock poses lean slightly and raised hair gives 289–299 px height (same physical figure scale as 282 px ready pose). Please check how readable these are in game.
+
+### Silverwind — east (complete)
+- `public/assets/illustrated/animation-reactions/silverwind/knockdown-e.webp`: 1792 × 1280, 16 individually painted frames, 448 × 320 cells, anchor (224,307). `fall2:E` four at 80 ms nonloop; `knockout2:E` four at 220 ms loop; `getup2:E` four at 150 ms nonloop; `shock:E` four at 80 ms loop.
+- Checklist: original scale guide, side idle/action viewed, standing recovery 282 px. Matched blonde short swept hair, pointed ears, green leather, ivory feather armor and silver knee guards, green laced boots. Right-facing recoil to left, airborne belly down and chin-first landing, head left boots right. Prone torso and legs remain in place while one arm waves; chest lift, hands and knees, one knee turning right and ready stance. Shock shows clenched teeth, wide eyes and spreading hands, upright with hair slightly raised. Same figure scale, grounded all frames, matched cross-row placements, exact alpha WebP grid/atlas bounds, dark/light previews and timed rows inspected. New assets only.
+- Uncertainty: the initial recoil reads more strongly as the start of the turn than a full spin; shock hair is subtler than Ironjaw's, and standing shock is slightly taller than idle due to stance/hair. Prone face is turned partly toward the camera to emphasize expression. Check actual in-game transitions.
+
+### Stage 3 continuation
+Next sheet: Scrapheap `knockdown-e.webp`, then Scrapheap W, Redhorn, Graveyard. Stages 1–2 complete; Ironjaw E/W, Stonewall E and Silverwind E complete in Stage 3; stages 4–6 not started.

@@ -81,17 +81,30 @@ export function cutCell(im: HTMLImageElement, cell: Rect, scale = 1): HTMLCanvas
   return c;
 }
 
+/** Cut away the empty part of a cell, which is most of it. Leaves room for the outline. Returns the corner kept and the picture. */
+function trim(c: HTMLCanvasElement, room = 16): [number, number, HTMLCanvasElement] {
+  const { width: w, height: h } = c, a = c.getContext('2d', { willReadFrequently: true })!.getImageData(0, 0, w, h).data;
+  let l = w, r = -1, t = h, b = -1;
+  for (let y = 0, i = 3; y < h; y++) for (let x = 0; x < w; x++, i += 4) if (a[i]) { if (x < l) l = x; if (x > r) r = x; if (y < t) t = y; b = y; }
+  if (r < 0) return [0, 0, c];
+  l = Math.max(0, l - room); t = Math.max(0, t - room); r = Math.min(w, r + 1 + room); b = Math.min(h, b + 1 + room);
+  const out = document.createElement('canvas');
+  out.width = r - l; out.height = b - t;
+  out.getContext('2d')!.drawImage(c, -l, -t);
+  c.width = c.height = 0; // hand the full-size copy back at once; phones are short of canvas memory
+  return [l, t, out];
+}
+
 function toFrame(im: HTMLImageElement, f: FrameMeta, ppu: number): Frame {
-  const c = cutCell(im, f.cell);
+  const [x, y, c] = trim(cutCell(im, f.cell));
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.minFilter = THREE.LinearMipmapLinearFilter;
   tex.generateMipmaps = true;
   tex.anisotropy = 2;
-  const [, , w, h] = f.cell;
   return {
-    tex, w: w / ppu, h: h / ppu, ax: f.anchor[0] / w, ay: 1 - f.anchor[1] / h,
-    top: (f.anchor[1] - f.opaqueBounds[1]) / ppu, px: 1 / w, py: 1 / h, ppu,
+    tex, w: c.width / ppu, h: c.height / ppu, ax: (f.anchor[0] - x) / c.width, ay: 1 - (f.anchor[1] - y) / c.height,
+    top: (f.anchor[1] - f.opaqueBounds[1]) / ppu, px: 1 / c.width, py: 1 / c.height, ppu,
   };
 }
 
