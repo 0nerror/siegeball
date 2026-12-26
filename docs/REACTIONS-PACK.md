@@ -61,5 +61,10 @@ These are separately drawn complete-character frames, not jointed parts or rotat
 - Checklist: idle, scale guide and previous front victory art referenced; normal standing 401 px, one correctly oriented spiked shoulder, all eight complete silhouettes, same scale; arms crossed, protruding lip, glances and head tilt; one knee down, fist lifted, driven down, and raised again. Hips centered, feet/knee planted, visual loop checked at match speed; dark and white backgrounds checked, exact WebP alpha grid, atlas and bounds verified. No original files changed.
 - Uncertainty: the bottom of the striking fist is very close to the ground line and the other hand and planted foot shift slightly; gameplay check recommended.
 
+### Stonewall — win (complete)
+- `public/assets/illustrated/animation-reactions/stonewall/win-s.webp`: 1536 × 1664, 16 front-facing drawn frames, 384 × 416 cells, anchor (192,403). `celebrate:S` eight looping frames at 110 ms; `victory:S` eight looping frames at 130 ms.
+- Checklist: original idle, size guide and throwing art inspected; standing reference 282 px; same boots, braids, gold shoulder and knee plates, navy jersey and mountain mark; subtle stiff nod and alternating small boot stomps; hands on hips with repeated beard-tossing laugh and return. Atlas, measured bounds, transparent margins and dark/light previews checked; both loops sampled in timed playback. New assets only.
+- Uncertainty: feet and beard shift a small amount between drawings, and laugh is in place not a hop; verify visually in match.
+
 ### Stage 2 continuation
-Next sheet: Stonewall `win-s.webp`, then Stonewall `lose-s.webp`, Silverwind, Scrapheap, Redhorn, Graveyard. Stage 1 complete; stages 3–6 not started.
+Next sheet: Stonewall `lose-s.webp`, then Silverwind win and lose, Scrapheap, Redhorn, Graveyard. Stage 1 complete; stages 3–6 not started.
