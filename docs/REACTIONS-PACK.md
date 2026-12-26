@@ -76,5 +76,10 @@ These are separately drawn complete-character frames, not jointed parts or rotat
 - Checklist: idle, guide and throw/tackle artwork referenced; standing 282 px; matching blonde hair, feather shoulder/hip armor, forest-green clothing, knee plates and gold-laced boots. Celebration turns through the profiles and rear briefly as an intentional full twirl, ends on front-facing hair flick. Victory has a deep bow and two blown kisses. Repositioned asymmetric silhouettes to center hips, checked exact grid, WebP alpha, dark/light previews, bounds, and both timed loops. New assets only.
 - Uncertainty: twirl is grounded pivoting at the same anchor rather than a hop; no distinct rear three-quarter pose between profile and rear. The bow and kisses use a little natural foot placement variation; verify smoothness at game speed.
 
+### Silverwind — loss (complete)
+- `public/assets/illustrated/animation-reactions/silverwind/lose-s.webp`: 1536 × 832, eight front-facing drawn frames, 384 × 416 cells, anchor (192,403). `sulk:S` four looping frames at 260 ms; `defeat:S` four looping frames at 320 ms.
+- Checklist: idle, size guide, and front-facing win art inspected; height 282 px for normal standing, original head, hair, feather armor, costume and boots preserved. Looking away with hand to brow and haughty head tilt; kneeling on both armored knees, hand to chest, slump and rise. Hips aligned, knees/feet grounded, transparent margins and light/dark backgrounds checked, exact atlas and alpha WebP bounds, timed playback sampled. New assets only.
+- Uncertainty: first two sulk frames are fairly similar; the third head tilt gives the most noticeable gesture, and kneeling loop is more dramatic. Check readability at gameplay scale.
+
 ### Stage 2 continuation
-Next sheet: Silverwind `lose-s.webp`, then Scrapheap win and lose, Redhorn, Graveyard. Stage 1 complete; stages 3–6 not started.
+Next sheet: Scrapheap `win-s.webp`, then Scrapheap `lose-s.webp`, Redhorn, Graveyard. Stage 1 complete; stages 3–6 not started.
