@@ -113,5 +113,12 @@ These are separately drawn complete-character frames, not jointed parts or rotat
 
 **Stage 2 complete.** All 12 win/loss sheets committed and checked; 144 additional drawn frame slots. Stages 1–2 total: 20 sheets, 272 frame slots.
 
+## Stage 3 — alternate knockdown and shock
+
+### Ironjaw — east (complete)
+- `public/assets/illustrated/animation-reactions/ironjaw/knockdown-e.webp`: 2048 × 1792, 16 individually painted frames, 512 × 448 cells, anchor (256,435). `fall2:E` four frames at 80 ms nonloop; `knockout2:E` four frames at 220 ms loop; `getup2:E` four frames at 150 ms nonloop; `shock:E` four frames at 80 ms loop.
+- Checklist: original idle, scale guide, east action reference and original hits used; upright recovery frame 401 px, same boots/head, one correctly sided spiked shoulder. Turn from facing right to flying belly-down, chin-first landing head left and boots right, face-down hand flops/waves, push chest a little up, hands and knees, one knee facing right, return to right-facing stance; hair and fingers bristle, teeth clench in standing shock. Last fall/prone/recovery bounds matched, lowest points grounded, individual hip offsets checked; alpha corrected from initial opaque draft, exact measured grid and atlas, dark/light previews and all four timed animations inspected. New assets only.
+- Uncertainty: the first recovery pose raises chest only a little and the hand remains near the floor; standing shock has slight lean/hair-height variations and looks more like shaking than a rigid freeze. The initial fall twists most clearly on the second frame. Verify in live gameplay.
+
 ### Stage 3 continuation
-Next sheet: Ironjaw `knockdown-e.webp`, then `knockdown-w.webp`, Stonewall, Silverwind, Scrapheap E/W, Redhorn, Graveyard. Stage 3 not yet started; stages 4–6 not started.
+Next sheet: Ironjaw `knockdown-w.webp`, then Stonewall, Silverwind, Scrapheap E/W, Redhorn, Graveyard. Stage 1 and 2 complete; stages 4–6 not started.
