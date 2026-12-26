@@ -153,5 +153,14 @@ These are separately drawn complete-character frames, not jointed parts or rotat
 - Checklist: all cells occupied and padded, exact dimension/ground anchor, transparent WebP decoded and reviewed on dark/light backgrounds, standing ready height 340px; two split cloven hooves visible where not occluded, no boots; directions checked and each row reviewed in timed playback. Four E atlas clips added, existing clips unchanged.
 - Uncertainty: prone body extends somewhat further in impact than in resting knockout (roughly 10% width difference), and the horn/mane silhouette grows slightly in the rigid shock poses (345–365px). Turning toward the viewer between hands-and-knees and the kneel is quick. Test these transitions in-match.
 
+
+### Graveyard — east (complete)
+- New `knockdown-e.webp`, 1792 × 1280, 4 × 4, 448 × 320 cells, anchor (224,307). New normal illustrated poses for the skeleton: right-looking hit/recoil, belly-down flight and chin-first fall to left, face-down help wave, chest-up/hands-and-knees/reorient/ready, and four rigid shock twitches. Tattered purple cape and green-bronze armor retained.
+- Checklist: exact pixel dimensions, 16 occupied cells, alpha/bounds and 5px minimum padding verified after WebP decode, lowest opaque pixel at 307 in every frame, ready stance 282px, head/gear/direction checked, row transitions/loop poses reviewed on light and dark backgrounds and in timed playback; atlas adds the four E clips and keeps prior entries unchanged.
+- Uncertainty: shock height varies 280–300px as spine straightens and knees bend (shock drawings scaled as a group to avoid clipping). The cape changes fold slightly during recovery and the chin/torso turn rapidly; use real-match review. No gameplay integration performed.
+
+### Stage 3 complete
+All six teams have the new east knockdown sheet; Ironjaw and Scrapheap also have separately drawn west sheets. Stages 1–3 now total 28 sheets / 400 frames.
+
 ### Stage 3 continuation
-Next sheet: Graveyard `knockdown-e.webp`. Stages 1–2 complete; Ironjaw E/W, Stonewall E, Silverwind E, Scrapheap E/W, Redhorn E complete in Stage 3; stages 4–6 not started.
+Next: Stage 4, Ironjaw `public/assets/illustrated/results/ironjaw-victory.webp`, followed by `ironjaw-defeat.webp`. Then the remaining five teams in the brief’s order. Stages 1–3 complete; stages 4–6 not started.
