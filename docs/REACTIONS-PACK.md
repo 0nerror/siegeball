@@ -71,5 +71,10 @@ These are separately drawn complete-character frames, not jointed parts or rotat
 - Checklist: original idle, scale guide, and win artwork referenced; same costume, mountain mark, beard and anatomical scale, 282 px standing; head shakes left/right, then sits low with chin in both fists and sighs. Rejected opaque first draft and used actual alpha correction; all eight isolated silhouettes, ground line and hips aligned; exact WebP dimensions, atlas, bounds, dark/light preview and both timed loops checked. New assets only.
 - Uncertainty: defeat is a low seated squat with the legs splayed (rather than a fully reclined seat), and movement is small, concentrating on his face and shoulders. Check in-game readability.
 
+### Silverwind — win (complete)
+- `public/assets/illustrated/animation-reactions/silverwind/win-s.webp`: 1536 × 1664, 16 drawn frames in a front-facing clip, 384 × 416 cells, anchor (192,403). `celebrate:S` eight looping frames at 110 ms; `victory:S` eight looping frames at 130 ms.
+- Checklist: idle, guide and throw/tackle artwork referenced; standing 282 px; matching blonde hair, feather shoulder/hip armor, forest-green clothing, knee plates and gold-laced boots. Celebration turns through the profiles and rear briefly as an intentional full twirl, ends on front-facing hair flick. Victory has a deep bow and two blown kisses. Repositioned asymmetric silhouettes to center hips, checked exact grid, WebP alpha, dark/light previews, bounds, and both timed loops. New assets only.
+- Uncertainty: twirl is grounded pivoting at the same anchor rather than a hop; no distinct rear three-quarter pose between profile and rear. The bow and kisses use a little natural foot placement variation; verify smoothness at game speed.
+
 ### Stage 2 continuation
-Next sheet: Silverwind `win-s.webp`, then Silverwind `lose-s.webp`, Scrapheap, Redhorn, Graveyard. Stage 1 complete; stages 3–6 not started.
+Next sheet: Silverwind `lose-s.webp`, then Scrapheap win and lose, Redhorn, Graveyard. Stage 1 complete; stages 3–6 not started.
