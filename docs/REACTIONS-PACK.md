@@ -81,5 +81,10 @@ These are separately drawn complete-character frames, not jointed parts or rotat
 - Checklist: idle, size guide, and front-facing win art inspected; height 282 px for normal standing, original head, hair, feather armor, costume and boots preserved. Looking away with hand to brow and haughty head tilt; kneeling on both armored knees, hand to chest, slump and rise. Hips aligned, knees/feet grounded, transparent margins and light/dark backgrounds checked, exact atlas and alpha WebP bounds, timed playback sampled. New assets only.
 - Uncertainty: first two sulk frames are fairly similar; the third head tilt gives the most noticeable gesture, and kneeling loop is more dramatic. Check readability at gameplay scale.
 
+### Scrapheap — win (complete)
+- `public/assets/illustrated/animation-reactions/scrapheap/win-s.webp`: 1536 × 1664, 16 front-facing individually drawn frames, 384 × 416 cells, anchor (192,403). `celebrate:S` eight looping frames at 110 ms; `victory:S` eight looping frames at 130 ms.
+- Checklist: idle, guide, and existing actions inspected; 282 px upright reference, correct purple/gold jersey and goggles, single coil bracer on own right (viewer left) and matching knee pad on the same side, other knee bare. Two frantic hops with arms opening and knees tucked; elbows and knees alternate in cackling jig. Ground placement for stationary frames; intentional hop heights 10–36 px for win-only rule, hips centered by silhouette offsets, exact atlas and transparent WebP dimensions/bounds checked. Both dark/light backgrounds and timed loops inspected. New assets only.
+- Uncertainty: the jump crouch makes his head dip in the tucked-knee pose, and his stance shifts slightly between paintings; the airborne offset is an art-side choice permitted by the brief. Check if the game adds separate vertical movement in this clip.
+
 ### Stage 2 continuation
-Next sheet: Scrapheap `win-s.webp`, then Scrapheap `lose-s.webp`, Redhorn, Graveyard. Stage 1 complete; stages 3–6 not started.
+Next sheet: Scrapheap `lose-s.webp`, then Redhorn win and lose, Graveyard. Stage 1 complete; stages 3–6 not started.
