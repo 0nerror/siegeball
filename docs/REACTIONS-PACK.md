@@ -49,5 +49,12 @@ These are separately drawn complete-character frames, not jointed parts or rotat
  
 **Stage 1 complete:** all eight hit/fall/knockout/get-up sheets, including both asymmetric west sheets, pushed in roster order.
 
+## Stage 2 — winning and losing
+
+### Ironjaw — win (complete)
+- `public/assets/illustrated/animation-reactions/ironjaw/win-s.webp`: 1792 × 2048, 16 front-facing drawn frames, 448 × 512 cells, anchor (224,499). `celebrate:S` eight looping frames at 110 ms; `victory:S` eight looping frames at 130 ms.
+- Checklist: original idle, scale guide and action reference viewed; normal upright 401 px, corresponding head and boot proportions, hips centered and every frame grounded; one spiked shoulder on own right (viewer left) with strap, opposite shoulder bare. Alternating chest pounds and roar, double-biceps flex with forward bite and return to flex. Both loops inspected in timed playback and light/dark transparency previews, clean margins, exact grid/atlas and measured bounds; no existing files changed.
+- Uncertainty: bite is a small forward jaw/torso snap, not a large leap; loops have grounded bounces rather than literal hops. Minor dimensional/pose variation between individually drawn frames; check gameplay.
+
 ### Stage 2 continuation
-Next sheet: Stage 2 Ironjaw `win-s.webp`, then `lose-s.webp`, and remaining teams in brief order. Stages 2–6 not started.
+Next sheet: Ironjaw `lose-s.webp`, then Stonewall win and lose, Silverwind, Scrapheap, Redhorn, Graveyard. Stage 1 complete; stages 3–6 not started.
