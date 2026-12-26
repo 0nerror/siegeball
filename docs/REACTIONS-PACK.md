@@ -86,5 +86,10 @@ These are separately drawn complete-character frames, not jointed parts or rotat
 - Checklist: idle, guide, and existing actions inspected; 282 px upright reference, correct purple/gold jersey and goggles, single coil bracer on own right (viewer left) and matching knee pad on the same side, other knee bare. Two frantic hops with arms opening and knees tucked; elbows and knees alternate in cackling jig. Ground placement for stationary frames; intentional hop heights 10–36 px for win-only rule, hips centered by silhouette offsets, exact atlas and transparent WebP dimensions/bounds checked. Both dark/light backgrounds and timed loops inspected. New assets only.
 - Uncertainty: the jump crouch makes his head dip in the tucked-knee pose, and his stance shifts slightly between paintings; the airborne offset is an art-side choice permitted by the brief. Check if the game adds separate vertical movement in this clip.
 
+### Scrapheap — loss (complete)
+- `public/assets/illustrated/animation-reactions/scrapheap/lose-s.webp`: 1536 × 832, eight front-facing individually drawn frames, 384 × 416 cells, anchor (192,403). `sulk:S` four looping frames at 260 ms; `defeat:S` four looping frames at 320 ms.
+- Checklist: original idle, scale guide and win art inspected; 282 px standing size; purple and gold costume, hair, goggles, own-right spring bracer and own-right single knee pad preserved. Ears droop, shoulders shrug, points accusingly, returns; goblin grabs his own flexible ear tips and pulls them down over eyes, then partially opens them. Hips centered, soles grounded, no added effects, clean alpha verified, exact grid and atlas bounds, dark/light previews and timed playback checked. New assets only.
+- Uncertainty: the ears are comically flexible and fold inward farther than usual; slight adjustment in the head and grin across the loop. Verify effect at 100–150 px gameplay scale.
+
 ### Stage 2 continuation
-Next sheet: Scrapheap `lose-s.webp`, then Redhorn win and lose, Graveyard. Stage 1 complete; stages 3–6 not started.
+Next sheet: Redhorn `win-s.webp`, then Redhorn `lose-s.webp`, Graveyard win and lose. Stage 1 complete; stages 3–6 not started.
