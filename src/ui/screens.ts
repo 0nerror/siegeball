@@ -3,7 +3,7 @@ import type { App, MatchSpec, Screen } from '../app';
 import { ARENAS, ARENA_IDS, type ArenaId } from '../data/arenas';
 import { crestSvg } from '../data/crests';
 import { ROLE_NAMES, TEAMS, type TeamId } from '../data/teams';
-import { ACTIONS, ACTION_NAMES, PAD_LABELS, keyLabel, type Device } from '../input/input';
+import { ACTIONS, ACTION_NAMES, PAD_LABELS, TOUCH_LABELS, keyLabel, type Device } from '../input/input';
 import { assetUrl, portrait } from '../render/atlas';
 import type { Match } from '../sim/match';
 import type { AthleteStats, Difficulty, Rules, Side } from '../sim/types';
@@ -33,7 +33,6 @@ export function titleScreen(app: App): Screen {
   const notes: string[] = [];
   if (app.store.recovered) notes.push('Your save file could not be read, so a fresh one was started. The old one was kept aside.');
   if (!app.store.persistent) notes.push('This browser is blocking storage, so progress will not be saved.');
-  if (window.matchMedia?.('(pointer: coarse) and (hover: none)').matches) notes.push('Siegeball needs a keyboard or a gamepad. Touch controls are not supported.');
   const el = h('section', { class: 'screen title', style: `background-image:url("${assetUrl('illustrated/ui/key-art.png')}")` },
     h('div', { class: 'masthead' }, h('h1', null, 'Siegeball'), h('p', null, 'Glory. Gold. Broken bones.')),
     h('nav', { 'aria-label': 'Main menu' },
@@ -74,7 +73,7 @@ function matchOptions(app: App, versus: boolean, back: () => void): Screen {
     start.disabled = bad;
     warn.textContent = !app.input.gamepads().length ? 'Two players need at least one gamepad. Connect one, press any button on it, then come back to this screen.' : bad ? 'Each player needs their own controller.' : '';
   };
-  const devOpts = [{ v: 'keyboard' as Device, label: 'Keyboard and mouse' }, ...pads.map((g, i) => ({ v: g.index as Device, label: `Gamepad ${i + 1}`, hint: g.id }))];
+  const devOpts = [{ v: 'keyboard' as Device, label: app.input.local === 'touch' ? 'Touch screen' : 'Keyboard and mouse' }, ...pads.map((g, i) => ({ v: g.index as Device, label: `Gamepad ${i + 1}`, hint: g.id }))];
   const hazardNote = h('p', { class: 'hazard-note' });
   const venues = ARENA_IDS.map((id) => {
     const a = ARENAS[id];
@@ -159,8 +158,8 @@ export function statTable(m: Match): HTMLElement {
 const bigScore = (m: Match) => h('div', { class: 'big-score' },
   h('span', { html: crestSvg(m.cfg.teams[0].id, 84) }), h('b', null, String(m.score[0])), h('i', null, 'to'), h('b', null, String(m.score[1])), h('span', { html: crestSvg(m.cfg.teams[1].id, 84) }));
 
-export function halftimePanel(m: Match): HTMLElement {
-  return h('div', { class: 'halftime panel' }, h('h1', null, 'Halftime'), statTable(m), h('p', { class: 'foot' }, 'Press pass to get on with it.'));
+export function halftimePanel(m: Match, touch = false): HTMLElement {
+  return h('div', { class: 'halftime panel' }, h('h1', null, 'Halftime'), statTable(m), h('p', { class: 'foot' }, touch ? 'Tap the screen to get on with it.' : 'Press pass to get on with it.'));
 }
 
 export function resultsScreen(app: App, m: Match, spec: MatchSpec, extra: HTMLElement | null): Screen {
@@ -181,14 +180,14 @@ export function resultsScreen(app: App, m: Match, spec: MatchSpec, extra: HTMLEl
 
 export function helpScreen(app: App): Screen {
   const back = () => app.pop();
-  const k = app.settings.keys;
+  const k = app.settings.keys, touch = app.input.local === 'touch';
   const el = h('section', { class: 'screen sheet-screen' }, h('header', { class: 'bar' }, button('Back', back, 'btn small', { 'data-focus': true }), h('h1', null, 'How to play')),
     h('div', { class: 'cols' },
       h('div', { class: 'sheet' }, h('h2', null, 'The rules, such as they are'), h('ul', { class: 'rules' },
         ['Five a side. Each fortress has a gate held shut by three glowing wards.', 'Throw the Siegestone at a ward to smash it. Break any two and the gate flies open for nine seconds.', 'Throw the stone through the open gate for a breach. One breach, one point, both fortresses rebuilt.', 'Miss your chance and the gate slams shut with one ward repaired.',
           'You cannot carry the stone into the ward ring. Throw from outside, or pass to somebody already in there: they get one quick throw.', 'Hold the stone for four seconds and it bursts free.', 'Level at the end? Next breach wins. After a minute both gates jam open.', 'There are no fouls. There is a dodge button.', 'Classic rules, with two and three point goals, are still there under Play.', 'Every hit wears down grit. Run out of grit and you get a short nap.', 'Passes, steals, saves and broken wards fill your momentum. A full bar buys one signature move.'].map((t) => h('li', null, t)))),
-      h('div', { class: 'sheet' }, h('h2', null, 'Controls'), h('table', { class: 'keys' }, h('thead', null, h('tr', null, h('th', null, ''), h('th', null, 'Keyboard and mouse'), h('th', null, 'Gamepad'))),
-        h('tbody', null, ACTIONS.map((a) => h('tr', null, h('th', { scope: 'row' }, ACTION_NAMES[a]), h('td', null, k[a].slice(0, 2).map((c) => h('kbd', null, keyLabel(c)))), h('td', null, h('kbd', null, PAD_LABELS[a]))))))),
+      h('div', { class: 'sheet' }, h('h2', null, 'Controls'), h('table', { class: 'keys' }, h('thead', null, h('tr', null, h('th', null, ''), h('th', null, touch ? 'Touch screen' : 'Keyboard and mouse'), h('th', null, 'Gamepad'))),
+        h('tbody', null, ACTIONS.map((a) => h('tr', null, h('th', { scope: 'row' }, ACTION_NAMES[a]), h('td', null, touch ? h('kbd', null, TOUCH_LABELS[a]) : k[a].slice(0, 2).map((c) => h('kbd', null, keyLabel(c)))), h('td', null, h('kbd', null, PAD_LABELS[a]))))))),
       h('div', { class: 'sheet wide' }, h('h2', null, 'Signature moves'), h('dl', { class: 'moves' }, Object.values(TEAMS).map((t) => [h('dt', null, h('span', { html: crestSvg(t.id, 40) }), t.special.name), h('dd', null, `${t.name}. ${t.special.blurb} ${t.special.siege}`)])))));
   return { el, back };
 }

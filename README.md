@@ -3,7 +3,7 @@
 
 ![Siegeball approved illustrated key art](public/assets/illustrated/ui/key-art.png)
 
-An original full-contact fantasy arcade sport by 0nerror. Five-a-side teams battle for a magical Siegestone using speed, spectacular throws, ridiculous tackles and a great deal of humor. It runs in a desktop browser with a keyboard and mouse, or a gamepad.
+An original full-contact fantasy arcade sport by 0nerror. Five-a-side teams battle for a magical Siegestone using speed, spectacular throws, ridiculous tackles and a great deal of humor. It runs in a browser with a keyboard and mouse, a gamepad, or on a phone or tablet with on-screen controls.
 
 ![A match in progress](docs/images/match.webp)
 
@@ -49,6 +49,10 @@ Progress is saved in the browser on your own device. No accounts, tracking, adve
 | Signature move at full momentum | E | Y |
 | Pause | Esc | Start |
 
+On a phone or tablet, see-through controls appear by themselves. Drag anywhere on the left to move, and push past the ring to sprint. The buttons on the right change with play: Throw, Pass and Dodge with the stone; Switch, Leap and Tackle without it. Special appears when momentum is full. They hide while a gamepad or keyboard is in use.
+
+![On-screen controls on a phone](docs/images/touch-controls.jpg)
+
 ## Approved production artwork (v2)
 
 ![Six illustrated fantasy athletes](public/assets/illustrated/ui/team-lineup.png)
@@ -81,7 +85,7 @@ The game is published at **https://0nerror.github.io/siegeball/**. To put a new 
 ## Known gaps
 
 - **Sounds still to record.** Horns, spells, hazards, clock, gate and music. The list is in [docs/AUDIO.md](docs/AUDIO.md).
-- **No touch controls.** Phones and tablets need a gamepad.
+- **Touch controls** have been tested in a simulated phone and tablet browser, not yet on real devices.
 - All six teams have drawn runs, throws and tackles. Falls, staggers, catches, celebrations and signature moves still use key poses helped by squash and tilt. What to draw next: [docs/ROSTER-ANIMATION-REPORT.md](docs/ROSTER-ANIMATION-REPORT.md).
 - No licence has been chosen for the code or artwork. That is the owner's decision.
 

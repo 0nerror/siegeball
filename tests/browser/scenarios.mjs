@@ -79,6 +79,74 @@ export const scenarios = {
     assert.equal(await p.locator('.pause').count(), 0);
   },
 
+  /** A phone: thumbs only, from the title screen to a throw, a pause, a turned screen and a borrowed gamepad. */
+  async touch({ page: desk, url, ctx, shot, log }) {
+    await open(desk, url);
+    assert.equal(await desk.evaluate(() => siegeball.input.local), 'keyboard', 'a desktop is not a phone');
+    const phone = await ctx.browser().newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true });
+    const p = await phone.newPage(), errors = []; p.on('pageerror', (e) => errors.push(e.message));
+    const snap = async (n) => { if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/touch-${n}.png` }); };
+    await mockPads(p); await open(p, url);
+    const cdp = await phone.newCDPSession(p);
+    const touch = (type, ...pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y, id]) => ({ x, y, id })) });
+    const spot = async (sel) => { const b = await p.locator(sel).boundingBox(); return [b.x + b.width / 2, b.y + b.height / 2]; };
+    const me = () => p.evaluate(() => { const m = siegeball.debug.match, a = m.athletes[4]; return { state: a.state, charge: a.charge, x: a.pos.x, z: a.pos.z, sprinting: a.sprinting, has: m.hasBall(a), mine: m.controlled[0] }; });
+    const pad = p.locator('.touchpad');
+    assert.equal(await p.locator('.notes').count(), 0, 'no warning about phones');
+    for (const b of await p.locator('.pennant').all()) { const r = await b.boundingBox(); assert.ok(r.y + r.height <= 390, 'every menu entry fits on a phone'); }
+    await p.locator('.pennant').first().tap(); await p.locator('.btn.primary').tap(); await p.locator('.btn.primary').tap();
+    await p.getByRole('button', { name: 'Kick off' }).tap(); await inMatch(p); await frames(p);
+    assert.ok(await pad.isVisible()); assert.ok(!(await p.locator('.prompts').isVisible()), 'no key names on a phone'); assert.ok(!(await p.locator('.tp-btn.special').isVisible()));
+    await fast(p, 6, 'm.phase==="play"');
+    // One runner alone on the pitch, so this is about the thumbs and not luck.
+    await p.evaluate(() => { const m = siegeball.debug.match; for (const a of m.athletes) if (a.id !== 4) m.out.add(a.id); const a = m.athletes[4]; a.state = 'move'; a.pos.x = 0; a.pos.z = 6; a.vx = a.vz = 0; m.controlled[0] = 4; m.gift(4); });
+    await frames(p);
+    // The stick appears where the thumb lands. Inside the ring runs, past it sprints.
+    await touch('touchStart', [180, 280, 1]); await touch('touchMove', [215, 280, 1]);
+    await p.waitForFunction(() => siegeball.debug.match.athletes[4].pos.z < 5.5, null, { timeout: 15000 });
+    assert.equal((await me()).sprinting, false);
+    await touch('touchMove', [262, 280, 1]); await p.waitForFunction(() => siegeball.debug.match.athletes[4].sprinting, null, { timeout: 15000 }); await snap('sprint');
+    // Second thumb: hold to charge, let go to throw, while the first keeps steering.
+    const main = await spot('.tp-btn.main');
+    await touch('touchStart', [262, 280, 1], [...main, 2]);
+    await p.waitForFunction(() => siegeball.debug.match.athletes[4].charge > 0.4, null, { timeout: 15000 }); await snap('throw');
+    await touch('touchEnd', [262, 280, 1]); await p.waitForFunction(() => siegeball.debug.match.ball.holder < 0, null, { timeout: 15000 });
+    await touch('touchEnd'); await frames(p);
+    assert.deepEqual(await p.evaluate(() => { const s = siegeball.input.sample('auto'); return [s.x, s.y, s.shoot, s.sprint]; }), [0, 0, false, false], 'nothing stuck down');
+    // A tap on the bare pitch is not a left click.
+    await p.evaluate(() => { const m = siegeball.debug.match; m.athletes[4].state = 'move'; m.gift(4); }); await frames(p);
+    await touch('touchStart', [440, 200, 3]); await touch('touchEnd'); await frames(p, 6);
+    assert.equal(await p.evaluate(() => siegeball.input.held('pass')), false); assert.ok((await me()).has, 'still holding the stone');
+    assert.equal(await p.evaluate(() => siegeball.input.lastDevice), 'touch');
+    // A button renamed under a finger still lets go of what it pressed.
+    await touch('touchStart', [...main, 4]); await p.evaluate(() => { const m = siegeball.debug.match; m.out.delete(6); m.gift(6); }); await frames(p);
+    assert.equal(await p.locator('.tp-btn.main b').textContent(), 'Switch');
+    await touch('touchEnd'); await frames(p); assert.equal(await p.evaluate(() => siegeball.input.held('shoot') || siegeball.input.held('switch')), false);
+    await p.evaluate(() => { siegeball.debug.match.momentum[0] = 100; }); await frames(p); assert.ok(await p.locator('.tp-btn.special').isVisible()); await snap('special');
+    // Pausing hides the controls and lets go of them.
+    await touch('touchStart', [180, 280, 5]); await touch('touchMove', [230, 280, 5]);
+    await touch('touchStart', [230, 280, 5], [...(await spot('.tp-pause')), 6]); await p.waitForSelector('.pause'); await frames(p);
+    assert.ok(!(await pad.isVisible())); assert.equal(await p.evaluate(() => siegeball.input.sample('auto').x), 0);
+    await touch('touchEnd'); await p.getByRole('button', { name: 'Resume' }).tap(); await frames(p); assert.ok(await pad.isVisible());
+    // Turned upright it waits; turned back it carries on.
+    await p.setViewportSize({ width: 390, height: 844 }); await p.waitForSelector('.pause .warn'); await snap('upright');
+    await p.setViewportSize({ width: 844, height: 390 }); await p.waitForFunction(() => !document.querySelector('.pause'));
+    // Halftime moves on with a tap anywhere.
+    await p.evaluate(() => { siegeball.debug.match.clock = 0.05; }); await fast(p, 8, 'm.phase==="halftime"'); await fast(p, 1); await p.waitForSelector('.halftime'); await snap('halftime');
+    assert.match(await text(p, '.halftime .foot'), /Tap/); assert.ok(!(await p.locator('.tp-btn.main').isVisible())); assert.ok(await p.locator('.tp-pause').isVisible()); await touch('touchStart', [420, 200, 7]); await touch('touchEnd');
+    await p.waitForFunction(() => siegeball.debug.match.phase !== 'halftime', null, { timeout: 3000 });
+    // A gamepad takes over, and the screen takes it back.
+    await padTap(p, [], [1, 0]); assert.ok(!(await pad.isVisible()), 'hidden while a gamepad is in use');
+    await touch('touchStart', [440, 200, 8]); await touch('touchEnd'); await frames(p); assert.ok(await pad.isVisible());
+    await press(p, 'KeyW'); await frames(p); assert.ok(!(await pad.isVisible()), 'hidden for a keyboard');
+    await p.evaluate(() => siegeball.title()); await p.locator('.pennant', { hasText: 'Practice' }).tap(); await p.locator('.poster', { hasText: 'Lessons' }).tap(); await inMatch(p); await fast(p, 6, 'm.phase==="play"'); await frames(p);
+    assert.match(await text(p, '.lesson'), /Left thumb/i); await snap('lesson');
+    await p.getByRole('button', { name: 'Skip lesson' }).tap(); await frames(p, 6); assert.match(await text(p, '.lesson'), /past the edge of the ring/);
+    assert.deepEqual(errors, []);
+    await phone.close(); void shot;
+    log('title to throw, pause, rotation, halftime and lessons with thumbs only');
+  },
+
   /** Every team's drawn motion reaches a real match, and the match survives without it. */
   async art({ page: p, url, ctx, shot, log }) {
     const start = async (home, away) => {

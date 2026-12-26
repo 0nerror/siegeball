@@ -7,6 +7,8 @@ export interface Step {
   title: string;
   /** Text with {action} placeholders replaced by the current button names. */
   text: string;
+  /** Different wording for the on-screen controls, where they work differently. */
+  touch?: string;
   actions: Action[];
   /** How much progress completes the step. */
   goal: number;
@@ -23,9 +25,9 @@ const me = (m: Match) => m.athletes[m.controlled[0]];
 const giveMe = (m: Match) => { if (m.phase === 'play' && !(m.holder && m.holder.side === 0)) m.gift(4); };
 
 export const STEPS: Step[] = [
-  { title: 'Walk before you brawl', text: 'Move with {up} {left} {down} {right}. Your athlete wears the yellow ring.', actions: ['up', 'left', 'down', 'right'], goal: 2,
+  { title: 'Walk before you brawl', text: 'Move with {up} {left} {down} {right}. Your athlete wears the yellow ring.', touch: 'Put your left thumb anywhere on the left and drag to move. Your athlete wears the yellow ring.', actions: ['up', 'left', 'down', 'right'], goal: 2,
     tick: (m) => (Math.hypot(me(m)?.vx ?? 0, me(m)?.vz ?? 0) > 2 ? 1 : 0) },
-  { title: 'Leg it', text: 'Hold {sprint} while moving to sprint. Run dry and you will have to wait for your breath.', actions: ['sprint'], goal: 1.2,
+  { title: 'Leg it', text: 'Hold {sprint} while moving to sprint. Run dry and you will have to wait for your breath.', touch: 'Push your thumb past the edge of the ring to sprint. Run dry and you will have to wait for your breath.', actions: ['sprint'], goal: 1.2,
     tick: (m) => (me(m)?.sprinting ? 1 : 0) },
   { title: 'Share the stone', text: 'Tap {pass} to pass towards wherever you are pointing. You take over the receiver.', actions: ['pass'], goal: 2, setup: giveMe,
     on: (e) => (e.type === 'complete' && mine(e.who) && mine(e.from) ? 1 : 0) },
@@ -39,7 +41,7 @@ export const STEPS: Step[] = [
     on: (e) => (e.type === 'gateopen' && e.side === 1 ? 1 : 0) },
   { title: 'Breach!', text: 'Throw the stone through the open gate. In a match you get nine seconds. Today it is propped open.', actions: ['shoot', 'pass'], goal: 1, setup: (m) => { giveMe(m); m.forts[1].jam(); },
     on: (e) => (e.type === 'goal' && e.side === 0 ? 1 : 0) },
-  { title: 'Twinkle toes', text: 'Carrying the stone, press {tackle} to dodge. It costs stamina and tacklers sail past.', actions: ['tackle'], goal: 1, setup: giveMe,
+  { title: 'Twinkle toes', text: 'Carrying the stone, press {tackle} to dodge. It costs stamina and tacklers sail past.', touch: 'Carrying the stone, tap Dodge. It costs stamina and tacklers sail past.', actions: ['tackle'], goal: 1, setup: giveMe,
     on: (e) => (e.type === 'dodge' && mine(e.who) ? 1 : 0) },
   { title: 'Hello, face', text: 'Without the stone, press {tackle} to flatten a defender. {switch} swaps to whoever is closest.', actions: ['tackle', 'switch'], goal: 1,
     setup: (m) => { if (m.phase === 'play') m.gift(6); },

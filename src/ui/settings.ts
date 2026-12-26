@@ -35,6 +35,7 @@ export function settingsScreen(app: App): Screen {
       onOff('Mouse aim', get('mouseAim'), set('mouseAim'), 'Pass and throw towards the mouse pointer instead of the way you are moving'),
     ],
     Controls: () => [
+      app.input.local === 'touch' ? h('p', null, 'On this screen: drag your left thumb to move, push past the ring to sprint, and use the buttons on the right. The controls below are for a keyboard or gamepad.') : null,
       h('p', null, 'Choose a control to change it, then press the new key, or click the same button with the mouse button you want. Escape always pauses as well.'),
       h('table', { class: 'keys' }, h('thead', null, h('tr', null, h('th', null, ''), h('th', null, 'Keyboard and mouse'), h('th', null, 'Gamepad'))),
         h('tbody', null, ACTIONS.map((a) => h('tr', null, h('th', { scope: 'row' }, ACTION_NAMES[a]), h('td', null, keyButton(a)), h('td', null, h('kbd', null, PAD_LABELS[a])))))),

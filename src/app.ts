@@ -15,6 +15,7 @@ import type { Difficulty, PadState, Rules, SimEvent, Side } from './sim/types';
 import { h } from './ui/dom';
 import { Hud } from './ui/hud';
 import { focusFirst, move } from './ui/nav';
+import { TouchPad } from './ui/touch';
 import { errorScreen, halftimePanel, loadingScreen, pauseScreen, resultsScreen, titleScreen } from './ui/screens';
 
 export interface Screen { el: HTMLElement; back?: () => void }
@@ -52,6 +53,9 @@ export class App {
   private view: GameView | null = null;
   private hud: Hud | null = null;
   private tutorial: Tutorial | null = null;
+  private touchPad: TouchPad | null = null;
+  /** Paused only because the phone was turned upright; turning it back carries on. */
+  private upright = false;
   spec: MatchSpec | null = null;
   private last = performance.now();
   private resultsIn = -1;
@@ -70,7 +74,10 @@ export class App {
     this.talk.onSpeak = (s) => this.hud?.say(s);
     this.talk.onQuip = (who, text, shout) => { if (this.settings.banter) this.hud?.quip(who, text, shout); };
     this.input.onGamepadLost = (i) => this.gamepadLost(i);
-    window.addEventListener('resize', () => this.resize());
+    window.addEventListener('resize', () => { this.resize(); this.checkUpright(); });
+    window.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch' && !this.top && this.session?.match.phase === 'halftime' && !(e.target as Element).closest?.('.tp-pause')) this.session.match.skip();
+    });
     window.addEventListener('blur', () => this.autoPause());
     document.addEventListener('visibilitychange', () => { if (document.hidden) this.autoPause(); this.mixer.suspend(document.hidden); });
     // Browsers unlock audio only inside a real gesture, so this runs straight from the event. Capture phase:
@@ -177,12 +184,18 @@ export class App {
         this.hud.tutorial = this.tutorial;
       }
       if (practice) this.hud.el.append(h('div', { class: 'practice-keys' },
-        h('span', null, h('kbd', null, '1'), 'Give me the stone'), h('span', null, h('kbd', null, '2'), 'Fill momentum'),
-        spec.mode === 'tutorial' ? h('span', null, h('kbd', null, '3'), 'Skip lesson') : null));
+        ['Give me the stone', 'Fill momentum', ...(spec.mode === 'tutorial' ? ['Skip lesson'] : [])].map((t, i) =>
+          h('button', { type: 'button', tabindex: -1, onclick: (e: MouseEvent) => { (e.currentTarget as HTMLElement).blur(); this.practiceKey(`Digit${i + 1}`); } }, h('kbd', null, String(i + 1)), t))));
+      const mine = spec.devices.findIndex((d) => d === 'auto' || d === 'keyboard');
+      if (mine >= 0) {
+        this.touchPad = new TouchPad(match, this.input, mine as Side, { pause: () => this.pause(), skip: () => match.skip() });
+        this.hud.el.append(this.touchPad.el);
+      }
       this.talk.newMatch();
       this.resultsIn = -1; this.scale = 1; this.frames = this.slowFrames = 0;
       this.play();
       this.resize();
+      this.checkUpright();
       this.mixer.loop('crowd.bed', 1.5);
     } catch (err) {
       if (token !== this.token) return;
@@ -194,6 +207,7 @@ export class App {
 
   /** Close every menu and hand control to the match. */
   play() {
+    this.upright = false;
     this.screens = []; this.mount();
     (document.activeElement as HTMLElement | null)?.blur();
     this.input.reset();
@@ -206,13 +220,27 @@ export class App {
     this.mixer.hold(true);
     this.show(pauseScreen(this, note));
   }
+  /** Is the screen itself being played by finger right now? A gamepad takes over from it in solo play. */
+  private get touching() {
+    const d: (Device | null)[] = this.spec?.devices ?? [];
+    return this.input.local === 'touch' && (d.includes('keyboard') || (d.includes('auto') && this.input.lastDevice !== 'gamepad'));
+  }
+  private wasTall = false;
+  /** The pitch is wide. Turning a phone upright mid-match pauses it; turning it back resumes. Playing on anyway is allowed. */
+  private checkUpright() {
+    const tall = window.innerWidth < window.innerHeight * 0.9, turned = tall !== this.wasTall || !this.top;
+    this.wasTall = tall;
+    if (!this.session || !turned) return;
+    if (tall && this.touching && !this.top) { this.pause('Turn your phone sideways. The pitch is wider than it is tall.'); this.upright = this.session.paused; }
+    else if (!tall && this.upright && this.session.paused && this.screens.length === 1) this.play();
+  }
   private autoPause() { if (this.session && !this.top) this.pause('Paused because the window lost focus.'); }
   private gamepadLost(i: number) {
     const d = this.spec?.devices;
     if (!d || !this.session || this.top) return;
     if (d.includes(i) || (d.includes('auto') && this.input.lastDevice === 'gamepad')) {
-      this.input.lastDevice = 'keyboard';
-      this.pause('A gamepad was disconnected. Plug it back in, or carry on with the keyboard if you are playing solo.');
+      this.input.lastDevice = this.input.local;
+      this.pause('A gamepad was disconnected. Plug it back in, or carry on without it if you are playing solo.');
     }
   }
 
@@ -220,7 +248,7 @@ export class App {
   quit() {
     this.token++;
     this.view?.dispose();
-    this.view = null; this.session = null; this.hud = null; this.tutorial = null;
+    this.view = null; this.session = null; this.hud = null; this.tutorial = null; this.touchPad = null; this.upright = false;
     this.talk.clear();
     this.mixer.stop('crowd.bed');
     this.mixer.hold(false);
@@ -236,7 +264,7 @@ export class App {
     return d.map((x) => {
       if (x === null) return null;
       const p = this.input.sample(x);
-      if (this.settings.mouseAim && (x === 'keyboard' || (x === 'auto' && this.input.lastDevice === 'keyboard')) && this.input.pointer.moved && this.view) {
+      if (this.settings.mouseAim && ((x === 'keyboard' && this.input.local === 'keyboard') || (x === 'auto' && this.input.lastDevice === 'keyboard')) && this.input.pointer.moved && this.view) {
         const r = this.canvas.getBoundingClientRect();
         p.aim = this.view.groundPoint(((this.input.pointer.x - r.left) / r.width) * 2 - 1, 1 - ((this.input.pointer.y - r.top) / r.height) * 2);
       }
@@ -250,7 +278,7 @@ export class App {
     this.hud?.onEvent(e);
     this.tutorial?.event(e);
     this.talk.react(e, m);
-    if (e.type === 'whistle' && e.kind === 'half') this.hud?.el.append(halftimePanel(m));
+    if (e.type === 'whistle' && e.kind === 'half') this.hud?.el.append(halftimePanel(m, this.touching));
     if (e.type === 'kickoff') this.hud?.el.querySelector('.halftime')?.remove();
     if (e.type === 'final') {
       this.bookResult(m);
@@ -308,6 +336,11 @@ export class App {
     } else if (this.session) {
       if (nav.pause) this.pause();
       if (nav.ok) this.session.match.skip();
+    }
+    if (this.hud) {
+      const on = this.touching;
+      this.hud.el.classList.toggle('touch', on && !!this.touchPad);
+      this.touchPad?.update(on && !this.top && this.session?.match.phase !== 'finished');
     }
     if (this.session) { this.session.frame(this.renderer, dt); if (!this.session?.paused) this.adapt(dt); }
   }

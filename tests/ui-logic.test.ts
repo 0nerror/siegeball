@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { Commentary } from '../src/game/commentary';
 import { LINES, type Cue } from '../src/data/commentary';
-import { DEFAULT_KEYS, deadzone, keyLabel, rebind } from '../src/input/input';
+import { DEFAULT_KEYS, deadzone, keyLabel, rebind, thumbStick } from '../src/input/input';
 import { TEAMS } from '../src/data/teams';
 import { Match } from '../src/sim/match';
 import { pickNeighbour, type Box } from '../src/ui/nav';
+import { touchButtons } from '../src/ui/touch';
 
 describe('commentary', () => {
   const make = () => { const said: string[] = []; const c = new Commentary(true, () => 0); c.onSpeak = (s) => { if (s) said.push(s.text); }; return { c, said }; };
@@ -54,6 +55,33 @@ describe('input', () => {
     expect(deadzone(0.1, 0.1)).toEqual([0, 0]);
     expect(Math.hypot(...deadzone(1, 0))).toBeCloseTo(1);
     expect(Math.hypot(...deadzone(0.8, 0.8))).toBeLessThanOrEqual(1.0001);
+  });
+});
+
+describe('touch controls', () => {
+  it('walks inside the ring and sprints well past it, without flickering at the edge', () => {
+    expect(thumbStick(3, 0, 50)).toMatchObject({ x: 0, y: 0, sprint: false });
+    const half = thumbStick(25, 0, 50); expect(half.x).toBeGreaterThan(0.3); expect(half.x).toBeLessThan(0.7);
+    const edge = thumbStick(0, -50, 50); expect(edge.y).toBeCloseTo(-1); expect(edge.sprint).toBe(false);
+    expect(thumbStick(72, 0, 50).sprint).toBe(true);
+    expect(thumbStick(62, 0, 50, false).sprint).toBe(false); expect(thumbStick(62, 0, 50, true).sprint).toBe(true);
+    expect(thumbStick(50, 0, 50, true).sprint).toBe(false);
+  });
+  it('trails a thumb that wanders far away and keeps the knob in the ring', () => {
+    const s = thumbStick(120, 160, 50);
+    expect(Math.hypot(s.knobX, s.knobY)).toBeCloseTo(50); expect(Math.hypot(s.x, s.y)).toBeCloseTo(1);
+    expect(Math.hypot(120 - s.dragX, 160 - s.dragY)).toBeCloseTo(87.5);
+    expect(thumbStick(60, 0, 50)).toMatchObject({ dragX: 0, dragY: 0 });
+  });
+  it('offers only the buttons that do something', () => {
+    const m = new Match({ teams: [TEAMS.ironjaw, TEAMS.stonewall], humans: [true, false], difficulty: 'pro', halfSeconds: 90, hazard: null, seed: 4, rules: 'siege' });
+    for (let i = 0; i < 600 && m.phase !== 'play'; i++) m.step([null, null]);
+    const labels = () => Object.values(touchButtons(m, 0)).map((b) => b?.label);
+    m.controlled[0] = 4; m.gift(6); expect(labels()).toEqual(['Switch', 'Leap', 'Tackle', undefined]);
+    m.gift(4); m.momentum[0] = 100; expect(labels()).toEqual(['Throw', 'Pass', 'Dodge', 'Special']);
+    // While a pass is on its way to you, the big button must not swap you off the catch.
+    m.gift(3); m.controlled[0] = 4; m.ball.holder = -1; m.ball.mode = 'pass'; m.ball.receiver = 4; m.momentum[0] = 0;
+    expect(touchButtons(m, 0).main?.action).toBe('shoot');
   });
 });
 
