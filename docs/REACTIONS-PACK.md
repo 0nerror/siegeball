@@ -96,5 +96,10 @@ These are separately drawn complete-character frames, not jointed parts or rotat
 - Checklist: original idle, scale guide and action artwork viewed; normal upright 340 px; original russet fur, horns, nose ring, red cream skull jersey, shoulder plates, split cloven hooves (no boots). Alternating hoof lifts, head/horn tosses, proud bellow with both fists high. All silhouettes complete and grounded on at least one hoof, hips centered; exact alpha WebP grid and atlas measured, dark/light previews inspected, timed loops sampled. New assets only.
 - Uncertainty: head and horn perspective varies as he turns and rears; the loop is a grounded stomp and pump, no full airborne hop. Check game integration for motion readability.
 
+### Redhorn — loss (complete)
+- `public/assets/illustrated/animation-reactions/redhorn/lose-s.webp`: 1792 × 960, eight front-facing drawn frames, 448 × 480 cells, anchor (224,467). `sulk:S` four looping frames at 260 ms; `defeat:S` four looping frames at 320 ms.
+- Checklist: idle, scale guide and celebration artwork viewed; standing 340 px, same russet fur, horn shape, nose ring, red breastplate, cream emblem and straps, two clearly exposed split hooves throughout. Sulk is an angry head dip/snort and regain; defeat is a truly seated, hands-on-thighs sad-cow pose, head tilting and slumping. Hips center, soles on ground line, exact alpha WebP grid and atlas measured, dark/light previews inspected and timed loops sampled. New assets only.
+- Uncertainty: no drawn snort cloud (per no effects rule); the snort reads mainly through the lowered muzzle. Head/horn angle changes with the downward nod rather than bending the horns. Check in-game expression readability.
+
 ### Stage 2 continuation
-Next sheet: Redhorn `lose-s.webp`, then Graveyard win and lose. Stage 1 complete; stages 3–6 not started.
+Next sheet: Graveyard `win-s.webp`, then Graveyard `lose-s.webp`. Stage 1 complete; stages 3–6 not started.
