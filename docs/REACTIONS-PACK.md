@@ -207,5 +207,9 @@ Single, fully drawn results pictures (not frames). Each is a centered 1024 × 10
 - `public/assets/illustrated/results/redhorn-defeat.webp`: 1024 × 1024, character bounds 922 × 906, 88.5% canvas height, minimum 51px transparent margin. Checked decoded alpha and light/dark backgrounds, entire figure and costume/pose.
 - Comically glum seated bull with sagging shoulders and muzzle, both cloven hoof soles plainly split rather than boots. The width of the sitting silhouette limits height to 88.5%, still near the requested 90%, preserving a 51px margin.
 
+### Graveyard — victory (11/12)
+- `public/assets/illustrated/results/graveyard-victory.webp`: 1024 × 1024, character bounds 543 × 922, 90% canvas height, minimum 51px transparent margin. Checked decoded alpha and light/dark backgrounds, entire figure and costume/pose.
+- Skeleton raises its own single skull like a hat with right hand, left on hip, visible clean neck-bones and tattered purple cape; no duplicate head or gore. Green-bronze armor and cyan eyes checked. Slightly more ornate engraved trim than the sprites.
+
 ### Stage 4 continuation
-10/12 results pictures finished; 38/60 assets cumulatively. Next: Graveyard victory. Stages 5–6 not started.
+11/12 results pictures finished; 39/60 assets cumulatively. Next: Graveyard defeat. Stages 5–6 not started.
