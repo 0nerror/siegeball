@@ -255,5 +255,10 @@ Each sheet is 4 × 4 in the specified tall cells. Four independently drawn frame
 - Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, correct exact ground line on every frame, posture and gear inspected against guide, idle and action art, sequence checked in timed playback, four new atlas entries only.
 - Catch settled 340px; preserved cloven hooves, bronze armor and muzzle; Stampede lowers horns with increasing crouch as a hoof extends/retracts. The far cleft is partly occluded in profile and the scraping gesture may read as stepping; verify in play.
 
+### Graveyard — east (8/8)
+- `public/assets/illustrated/animation-reactions/graveyard/moves-e.webp`, 1536 × 1664, 16 frames, anchor (192,403), 4 × 4. `catch:E`, `dodge:E`, `leap:E`, `special:E`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, correct exact ground line on every frame, posture and gear inspected against guide, idle and action art, sequence checked in timed playback, four new atlas entries only.
+- Catch settled 282px, matching guide; leap reaches 305px. Second Death builds from low open hands to raised outstretched palms; chest turns slightly more toward viewer during the last special poses while skull remains right-facing. Cape, exposed bones and armor retained; verify summoning gesture visibility in play.
+
 ### Stage 5 continuation
-7/8 Stage 5 sheets finished; 47/60 assets cumulatively. Next: Graveyard `moves-e.webp`. Stage 6 not yet started.
+Stage 5 complete; 48/60 assets. Next: Stage 6 Ironjaw `throw-tackle-s.webp`, then `throw-tackle-n.webp`. No Stage 6 art yet.
