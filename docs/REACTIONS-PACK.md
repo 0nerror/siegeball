@@ -187,5 +187,9 @@ Single, fully drawn results pictures (not frames). Each is a centered 1024 × 10
 - `public/assets/illustrated/results/silverwind-victory.webp`: 1024 × 1024, character bounds 544 × 922, 90% canvas height, minimum 51px transparent margin. Checked decoded alpha and light/dark backgrounds, entire figure and costume/pose.
 - Smug blow-kiss toward viewer, elegant hip shift and outstretched palm, windswept blonde hair and green/gold feather-armored costume. No hearts or effects.
 
+### Silverwind — defeat (6/12)
+- `public/assets/illustrated/results/silverwind-defeat.webp`: 1024 × 1024, character bounds 766 × 922, 90% canvas height, minimum 51px transparent margin. Checked decoded alpha and light/dark backgrounds, entire figure and costume/pose.
+- Overacted kneeling swoon, one hand on brow and one on heart, both knee plates and boots visible. Costume remains recognizable, though the bronze buckle is rendered more rectangular than the round buckle in the victory picture (minor detail difference).
+
 ### Stage 4 continuation
-5/12 results pictures finished; 33/60 assets cumulatively. Next: Silverwind defeat. Stages 5–6 not started.
+6/12 results pictures finished; 34/60 assets cumulatively. Next: Scrapheap victory. Stages 5–6 not started.
