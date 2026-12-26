@@ -6,14 +6,18 @@ ChatGPT's art from [REACTIONS-PACK.md](REACTIONS-PACK.md), drawn to [REACTIONS-B
 ![Ironjaw and Silverwind](images/reactions-ironjaw-silverwind.webp)
 ![Scrapheap and Stonewall](images/reactions-scrapheap-stonewall.webp)
 
+The face-first fall and the shock, stage 3 of the brief:
+
+![Face-first falls and shocks](images/reactions-face-first.webp)
+
 ## What shows when
 
 | Moment | Drawing |
 |---|---|
 | Hit, still standing | `stagger`, stretched over however long that player stumbles |
 | Knocked out | `fall`, `knockout`, `getup` |
-| Knocked out, second version | `fall2`, `knockout2`, `getup2`, half the time, for teams that have it |
-| Zapped by the stone or scalded by steam | `shock`; teams without it stagger |
+| Knocked out, second version | `fall2`, `knockout2`, `getup2`, face first, half the time |
+| Zapped by the stone or scalded by steam | `shock` |
 | Just scored, just conceded | `celebrate`, `sulk` |
 | Final whistle | Winners `victory`, losers `defeat`. Two of the five do `celebrate` or `sulk` instead, so a team never moves as one |
 
@@ -28,9 +32,10 @@ ChatGPT's art from [REACTIONS-PACK.md](REACTIONS-PACK.md), drawn to [REACTIONS-B
 
 | Stage in the brief | Left to do |
 |---|---|
-| 3. Second knockdown and shock | Scrapheap (E and W), Redhorn, Graveyard |
 | 4. Large results pictures | All 12 |
 | 5. Catch, dodge, leap, special move | All 8 sheets |
 | 6. Throws and tackles toward and away | All 12 sheets |
 
-Nothing is broken without these: the game plays its older version of each until the art arrives. The rest of stage 3 is picked up as soon as it is in a team's folder and `atlas.json`. Stages 4 to 6 need a little code as well.
+Nothing is broken without these: the game plays its older version of each until the art arrives. Stages 4 to 6 need a little code as well as the art.
+
+One small touch-up, if there are credits to spare: `scrapheap/knockdown-e.webp` has a thin light edge around the figure that the other sheets do not. It cannot be seen at playing size, but would show in a close-up.
