@@ -56,5 +56,10 @@ These are separately drawn complete-character frames, not jointed parts or rotat
 - Checklist: original idle, scale guide and action reference viewed; normal upright 401 px, corresponding head and boot proportions, hips centered and every frame grounded; one spiked shoulder on own right (viewer left) with strap, opposite shoulder bare. Alternating chest pounds and roar, double-biceps flex with forward bite and return to flex. Both loops inspected in timed playback and light/dark transparency previews, clean margins, exact grid/atlas and measured bounds; no existing files changed.
 - Uncertainty: bite is a small forward jaw/torso snap, not a large leap; loops have grounded bounces rather than literal hops. Minor dimensional/pose variation between individually drawn frames; check gameplay.
 
+### Ironjaw — loss (complete)
+- `public/assets/illustrated/animation-reactions/ironjaw/lose-s.webp`: 1792 × 1024, eight front-facing drawn frames, 448 × 512 cells, anchor (224,499). `sulk:S` four looping frames at 260 ms; `defeat:S` four looping frames at 320 ms.
+- Checklist: idle, scale guide and previous front victory art referenced; normal standing 401 px, one correctly oriented spiked shoulder, all eight complete silhouettes, same scale; arms crossed, protruding lip, glances and head tilt; one knee down, fist lifted, driven down, and raised again. Hips centered, feet/knee planted, visual loop checked at match speed; dark and white backgrounds checked, exact WebP alpha grid, atlas and bounds verified. No original files changed.
+- Uncertainty: the bottom of the striking fist is very close to the ground line and the other hand and planted foot shift slightly; gameplay check recommended.
+
 ### Stage 2 continuation
-Next sheet: Ironjaw `lose-s.webp`, then Stonewall win and lose, Silverwind, Scrapheap, Redhorn, Graveyard. Stage 1 complete; stages 3–6 not started.
+Next sheet: Stonewall `win-s.webp`, then Stonewall `lose-s.webp`, Silverwind, Scrapheap, Redhorn, Graveyard. Stage 1 complete; stages 3–6 not started.
