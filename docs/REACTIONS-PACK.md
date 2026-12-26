@@ -162,5 +162,14 @@ These are separately drawn complete-character frames, not jointed parts or rotat
 ### Stage 3 complete
 All six teams have the new east knockdown sheet; Ironjaw and Scrapheap also have separately drawn west sheets. Stages 1–3 now total 28 sheets / 400 frames.
 
-### Stage 3 continuation
-Next: Stage 4, Ironjaw `public/assets/illustrated/results/ironjaw-victory.webp`, followed by `ironjaw-defeat.webp`. Then the remaining five teams in the brief’s order. Stages 1–3 complete; stages 4–6 not started.
+## Stage 4 — Results screen illustrations
+
+Single, fully drawn results pictures (not frames). Each is a centered 1024 × 1024 WebP with transparent alpha. Original cover/idle art and Stage 2 pose references reviewed; no trophies, props, text or scenery. Animation row/anchor/playback checks are not applicable to stills. No atlas/game code edits.
+
+
+### Ironjaw — victory (1/12)
+- `public/assets/illustrated/results/ironjaw-victory.webp`: 1024 × 1024, character bounds 787 × 922, 90% canvas height, minimum 51px transparent margin. Checked decoded alpha and light/dark backgrounds, entire figure and costume/pose.
+- Proud roaring double-biceps flex; fanged mouth crest, right spiked shoulder pad and bare left shoulder, tusks and red wraps observed. Cover-style close detail rather than exact sprite line weight. No integration tested.
+
+### Stage 4 continuation
+1/12 results pictures finished; 29/60 assets cumulatively. Next: Ironjaw defeat. Stages 5–6 not started.
