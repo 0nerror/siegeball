@@ -175,5 +175,9 @@ Single, fully drawn results pictures (not frames). Each is a centered 1024 × 10
 - `public/assets/illustrated/results/ironjaw-defeat.webp`: 1024 × 1024, character bounds 813 × 922, 90% canvas height, minimum 51px transparent margin. Checked decoded alpha and light/dark backgrounds, entire figure and costume/pose.
 - One-knee ground-punching tantrum, fist down and opposite hand braced; right spiked pauldron and strap retained. Lower leg tucked behind knee; near heel visible. Enlarged kneeling portrait to the same visual height as victory per brief. No integration tested.
 
+### Stonewall — victory (3/12)
+- `public/assets/illustrated/results/stonewall-victory.webp`: 1024 × 1024, character bounds 736 × 922, 90% canvas height, minimum 51px transparent margin. Checked decoded alpha and light/dark backgrounds, entire figure and costume/pose.
+- Fists planted on hips, chin thrown back in booming laughter, paired braided beard, blue and gold mountain-crest jersey and bandage wraps. Slightly more elaborate rivets/texture than sprites as intended for cover-style illustration.
+
 ### Stage 4 continuation
-2/12 results pictures finished; 30/60 assets cumulatively. Next: Stonewall victory. Stages 5–6 not started.
+3/12 results pictures finished; 31/60 assets cumulatively. Next: Stonewall defeat. Stages 5–6 not started.
