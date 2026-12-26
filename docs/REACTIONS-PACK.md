@@ -42,5 +42,12 @@ These are separately drawn complete-character frames, not jointed parts or rotat
 - Checklist: guide, idle and original action sheet viewed; normal standing poses 340 px, body parts matched by proportional scaling; all frames grounded and alpha bounds measured, hips registered, east-facing head-left/back-down fall; matched fall endpoint to knockout start, tongue-out heavy heap with subtle hoof flick; both feet depicted as exposed cloven hooves under armor cuffs; inspected gray/white transparency and watched each row in timed preview. No existing files changed.
 - Uncertainty: hoof split is less obvious when viewing soles edge-on or where legs obscure one another; check readability at game size. Knockout movement is intentionally subtle and body shifts a little as he props himself up. Mild head/armor-angle differences between strips. No in-game test performed.
 
-### Stage 1 continuation
-Next sheet: Graveyard `hits-e.webp`. Stages 2–6 not started.
+### Graveyard — east hits (complete)
+- `public/assets/illustrated/animation-reactions/graveyard/hits-e.webp`: 1792 × 1280, 16 frame slots, 448 × 320 cells, anchor (224,307). Rows: stagger (150 ms), fall (80 ms), knockout (220 ms loop), get up (150 ms). Atlas entries `stagger:E`, `fall:E`, `knockout:E`, `getup:E`.
+- Checklist: guide, idle and existing east action reference viewed; standing target 282 px; skeleton costume and skull scale visually matched across rows; exact measured floor/anchor, alpha bounds and clear margins, east-facing falling head-left, back down, feet right. Final fall and initial knockout are identical; hands folded over chest and tiny finger/chest/foot twitches, loop joins; gray/white previews inspected and all four rows sampled in timed playback. No existing files changed.
+- Uncertainty: cape position and ground contact shift as body gets up; slight differences in skull/boot scale across independently drawn strips. Get-up starts supported on a hand/forearm. Check visual transitions in live matches.
+ 
+**Stage 1 complete:** all eight hit/fall/knockout/get-up sheets, including both asymmetric west sheets, pushed in roster order.
+
+### Stage 2 continuation
+Next sheet: Stage 2 Ironjaw `win-s.webp`, then `lose-s.webp`, and remaining teams in brief order. Stages 2–6 not started.
