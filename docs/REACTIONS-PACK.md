@@ -250,5 +250,10 @@ Each sheet is 4 × 4 in the specified tall cells. Four independently drawn frame
 - Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, correct exact ground line on every frame, posture and gear inspected against guide, idle and action art, sequence checked in timed playback, four new atlas entries only.
 - Independently drawn west poses, catch settling 282px, full leap approximately 328px (knees remain softer than longer east extended pose). Foreground left cuff/bare knee; right bracer and knee disk visible when the right leg is forward or torso turns. Rocket Toss distinctly winds the far right coil arm back while left arm aims left, final pose with long stride and tongue out. No projectile. Actual wink and stone placement should be checked at gameplay size.
 
+### Redhorn — east (7/8)
+- `public/assets/illustrated/animation-reactions/redhorn/moves-e.webp`, 1792 × 1920, 16 frames, anchor (224,467), 4 × 4. `catch:E`, `dodge:E`, `leap:E`, `special:E`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, correct exact ground line on every frame, posture and gear inspected against guide, idle and action art, sequence checked in timed playback, four new atlas entries only.
+- Catch settled 340px; preserved cloven hooves, bronze armor and muzzle; Stampede lowers horns with increasing crouch as a hoof extends/retracts. The far cleft is partly occluded in profile and the scraping gesture may read as stepping; verify in play.
+
 ### Stage 5 continuation
-6/8 Stage 5 sheets finished; 46/60 assets cumulatively. Next: Redhorn `moves-e.webp`. Stage 6 not yet started.
+7/8 Stage 5 sheets finished; 47/60 assets cumulatively. Next: Graveyard `moves-e.webp`. Stage 6 not yet started.
