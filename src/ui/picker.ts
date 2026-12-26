@@ -15,6 +15,16 @@ export function figure(id: TeamId, cls = 'figure'): HTMLElement {
   return h('div', { class: cls, style: `aspect-ratio:${2172 * w}/724;background-image:url("${assetUrl('illustrated/ui/team-lineup.png')}");background-size:${100 / w}% 100%;background-position:${(a / (1 - w)) * 100}% 0` });
 }
 
+const outcomeUrl = (id: TeamId, won: boolean) => assetUrl(`illustrated/results/${id}-${won ? 'victory' : 'defeat'}.webp`);
+/** The big painting of a team that has just won or lost. Decorative: the words beside it say the same. */
+export function outcome(id: TeamId, won: boolean, cls = ''): HTMLElement {
+  const im = h('img', { class: `outcome ${won ? 'won' : 'lost'} ${cls}`, alt: '', draggable: false, src: outcomeUrl(id, won) }) as HTMLImageElement;
+  im.addEventListener('error', () => im.remove());
+  return im;
+}
+/** Fetch both paintings while the players are still celebrating, so they are there when the score sheet appears. */
+export function fetchOutcome(winner: TeamId, loser: TeamId) { new Image().src = outcomeUrl(winner, true); new Image().src = outcomeUrl(loser, false); }
+
 export const ratingBars = (r: Record<string, number>) => h('dl', { class: 'ratings' }, RATING_KEYS.map((k) => [
   h('dt', null, k[0]!.toUpperCase() + k.slice(1)), h('dd', null, h('div', { class: 'track' }, h('i', { style: `--v:${r[k]! / 10}` })), h('span', null, r[k]!.toFixed(r[k]! % 1 ? 1 : 0)))]));
 

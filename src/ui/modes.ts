@@ -11,7 +11,7 @@ import {
 import { currentRound, finishRound, myFixture, newSeason, standings, venueFor, type Fixture, type SeasonState } from '../modes/season';
 import type { Difficulty } from '../sim/types';
 import { button, choice, h } from './dom';
-import { figure, ratingBars, teamPicker } from './picker';
+import { figure, outcome, ratingBars, teamPicker } from './picker';
 import { DIFFICULTIES, LENGTHS } from './screens';
 
 const seed = () => (Math.random() * 2 ** 31) | 0;
@@ -79,7 +79,7 @@ function ceremony(app: App, s: SeasonState): Screen {
   const won = s.champion === s.team, t = TEAMS[s.champion!];
   const again = () => { app.store.data.season = null; app.store.save(); app.show(seasonScreen(app)); };
   const el = h('section', { class: `screen ceremony ${won ? 'won' : ''}`, style: `--team:${t.colors.primary};--accent:${t.colors.accent}` },
-    figure(s.champion!), h('div', null, h('div', { class: 'trophy', html: TROPHY }), h('h1', null, won ? 'Champions' : `${t.name} win it`),
+    outcome(s.champion!, true), h('div', null, h('div', { class: 'trophy', html: TROPHY }), h('h1', null, won ? 'Champions' : `${t.name} win it`),
       h('p', null, won ? `The ${t.name} lift the Siege Cup. Somebody has already dropped it.` : `Your ${TEAMS[s.team].name} finished ${['first', 'second', 'third', 'fourth', 'fifth', 'last'][standings(s).indexOf(s.team)]} in the league. The cup would only have needed dusting.`),
       h('p', { class: 'motto' }, `“${t.motto}”`), h('div', { class: 'actions' }, button('New championship', again, 'btn primary', { 'data-focus': true }), button('Main menu', app.title))));
   return { el, back: app.title };

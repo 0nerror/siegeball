@@ -16,6 +16,7 @@ import { h } from './ui/dom';
 import { Hud } from './ui/hud';
 import { focusFirst, move } from './ui/nav';
 import { TouchPad } from './ui/touch';
+import { fetchOutcome } from './ui/picker';
 import { errorScreen, halftimePanel, loadingScreen, pauseScreen, resultsScreen, titleScreen } from './ui/screens';
 
 export interface Screen { el: HTMLElement; back?: () => void }
@@ -283,6 +284,7 @@ export class App {
     if (e.type === 'final') {
       this.bookResult(m);
       this.resultsIn = 3.4;
+      const w = m.winner ?? 0; fetchOutcome(m.cfg.teams[w].id, m.cfg.teams[w ? 0 : 1].id);
     }
   }
   private pan = (x: number, z: number) => { const p = this.view?.projectPoint(x, 1, z, 2, 1); return p ? (p.x - 1) * 0.7 : 0; };
