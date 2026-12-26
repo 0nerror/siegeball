@@ -37,5 +37,10 @@ These are separately drawn complete-character frames, not jointed parts or rotat
 - Checklist: guide, idle, existing west action and east reaction art inspected; 282 px standing target, same costume with copper spring and round knee pad on far/right limbs and plain near/left limbs; corrected the stagger strip's misplaced gear in an independent redraw. West-facing falling head-right/boots-left, fall end equals knockout start, subtle foot twitch and giddy sprawl, centered hips and measured ground-line/alpha bounds; sheet checked on gray/white and timed animation reviewed. No pre-existing files changed relative to main.
 - Uncertainty: some slight variation in head/boot proportions and visual angle between four individually drawn rows; the recovery sits up and props on forearm/hand rather than strictly both elbows. Crooked goggles remain subtle. Verify motion and gear visibility at actual gameplay scale.
 
+### Redhorn — east hits (complete)
+- `public/assets/illustrated/animation-reactions/redhorn/hits-e.webp`: 1792 × 1536, 16 frame slots, 448 × 384 cells, anchor (224,371). Rows: stagger (150 ms), fall (80 ms), knockout (220 ms loop), get up (150 ms). Atlas entries `stagger:E`, `fall:E`, `knockout:E`, `getup:E`.
+- Checklist: guide, idle and original action sheet viewed; normal standing poses 340 px, body parts matched by proportional scaling; all frames grounded and alpha bounds measured, hips registered, east-facing head-left/back-down fall; matched fall endpoint to knockout start, tongue-out heavy heap with subtle hoof flick; both feet depicted as exposed cloven hooves under armor cuffs; inspected gray/white transparency and watched each row in timed preview. No existing files changed.
+- Uncertainty: hoof split is less obvious when viewing soles edge-on or where legs obscure one another; check readability at game size. Knockout movement is intentionally subtle and body shifts a little as he props himself up. Mild head/armor-angle differences between strips. No in-game test performed.
+
 ### Stage 1 continuation
-Next sheet: Redhorn `hits-e.webp`, followed by Graveyard `hits-e.webp`. Stages 2–6 not started.
+Next sheet: Graveyard `hits-e.webp`. Stages 2–6 not started.
