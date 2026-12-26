@@ -195,5 +195,9 @@ Single, fully drawn results pictures (not frames). Each is a centered 1024 × 10
 - `public/assets/illustrated/results/scrapheap-victory.webp`: 1024 × 1024, character bounds 686 × 922, 90% canvas height, minimum 51px transparent margin. Checked decoded alpha and light/dark backgrounds, entire figure and costume/pose.
 - Manic cackling jig, raised right knee and reaching right hand, goggles on forehead, purple-and-gold gear crest. Exactly one spring around own right forearm and one bronze pad on own right knee; other knee is bare green.
 
+### Scrapheap — defeat (8/12)
+- `public/assets/illustrated/results/scrapheap-defeat.webp`: 1024 × 1024, character bounds 624 × 922, 90% canvas height, minimum 51px transparent margin. Checked decoded alpha and light/dark backgrounds, entire figure and costume/pose.
+- Pulls both ears over his eyes like an improvised blindfold, spectacles remain on forehead, exaggerated open-mouthed despair; right coil and right knee plate only, left cuff and exposed left knee. Costume checked in both pictures. No integration tested.
+
 ### Stage 4 continuation
-7/12 results pictures finished; 35/60 assets cumulatively. Next: Scrapheap defeat. Stages 5–6 not started.
+8/12 results pictures finished; 36/60 assets cumulatively. Next: Redhorn victory. Stages 5–6 not started.
