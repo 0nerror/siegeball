@@ -235,5 +235,10 @@ Each sheet is 4 × 4 in the specified tall cells. Four independently drawn frame
 - Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, correct exact ground line on every frame, posture and gear inspected against guide, idle and action art, sequence checked in timed playback, four new atlas entries only.
 - Catch settlement 282px; full leap 330px. Dwarf colors, both shoulder plates, wrapped hands, orange beard, round brass knee pads retained. Iron Fortress widens feet through frames 1–2 and locks crossed arms in frame 3. Dodge frame 2 is a fairly lively bounding stride and frame 1 rotates into a twist; game must supply actual displacement.
 
+### Silverwind — east (4/8)
+- `public/assets/illustrated/animation-reactions/silverwind/moves-e.webp`, 1536 × 1664, 16 frames, anchor (192,403), 4 × 4. `catch:E`, `dodge:E`, `leap:E`, `special:E`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, correct exact ground line on every frame, posture and gear inspected against guide, idle and action art, sequence checked in timed playback, four new atlas entries only.
+- Catch settles at 282px and full stretch leap at 325px. Direct right-facing four-pose sequences, kept green tunic, ivory feathers and leaf hip flaps/pointed boots. Windstep progresses from ready to heels lifted and arms swept behind, finishing on pointed toes leaning forward, with hair flowing back. The final lean is slightly exaggerated and may need match review; lowest toe is grounded. No effect artwork or stone added.
+
 ### Stage 5 continuation
-3/8 Stage 5 sheets finished; 43/60 assets cumulatively. Next: Silverwind `moves-e.webp`. Stage 6 not yet started.
+4/8 Stage 5 sheets finished; 44/60 assets cumulatively. Next: Scrapheap `moves-e.webp`, then `moves-w.webp`. Stage 6 not yet started.
