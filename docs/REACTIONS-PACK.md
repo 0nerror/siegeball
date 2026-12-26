@@ -215,5 +215,15 @@ Single, fully drawn results pictures (not frames). Each is a centered 1024 × 10
 - `public/assets/illustrated/results/graveyard-defeat.webp`: 1024 × 1024, character bounds 922 × 801, 78.2% canvas height, minimum 51px transparent margin. Checked decoded alpha and light/dark backgrounds, entire figure and costume/pose.
 - Revised to an actual disassembled pile of bones, boots, armor, and cape, detached skull perched over chest cloth giving a weary humorous look. Width fills 90%, height 78.2%: natural heap proportions are wider than standing poses, so retained full silhouette and 51px side padding rather than distorting or clipping. Skull eye color, cape, clasp, and armor checked; no gore. No live results-screen integration tested.
 
-### Stage 4 continuation
-Stage 4 complete: all 12 results illustrations, 40/60 assets cumulatively. Next is Stage 5, Ironjaw `moves-e.webp`, then `moves-w.webp`. Stages 5–6 not started.
+## Stage 5 — Missing moves
+
+Each sheet is 4 × 4 in the specified tall cells. Four independently drawn frames per non-looping clip: catch 65ms, dodge 68ms, leap 210ms, special 140ms. The stone, effects and props are not drawn. Existing atlas clips retained; no game code changed. Animation playback and light/dark alpha review before every push.
+
+
+### Ironjaw — east (1/8)
+- `public/assets/illustrated/animation-reactions/ironjaw/moves-e.webp`, 1792 × 2048, 16 frames, anchor (224,499), 4 × 4. `catch:E`, `dodge:E`, `leap:E`, `special:E`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, correct exact ground line on every frame, posture and gear inspected against guide, idle and action art, sequence checked in timed playback, four new atlas entries only.
+- Ready catch pose 401px; reach/cup/hug/settle; dip/twist/slip/stride; leap crouch, lift, full 464px stretch and landing; Earthshaker two fists drive down after overhead windup. Right spiked shoulder plate stays on near shoulder. Leap source drawings scaled as a group to match head/body scale; dodge frame 2 has comparatively long stride. Check stone-hand sync and slam timing in gameplay.
+
+### Stage 5 continuation
+1/8 Stage 5 sheets finished; 41/60 assets cumulatively. Next: Ironjaw `moves-w.webp`. Stage 6 not yet started.
