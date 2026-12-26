@@ -147,5 +147,11 @@ These are separately drawn complete-character frames, not jointed parts or rotat
 - Checklist: verified 16 occupied cells, exact dimensions and anchors, alpha and padding, relative size, direction/gear, silhouette and sequence on light/dark backgrounds and timed clip playback; atlas adds four W clips without changing existing entries.
 - Uncertainty: shock is very close to full profile, with much of the far arm/leg naturally occluded; the hair and extended knees add slight height. The transition between kneeling and ready turns fairly quickly. No in-game integration/test performed.
 
+
+### Redhorn — east (complete)
+- New `knockdown-e.webp`, 1792 × 1536, 4 × 4, 448 × 384 cells, anchor (224,371). Sixteen separately drawn frames: backward hit, airborne belly-down turn, chin-first landing, flat face-down knockout and weak wave, push from floor to hands-and-knees, kneel/turn, ready stance, and rigid shock. Revised airborne and first two rise poses for the correct body orientation.
+- Checklist: all cells occupied and padded, exact dimension/ground anchor, transparent WebP decoded and reviewed on dark/light backgrounds, standing ready height 340px; two split cloven hooves visible where not occluded, no boots; directions checked and each row reviewed in timed playback. Four E atlas clips added, existing clips unchanged.
+- Uncertainty: prone body extends somewhat further in impact than in resting knockout (roughly 10% width difference), and the horn/mane silhouette grows slightly in the rigid shock poses (345–365px). Turning toward the viewer between hands-and-knees and the kneel is quick. Test these transitions in-match.
+
 ### Stage 3 continuation
-Next sheet: Redhorn `knockdown-e.webp`, then Graveyard. Stages 1–2 complete; Ironjaw E/W, Stonewall E, Silverwind E, Scrapheap E/W complete in Stage 3; stages 4–6 not started.
+Next sheet: Graveyard `knockdown-e.webp`. Stages 1–2 complete; Ironjaw E/W, Stonewall E, Silverwind E, Scrapheap E/W, Redhorn E complete in Stage 3; stages 4–6 not started.
