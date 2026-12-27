@@ -295,5 +295,10 @@ Each sheet is 4 × 4 in specified tall cells. Independently drawn front/back pos
 - Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, exact ground line; guide/idle/action gear and direction review, timed playback checked, three new atlas entries only with validated events and timing.
 - 282px rear standing height. Rear feather skirt/back lacing intact; stance narrows into a forward lunge with a trailing boot sole then returns to ready. Windup and release raise right arm outward for readability; verify actual stone grip/release direction in play.
 
+### Scrapheap — south (front) (7/12)
+- `public/assets/illustrated/animation-reactions/scrapheap/throw-tackle-s.webp`, 1536 × 1664, 16 frames, anchor (192,403), 4 × 4. `windup:S`, `throw:S`, `tackle:S`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, exact ground line; guide/idle/action gear and direction review, timed playback checked, three new atlas entries only with validated events and timing.
+- 282px ready height; correct right coil and round kneepad on viewer left throughout, left cuff/bare knee distinct. Front throw releases from foreshortened right gauntlet hand and tackle lunges from that shoulder. Big grin/goggles consistent; verify actual grip position during release in play.
+
 ### Stage 6 continuation
-6/12 Stage 6 sheets finished; 54/60 assets cumulatively. Next: Scrapheap south.
+7/12 Stage 6 sheets finished; 55/60 assets cumulatively. Next: Scrapheap north.
