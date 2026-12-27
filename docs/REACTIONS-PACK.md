@@ -260,5 +260,15 @@ Each sheet is 4 × 4 in the specified tall cells. Four independently drawn frame
 - Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, correct exact ground line on every frame, posture and gear inspected against guide, idle and action art, sequence checked in timed playback, four new atlas entries only.
 - Catch settled 282px, matching guide; leap reaches 305px. Second Death builds from low open hands to raised outstretched palms; chest turns slightly more toward viewer during the last special poses while skull remains right-facing. Cape, exposed bones and armor retained; verify summoning gesture visibility in play.
 
-### Stage 5 continuation
-Stage 5 complete; 48/60 assets. Next: Stage 6 Ironjaw `throw-tackle-s.webp`, then `throw-tackle-n.webp`. No Stage 6 art yet.
+## Stage 6 — Throws and tackles north and south
+
+Each sheet is 4 × 4 in specified tall cells. Independently drawn front/back poses. Windup and throw 4 frames × 52.5ms, tackle 8 frames × 75ms. Non-looping clips; release on throw frame 0, contact on tackle frame 4. No stone or effects drawn. Existing atlas clips retained; no game code changed.
+
+
+### Ironjaw — south (front) (1/12)
+- `public/assets/illustrated/animation-reactions/ironjaw/throw-tackle-s.webp`, 1792 × 2048, 16 frames, anchor (224,499), 4 × 4. `windup:S`, `throw:S`, `tackle:S`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, exact ground line; guide/idle/action gear and direction review, timed playback checked, three new atlas entries only with validated events and timing.
+- 401px ready height; pad stays on his own right (viewer left). Front throw has a conspicuous foreshortened open hand on release and a low shoulder drive on contact; tackle stance grows wider rather than moving across cell. Check grip placement and exact contact exaggeration in live play.
+
+### Stage 6 continuation
+1/12 Stage 6 sheets finished; 49/60 assets cumulatively. Next: Ironjaw north.
