@@ -290,5 +290,10 @@ Each sheet is 4 × 4 in specified tall cells. Independently drawn front/back pos
 - Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, exact ground line; guide/idle/action gear and direction review, timed playback checked, three new atlas entries only with validated events and timing.
 - 282px ready stance; both pale feather shoulders and pointed armored boots stay consistent. Throw release uses open palm close to viewer; tackle has conspicuous head/shoulder drop, forward step and rise. Slight front face expression changes and the last tackle stance reaches 288px; check in live play.
 
+### Silverwind — north (rear) (6/12)
+- `public/assets/illustrated/animation-reactions/silverwind/throw-tackle-n.webp`, 1536 × 1664, 16 frames, anchor (192,403), 4 × 4. `windup:N`, `throw:N`, `tackle:N`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, exact ground line; guide/idle/action gear and direction review, timed playback checked, three new atlas entries only with validated events and timing.
+- 282px rear standing height. Rear feather skirt/back lacing intact; stance narrows into a forward lunge with a trailing boot sole then returns to ready. Windup and release raise right arm outward for readability; verify actual stone grip/release direction in play.
+
 ### Stage 6 continuation
-5/12 Stage 6 sheets finished; 53/60 assets cumulatively. Next: Silverwind north.
+6/12 Stage 6 sheets finished; 54/60 assets cumulatively. Next: Scrapheap south.
