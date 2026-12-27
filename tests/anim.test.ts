@@ -103,13 +103,16 @@ describe('animation packs on disk', () => {
     }
   });
   it('gives every team a full set of reactions, and lopsided teams a left-hand set of their own', () => {
-    const once = ['stagger', 'fall', 'getup', 'fall2', 'getup2'], loops = ['celebrate', 'victory', 'sulk', 'defeat'];
+    const once = ['stagger', 'fall', 'getup', 'fall2', 'getup2', 'catch', 'dodge', 'leap', 'special'], loops = ['celebrate', 'victory', 'sulk', 'defeat'];
     for (const [team, list] of Object.entries(ANIMATION_PACKS)) {
       const p = list!.find((q) => q.folder.startsWith('animation-reactions/'))!, own = ['ironjaw', 'scrapheap'].includes(team);
       const { clips } = JSON.parse(readFileSync(new URL(`${p.folder}/atlas.json`, root), 'utf8')) as { clips: Record<string, { loop: boolean; frames: { cell: number[] }[] }> };
       expect(!!p.oneSided, team).toBe(own);
       for (const d of own ? ['E', 'W'] : ['E']) { for (const a of once) expect(clips[`${a}:${d}`]?.loop, `${team} ${a}:${d}`).toBe(false); for (const a of ['knockout', 'knockout2', 'shock']) expect(clips[`${a}:${d}`]?.loop, `${team} ${a}:${d}`).toBe(true); }
       for (const a of loops) expect(clips[`${a}:S`]?.loop, `${team} ${a}`).toBe(true);
+      // The stone is drawn separately, so every frame that can hold it says where the hands are.
+      for (const a of ['catch', 'dodge', 'leap', 'special']) for (const d of own ? ['E', 'W'] : ['E']) expect(p.grips?.[`${a}:${d}`]?.length, `${team} ${a}:${d} hands`).toBe(clips[`${a}:${d}`]!.frames.length);
+      for (const k of Object.keys(p.grips ?? {})) expect(clips[k], `${team} ${k}`).toBeTruthy();
     }
   });
   it('has a winning and a losing picture for every team', () => {

@@ -140,7 +140,7 @@ async function loadPack(set: AnimSet<Frame>, pack: AnimationPack) {
         return g;
       };
       const clip: Clip<Frame> = {
-        loop: c.loop, authored: true, oneSided: pack.oneSided, maxRate: pack.maxRate, hand: action === 'windup' ? pack.hands?.[dir] : undefined, part: used.length / all.length, stride: stride && (stride * used.length) / all.length,
+        loop: c.loop, authored: true, oneSided: pack.oneSided, maxRate: pack.maxRate, hand: action === 'windup' ? pack.hands?.[dir] : pack.grips?.[key], part: used.length / all.length, stride: stride && (stride * used.length) / all.length,
         frames: used.map((i) => ({ f: c.frames[i]!, i })).map(({ f, i }) => ({ frame: cut(i), mirror: false, ms: f.durationMs ?? m.defaultFrameDurationMs ?? 85, events: f.events ?? pack.events?.[i] })),
       };
       set.add(action, dir, clip);

@@ -215,5 +215,50 @@ Single, fully drawn results pictures (not frames). Each is a centered 1024 × 10
 - `public/assets/illustrated/results/graveyard-defeat.webp`: 1024 × 1024, character bounds 922 × 801, 78.2% canvas height, minimum 51px transparent margin. Checked decoded alpha and light/dark backgrounds, entire figure and costume/pose.
 - Revised to an actual disassembled pile of bones, boots, armor, and cape, detached skull perched over chest cloth giving a weary humorous look. Width fills 90%, height 78.2%: natural heap proportions are wider than standing poses, so retained full silhouette and 51px side padding rather than distorting or clipping. Skull eye color, cape, clasp, and armor checked; no gore. No live results-screen integration tested.
 
-### Stage 4 continuation
-Stage 4 complete: all 12 results illustrations, 40/60 assets cumulatively. Next is Stage 5, Ironjaw `moves-e.webp`, then `moves-w.webp`. Stages 5–6 not started.
+## Stage 5 — Missing moves
+
+Each sheet is 4 × 4 in the specified tall cells. Four independently drawn frames per non-looping clip: catch 65ms, dodge 68ms, leap 210ms, special 140ms. The stone, effects and props are not drawn. Existing atlas clips retained; no game code changed. Animation playback and light/dark alpha review before every push.
+
+
+### Ironjaw — east (1/8)
+- `public/assets/illustrated/animation-reactions/ironjaw/moves-e.webp`, 1792 × 2048, 16 frames, anchor (224,499), 4 × 4. `catch:E`, `dodge:E`, `leap:E`, `special:E`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, correct exact ground line on every frame, posture and gear inspected against guide, idle and action art, sequence checked in timed playback, four new atlas entries only.
+- Ready catch pose 401px; reach/cup/hug/settle; dip/twist/slip/stride; leap crouch, lift, full 464px stretch and landing; Earthshaker two fists drive down after overhead windup. Right spiked shoulder plate stays on near shoulder. Leap source drawings scaled as a group to match head/body scale; dodge frame 2 has comparatively long stride. Check stone-hand sync and slam timing in gameplay.
+
+### Ironjaw — west (2/8)
+- `public/assets/illustrated/animation-reactions/ironjaw/moves-w.webp`, 1792 × 2048, 16 frames, anchor (224,499), 4 × 4. `catch:W`, `dodge:W`, `leap:W`, `special:W`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, correct exact ground line on every frame, posture and gear inspected against guide, idle and action art, sequence checked in timed playback, four new atlas entries only.
+- Separately drawn left-facing reach/cup/hug/settle, dip/twist/slip/stride, leap with full extension (461px), and Earthshaker slam. Catch settling 401px. Near left shoulder unarmored; right pauldron becomes visible during frontward twist. Special slam is slightly more frontward-facing than east due to body rotation, and catch frame 0 hands are at different heights. Test the hand/stone timing and facing in play.
+
+### Stonewall — east (3/8)
+- `public/assets/illustrated/animation-reactions/stonewall/moves-e.webp`, 1536 × 1664, 16 frames, anchor (192,403), 4 × 4. `catch:E`, `dodge:E`, `leap:E`, `special:E`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, correct exact ground line on every frame, posture and gear inspected against guide, idle and action art, sequence checked in timed playback, four new atlas entries only.
+- Catch settlement 282px; full leap 330px. Dwarf colors, both shoulder plates, wrapped hands, orange beard, round brass knee pads retained. Iron Fortress widens feet through frames 1–2 and locks crossed arms in frame 3. Dodge frame 2 is a fairly lively bounding stride and frame 1 rotates into a twist; game must supply actual displacement.
+
+### Silverwind — east (4/8)
+- `public/assets/illustrated/animation-reactions/silverwind/moves-e.webp`, 1536 × 1664, 16 frames, anchor (192,403), 4 × 4. `catch:E`, `dodge:E`, `leap:E`, `special:E`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, correct exact ground line on every frame, posture and gear inspected against guide, idle and action art, sequence checked in timed playback, four new atlas entries only.
+- Catch settles at 282px and full stretch leap at 325px. Direct right-facing four-pose sequences, kept green tunic, ivory feathers and leaf hip flaps/pointed boots. Windstep progresses from ready to heels lifted and arms swept behind, finishing on pointed toes leaning forward, with hair flowing back. The final lean is slightly exaggerated and may need match review; lowest toe is grounded. No effect artwork or stone added.
+
+### Scrapheap — east (5/8)
+- `public/assets/illustrated/animation-reactions/scrapheap/moves-e.webp`, 1536 × 1664, 16 frames, anchor (192,403), 4 × 4. `catch:E`, `dodge:E`, `leap:E`, `special:E`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, correct exact ground line on every frame, posture and gear inspected against guide, idle and action art, sequence checked in timed playback, four new atlas entries only.
+- 282px catch settled stance. Corrected leap frame 2 with full overhead reach from a separate drawing (370px extended, body slightly straighter/slimmer than surrounding crouched frames). Single near-side right bronze spring bracer and knee disk, bare green left knee and plain cuff; naturally occluded in some twists. Rocket Toss winds right arm back with protruding tongue, final shoulder twist and aim; wink may read as squint at playing size. No rocket drawn. Test leap scale, wind-up and hand/stone alignment in game.
+
+### Scrapheap — west (6/8)
+- `public/assets/illustrated/animation-reactions/scrapheap/moves-w.webp`, 1536 × 1664, 16 frames, anchor (192,403), 4 × 4. `catch:W`, `dodge:W`, `leap:W`, `special:W`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, correct exact ground line on every frame, posture and gear inspected against guide, idle and action art, sequence checked in timed playback, four new atlas entries only.
+- Independently drawn west poses, catch settling 282px, full leap approximately 328px (knees remain softer than longer east extended pose). Foreground left cuff/bare knee; right bracer and knee disk visible when the right leg is forward or torso turns. Rocket Toss distinctly winds the far right coil arm back while left arm aims left, final pose with long stride and tongue out. No projectile. Actual wink and stone placement should be checked at gameplay size.
+
+### Redhorn — east (7/8)
+- `public/assets/illustrated/animation-reactions/redhorn/moves-e.webp`, 1792 × 1920, 16 frames, anchor (224,467), 4 × 4. `catch:E`, `dodge:E`, `leap:E`, `special:E`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, correct exact ground line on every frame, posture and gear inspected against guide, idle and action art, sequence checked in timed playback, four new atlas entries only.
+- Catch settled 340px; preserved cloven hooves, bronze armor and muzzle; Stampede lowers horns with increasing crouch as a hoof extends/retracts. The far cleft is partly occluded in profile and the scraping gesture may read as stepping; verify in play.
+
+### Graveyard — east (8/8)
+- `public/assets/illustrated/animation-reactions/graveyard/moves-e.webp`, 1536 × 1664, 16 frames, anchor (192,403), 4 × 4. `catch:E`, `dodge:E`, `leap:E`, `special:E`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, correct exact ground line on every frame, posture and gear inspected against guide, idle and action art, sequence checked in timed playback, four new atlas entries only.
+- Catch settled 282px, matching guide; leap reaches 305px. Second Death builds from low open hands to raised outstretched palms; chest turns slightly more toward viewer during the last special poses while skull remains right-facing. Cape, exposed bones and armor retained; verify summoning gesture visibility in play.
+
+### Stage 5 continuation
+Stage 5 complete; 48/60 assets. Next: Stage 6 Ironjaw `throw-tackle-s.webp`, then `throw-tackle-n.webp`. No Stage 6 art yet.

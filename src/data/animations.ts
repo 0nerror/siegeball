@@ -3,6 +3,7 @@
  * Any clip that is missing, fails to load or is listed under `skip` falls back to the original key poses.
  */
 import type { Action, Dir } from '../render/anim';
+import { GRIPS } from './grips';
 import type { TeamId } from './teams';
 
 export interface AnimationPack {
@@ -30,14 +31,16 @@ export interface AnimationPack {
   maxRate?: number;
   /** Throwing hand on each wind-up frame, per drawn heading: world units ahead of and above the feet. Only moves the drawn stone. */
   hands?: Partial<Record<Dir, Hands>>;
+  /** The same for any other clip, by its key in the atlas. */
+  grips?: Record<string, Hands>;
 }
 type Hands = [number, number][];
 
 /** Throw and tackle sheets share one layout; only the hands and symmetry differ. Teams with their own W art are never mirrored. */
 const actions = (team: TeamId, E: Hands, W?: Hands): AnimationPack => ({ folder: `animation-actions/${team}`, action: 'throw', hands: { E, W }, oneSided: !!W });
 
-/** Hits, falls, winning and losing. Every clip names its own action; the default is never used. See docs/REACTIONS.md. */
-const reactions = (team: TeamId, oneSided = false): AnimationPack => ({ folder: `animation-reactions/${team}`, action: 'stagger', oneSided });
+/** Hits, falls, winning, losing, catches, dodges, leaps and special moves. Every clip names its own action; the default is never used. See docs/REACTIONS.md. */
+const reactions = (team: TeamId, oneSided = false): AnimationPack => ({ folder: `animation-reactions/${team}`, action: 'stagger', oneSided, grips: GRIPS[team] });
 
 /**
  * Front and rear sheets hold two landings (0 and 4), each followed by its flight. In the art the leg reaching

@@ -156,16 +156,38 @@ export const scenarios = {
       await p.getByRole('button', { name: 'Kick off' }).click(); await inMatch(p); await fast(p, 6, 'm.phase==="play"'); await frames(p, 6);
     };
     const drawn = () => p.evaluate(() => { const { view, match } = siegeball.debug; return [0, 5].map((i) => { const s = view.athletes[i].sprites.anims; const id = match.cfg.teams[i ? 1 : 0].id, own = ['ironjaw', 'scrapheap'].includes(id); // lopsided armour: both sides drawn
-      return [id, ['run', 'windup', 'throw', 'tackle', 'stagger', 'fall', 'knockout', 'getup', 'fall2', 'knockout2', 'getup2', 'shock'].filter((a) => s.has(a, 'E') && (!own || a === 'run' || (s.has(a, 'W') && !s.resolve(a, 'W', 'W', -1).mirror))).length + ['celebrate', 'victory', 'sulk', 'defeat'].filter((a) => s.has(a, 'S')).length]; }); });
+      return [id, ['run', 'windup', 'throw', 'tackle', 'stagger', 'fall', 'knockout', 'getup', 'fall2', 'knockout2', 'getup2', 'shock', 'catch', 'dodge', 'leap', 'special'].filter((a) => s.has(a, 'E') && (!own || a === 'run' || (s.has(a, 'W') && !s.resolve(a, 'W', 'W', -1).mirror))).length + ['celebrate', 'victory', 'sulk', 'defeat'].filter((a) => s.has(a, 'S')).length]; }); });
     const seen = {};
     for (const [h, a] of [[0, 1], [2, 3], [4, 5]]) { await start(h, a); for (const [t, n] of await drawn()) seen[t] = n; await shot(`${h}${a}`); }
-    assert.equal(Object.keys(seen).length, 6); assert.ok(Object.values(seen).every((n) => n === 16), JSON.stringify(seen));
+    assert.equal(Object.keys(seen).length, 6); assert.ok(Object.values(seen).every((n) => n === 20), JSON.stringify(seen));
     // A knockout: up in the air, down on the ground, and back up at the end. Then the final whistle.
     const showing = (id) => p.evaluate((id) => siegeball.debug.view.athletes[id].anim.current.replace('2', ''), id);
     await p.evaluate(() => { const m = siegeball.debug.match; for (const a of m.athletes) if (a.id !== 7) m.out.add(a.id); m.stagger(m.athletes[7], 0, 1, 5, true); siegeball.debug.session.paused = false; });
     const till = async (t) => { await p.evaluate((t) => { const s = siegeball.debug.session, a = s.match.athletes[7]; for (let i = 0; i < 400 && a.state === 'down' && a.t < t; i++) s.frame({ render() {} }, 1 / 60); }, t); };
     await till(0.4); assert.equal(await showing(7), 'fall'); assert.ok(await p.evaluate(() => siegeball.debug.match.athletes[7].pos.y > 0.3));
     await till(1.6); assert.equal(await showing(7), 'knockout'); await till(3.7); assert.equal(await showing(7), 'getup');
+    // Catch, dodge, leap and special move: each shows its drawings in order, and the stone sits in the drawn hands.
+    const moves = await p.evaluate(() => {
+      const s = siegeball.debug.session, m = s.match, v = siegeball.debug.view, a = m.athletes[7], c = m.athletes[6], got = {};
+      const calm = { mx: 0, mz: 0, pass: 'none', shoot: false, tackle: false, sprint: false, special: false, leap: false };
+      const reset = (q, z) => { q.state = 'move'; q.t = 0; q.vx = q.vz = q.vy = 0; q.pos.x = 3; q.pos.y = 0; q.pos.z = z; q.noCatchUntil = 0; };
+      m.out.delete(6);
+      const film = (name, ready, go, n, vz = null, as = name) => {
+        // Facing right: towards -z.
+        for (let i = 0; i < 6; i++) { reset(a, 4); reset(c, -5); a.facing = Math.PI; c.facing = 0; ready(); s.frame({ render() {} }, 1 / 60); }
+        reset(a, 4); reset(c, -5); a.facing = Math.PI; ready(); go(); const list = []; let far = 0;
+        for (let i = 0; i < n; i++) { if (vz !== null && (vz === 0 || m.ball.holder === 7)) { a.vx = 0; a.vz = vz; } s.frame({ render() {} }, 1 / 60); const A = v.athletes[7].anim; if (A.current !== name) { if (list.length) break; continue; } if (list.at(-1) !== A.index) list.push(A.index); if (m.ball.holder === 7) far = v.athletes[7].hand ? Math.max(far, v.athletes[7].hand.distanceTo(v.athletes[7].world)) : 99; }
+        got[as] = [list.join(''), far > 0 && far < 5];
+      };
+      const pass = () => m.pass(c, { ...calm, pass: 'flat', mz: 1 });
+      film('catch', () => m.gift(6), pass, 90, 0); film('catch', () => m.gift(6), pass, 90, -7, 'grab');
+      film('dodge', () => m.gift(7), () => m.tryDodge(a, { ...calm, mz: -1 }), 40);
+      film('special', () => { m.gift(7); m.momentum[1] = 100; }, () => m.trySpecial(a), 90);
+      film('leap', () => m.gift(6), () => m.act(a, { ...calm, leap: true }), 90);
+      return got;
+    });
+    assert.ok(moves.grab[0].endsWith('2') && moves.grab[1], `a runner only makes a quick grab: ${moves.grab}`); // standing drawings would slide
+    assert.deepEqual([moves.catch, moves.dodge, moves.leap[0], moves.special], [['0123', true], ['0123', true], '0123', ['0123', true]], JSON.stringify(moves));
     await p.evaluate(() => { const m = siegeball.debug.match; m.out.clear(); m.stagger(m.athletes[8], 0, 1, 5, true); m.concede(1); }); await fast(p, 1);
     assert.deepEqual([await showing(0), await showing(1), await showing(5), await showing(6)], ['victory', 'celebrate', 'defeat', 'sulk']); await shot('whistle');
     await fast(p, 4); assert.equal(await showing(8), 'sulk', 'whoever was out cold joins in');
@@ -173,7 +195,7 @@ export const scenarios = {
     await ctx.route('**/animation-*/**', (r) => r.abort());
     await start(0, 4); assert.deepEqual((await drawn()).map((x) => x[1]), [0, 0]);
     await fast(p, 20); await frames(p, 4); assert.ok((await state(p)).now > 10); await ctx.unroute('**/animation-*/**');
-    log('six teams with drawn runs, throws, tackles, falls, wins and losses; plays on with key poses when they fail to load');
+    log('six teams with drawn runs, throws, tackles, falls, wins, losses, catches, dodges, leaps and special moves; plays on with key poses when they fail to load');
   },
 
   /** The original rules still play through, with the gate mouths always open and no wards. */
