@@ -102,11 +102,12 @@ export class AthleteView {
   private readonly shadowMat: THREE.ShaderMaterial;
   private dir8 = 0;
   private held = 1;
-  private lunged = false;
+  private after: 'lunge' | 'leap' | 'cast' | null = null;
+  private since = 0;
   private card: Dir = 'S';
   private side: 1 | -1 = 1;
-  /** A short extra gesture (such as a catch) that plays only when a team has art for it. */
-  private gesture: Action | null = null;
+  /** Seconds since the stone was caught, while the catch is still playing. */
+  private catching = -1;
   readonly anim = new Animator<Frame>();
   /** Lying down: which of the two falls this is, and when the body met the ground. */
   private fall = { t: Infinity, face: false, landed: -1 };
@@ -148,8 +149,10 @@ export class AthleteView {
     this.frame = sprites.front;
   }
 
-  /** Ask for a gesture. Ignored unless the team has drawn frames for it. */
-  play(action: Action) { if (this.sprites.anims.has(action, DIRS[this.dir8]!)) this.gesture = action; }
+  /** The drawing last left behind as an afterimage while dodging. */
+  ghosted = -1;
+  /** The stone has just landed in these hands. */
+  caught() { this.catching = 0; }
 
   punch(amount: number) { this.squashV += amount; }
 
@@ -204,11 +207,26 @@ export class AthleteView {
     if (a.state !== 'down') this.fall.t = Infinity;
     if (a.state !== 'stagger') this.zapped = false;
     this.hand = null;
-    if (a.state === 'lunge') this.lunged = true; else if (a.state !== 'recover') this.lunged = false;
-    if (this.gesture && (a.state !== 'move' || A.finished)) this.gesture = null;
+    // What a recovery is recovering from. A special move also lingers for a moment if its owner stands still.
+    if (a.state === 'cast' || a.state === 'leap' || a.state === 'lunge') { this.after = a.state; this.since = 0; }
+    else if (a.state !== 'recover' && (a.state !== 'move' || this.after !== 'cast' || speed > 1.1 || (this.since += dt) > 0.35)) this.after = null;
+    if (this.catching >= 0) { this.catching += dt; if (a.state !== 'move' || !m.hasBall(a)) this.catching = -1; }
+    /** Keep a held stone in the drawn hands. Screen right is world -z; a touch toward the camera so it sits in front of the fist. */
+    const grip = (act: Action, up = 0) => {
+      const r = find(act), p = r.clip.hand?.[A.index];
+      if (p && m.hasBall(a)) this.hand = this.handAt.set(x + 0.3, y + (p[1] + up) * this.scale, z - p[0] * (r.dir.endsWith('W') ? -1 : 1) * this.scale);
+    };
     switch (a.state) {
       case 'move':
-        if (this.gesture) { const r = find(this.gesture); show(A.tick(r, dt), r.mirror); break; }
+        if (this.after === 'cast' && find('special').clip.authored) { pose('special', 0.999); grip('special'); break; }
+        if (find('catch').clip.authored) {
+          // Hands out just before the stone arrives, then gather it in. On the run there is only time for a quick grab:
+          // these drawings stand still, and feet that slide look worse than a short catch.
+          const b = m.ball, slow = speed < (A.current === 'catch' ? 4.5 : 3.2), k = 0.25 + this.catching / 0.26;
+          if (this.catching >= 0 && k < (slow ? 1 : 0.72)) { pose('catch', k); grip('catch'); break; }
+          this.catching = -1;
+          if (slow && b.mode === 'pass' && b.receiver === a.id && Math.hypot(b.pos.x - a.pos.x, b.pos.z - a.pos.z) < 1 + Math.hypot(b.vel.x, b.vel.z) * 0.14) { pose('catch', 0.1); break; }
+        }
         if (speed > 1.1) {
           const r = find(a.sprinting ? 'sprint' : m.hasBall(a) ? 'carry' : 'run');
           if (r.clip.authored) show(A.travel(r, (speed * dt) / this.scale, dt), r.mirror);
@@ -228,9 +246,7 @@ export class AthleteView {
         break;
       case 'charge':
         if (pose('windup', a.charge)) {
-          const r = find('windup'), p = r.clip.hand?.[A.index];
-          // Screen right is world -z; a touch toward the camera so the stone sits in front of the fist.
-          if (p) this.hand = this.handAt.set(x + 0.3, y + (p[1] + 0.16) * this.scale, z - p[0] * (r.dir.endsWith('W') ? -1 : 1) * this.scale);
+          grip('windup', 0.16);
           break;
         }
         sx = 1 + a.charge * 0.05; sy = 1 - a.charge * 0.07;
@@ -238,8 +254,12 @@ export class AthleteView {
         lift += a.charge > 0.98 ? Math.sin(time * 70) * 0.02 : 0;
         break;
       case 'cast':
-        if (a.special === 'stampede') { if (!(S.anims.has('special', dir) ? pose('special') : tackle('windup', done))) { sy = 0.92 - Math.sin(a.t * 40) * 0.02; lean = -this.side * 0.12; } }
-        else if (!pose('special')) { sy = 1.05 + Math.sin(a.t * 30) * 0.03; }
+        if (find('special').clip.authored) {
+          // The fists come down as the ground shakes, not before; a Windstep is too short to show every drawing.
+          pose('special', a.special === 'earthshaker' ? (done < 0.88 ? done * 0.85 : 0.75 + done * 0.2) : a.special === 'windstep' ? 0.25 + done * 0.75 : done);
+          grip('special');
+        } else if (a.special === 'stampede') { if (!tackle('windup', done)) { sy = 0.92 - Math.sin(a.t * 40) * 0.02; lean = -this.side * 0.12; } }
+        else { pose('special'); sy = 1.05 + Math.sin(a.t * 30) * 0.03; }
         break;
       case 'throw':
         if (!pose(m.ball.mode === 'pass' ? 'pass' : 'throw')) lean = this.side * 0.1 * (1 - done);
@@ -262,15 +282,19 @@ export class AthleteView {
         break;
       }
       case 'recover':
-        if (!across && this.lunged && find('run').clip.authored) { show(A.sync(find('idle'), 0), false); sy = 0.94; break; }
+        if (this.after === 'cast' && find('special').clip.authored) { pose('special', 0.999); grip('special'); break; }
+        if (this.after === 'leap' && find('leap').clip.authored) { pose('leap', 0.999); grip('leap'); break; }
+        if (!across && this.after === 'lunge' && find('run').clip.authored) { show(A.sync(find('idle'), 0), false); sy = 0.94; break; }
         // Landing or shaking off a spell also ends here: skip the drawn impact, there was none.
-        if (!tackle('hit', this.lunged ? done : 0.3 + done * 0.7)) { sy = 0.94; lean = this.side * (0.1 + Math.sin(a.t * 18) * 0.08); }
+        if (!tackle('hit', this.after === 'lunge' ? done : 0.3 + done * 0.7)) { sy = 0.94; lean = this.side * (0.1 + Math.sin(a.t * 18) * 0.08); }
         break;
       case 'leap':
-        if (!pose('leap', clamp(a.t / 0.85, 0, 1))) { sy = 1.07; sx = 0.96; }
+        // Crouch, spring, full stretch until the ground is close, then bend the knees for it.
+        if (find('leap').clip.authored) { pose('leap', a.vy < 0 && y < 0.5 ? 0.8 : a.t < 0.06 ? 0.1 : a.t < 0.16 ? 0.3 : 0.6); grip('leap'); break; }
+        pose('leap', clamp(a.t / 0.85, 0, 1)); sy = 1.07; sx = 0.96;
         break;
       case 'dodge':
-        if (S.anims.has('dodge', dir)) { pose('dodge'); break; }
+        if (find('dodge').clip.authored) { pose('dodge'); grip('dodge'); break; }
         // A full pirouette through the eight idle views.
         { const r = find('idle', DIRS[(this.dir8 + Math.floor((a.t / 0.27) * 8)) % 8]!); show(A.sync(r, 0), r.mirror); }
         lift += 0.18; lean = this.side * 0.12;
@@ -347,7 +371,8 @@ export class AthleteView {
     else if (a.fortressUntil > now) fl.set(1, 0.72, 0.25, 0.2 + Math.sin(time * 9) * 0.1);
     else if (a.windstepUntil > now) fl.set(0.7, 1, 0.9, 0.3);
     else if (m.secondDeathUntil[a.side] > now) fl.set(0.45, 1, 0.8, 0.16 + Math.sin(time * 7 + a.id) * 0.08);
-    else if (a.state === 'cast') fl.set(1, 0.85, 0.4, 0.25 + Math.sin(time * 40) * 0.2);
+    // The old single pose needed a strong glow to say something was coming. Drawings say it themselves, so let them be seen.
+    else if (a.state === 'cast') { const k = S.anims.has('special', 'E') ? 0.4 : 1; fl.set(1, 0.85, 0.4, (0.25 + Math.sin(time * 40) * 0.2) * k); }
     else fl.w = 0;
     // Just revived: blink so everyone can see they are untouchable.
     u.uAlpha!.value = a.state === 'move' && a.safeUntil - now > 0.4 && !m.hasBall(a) ? 0.62 + Math.sin(time * 26) * 0.3 : 1;

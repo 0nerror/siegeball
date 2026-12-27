@@ -206,7 +206,8 @@ export class GameView {
     }
     if (a.windstepUntil > m.now && sp > 2) this.ghosts.spawn(v, new THREE.Color(0.65, 1, 0.85));
     if (a.state === 'rush') { this.ghosts.spawn(v, new THREE.Color(1, 0.3, 0.12), 0.25); this.fx.dust(w.x, w.z, this.theme.dust, 4); }
-    if (a.state === 'dodge') this.ghosts.spawn(v, new THREE.Color(1, 1, 1), 0.2);
+    // One afterimage a drawing: more than that hides the swerve behind its own ghosts.
+    if (a.state !== 'dodge') v.ghosted = -1; else if (v.anim.index !== v.ghosted) { v.ghosted = v.anim.index; this.ghosts.spawn(v, new THREE.Color(1, 1, 1), 0.2); }
     if (a.state === 'down' && a.t > 0.3) {
       // Orbiting comedy stars.
       const k = this.time * 4 + a.id;
@@ -378,9 +379,9 @@ export class GameView {
         } else if (e.speed > 4) fx.dust(e.pos.x, e.pos.z, th.dust, 3);
         break;
       case 'pass': V(e.who).punch(1.6); break;
-      case 'complete': V(e.who).punch(-1.4); V(e.who).play('catch'); break;
+      case 'complete': V(e.who).punch(-1.4); V(e.who).caught(); break;
       case 'intercept': {
-        const v = V(e.who); v.punch(-2); v.flash = 0.6;
+        const v = V(e.who); v.punch(-2); v.flash = 0.6; v.caught();
         fx.word('SNATCH!', v.world.x, v.height + 1.2, v.world.z, { fill: '#c8f4ff', size: 3 });
         this.arena.crowd.cheer(0.55);
         break;
@@ -394,7 +395,7 @@ export class GameView {
         break;
       }
       case 'save': {
-        const v = V(e.who); v.punch(-3); v.flash = 0.7;
+        const v = V(e.who); v.punch(-3); v.flash = 0.7; if (e.held) v.caught();
         fx.word(e.held ? pick(['SAVED!', 'DENIED!', 'NOPE!']) : pick(['PARRIED!', 'OFF THE FACE!', 'SWATTED!']), v.world.x, v.height + 1.3, v.world.z, { fill: '#fff', burst: '#2a6ad0', size: 4 });
         fx.emit({ cell: 'star', ...this.at(v), color: 0xffffff, n: 6, speed: [2, 6], up: [2, 6], gravity: 14, size: [0.4, 0.2], life: [0.4, 0.8] });
         this.shake(0.4); this.freeze(0.08); this.arena.crowd.cheer(0.8);
@@ -495,7 +496,7 @@ export class GameView {
     const v = this.athletes[e.who]!, { x, z } = v.world, fx = this.fx;
     if (e.stage === 'start') {
       fx.word(`${TEAMS[v.a.team.id].special.name.toUpperCase()}!`, x, v.height + 1.9, z, { fill: '#fff3c8', burst: '#5b1f8a', size: 5.4, life: 1.05 });
-      v.flash = 0.9;
+      v.flash = 0.45;
       fx.ring(x, z, 3, 0.5, 0xffe14a, 0.4);
       this.arena.crowd.cheer(0.9);
       return;

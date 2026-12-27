@@ -10,6 +10,10 @@ The face-first fall and the shock, stage 3 of the brief:
 
 ![Face-first falls and shocks](images/reactions-face-first.webp)
 
+Catch, dodge, leap and special move, stage 5 of the brief:
+
+![Catch, dodge, leap and special move for all six teams](images/reactions-moves.webp)
+
 ## What shows when
 
 | Moment | Drawing |
@@ -20,7 +24,14 @@ The face-first fall and the shock, stage 3 of the brief:
 | Zapped by the stone or scalded by steam | `shock` |
 | Just scored, just conceded | `celebrate`, `sulk` |
 | Final whistle | Winners `victory`, losers `defeat`. Two of the five do `celebrate` or `sulk` instead, so a team never moves as one |
+| Catching a pass, a snatched pass or a held shot | `catch`. Hands go out just before a pass arrives |
+| Dodging | `dodge`, with one afterimage per drawing |
+| Leaping | `leap`: crouch, spring, full stretch, then bent knees for the landing |
+| Special move | `special`. The Earthshaker's fists land as the ground shakes |
 
+- **The stone stays in the drawn hands** through all four. `src/data/grips.ts` holds the hand position for every frame.
+- **Catching on the run is cut short.** The catch is drawn standing still, so a running player only makes a quick grab. Otherwise the feet would slide.
+- **Special moves glow less than before,** so the drawing can be seen. They hold their last pose for a third of a second if the player stands still.
 - **Falls follow the physics.** A knocked-out player is really thrown into the air for about 0.7 seconds. The flying frame holds until they come down, and the landing frame plays when they land.
 - **Everyone faces the viewer** to celebrate or sulk. Players on a team start at different points and run at slightly different speeds.
 - **Knocked out when the whistle goes?** They get up, then join in.
@@ -40,9 +51,8 @@ The winning picture is also on the trophy screen at the end of a championship.
 
 | Stage in the brief | Left to do |
 |---|---|
-| 5. Catch, dodge, leap, special move | All 8 sheets |
 | 6. Throws and tackles toward and away | All 12 sheets |
 
-Nothing is broken without these: the game plays its older version of each until the art arrives. Stages 5 and 6 need a little code as well as the art.
+Nothing is broken without these: the game plays its older version of each until the art arrives. Stage 6 needs a little code as well as the art.
 
 One small touch-up, if there are credits to spare: `scrapheap/knockdown-e.webp` has a thin light edge around the figure that the other sheets do not. It cannot be seen at playing size, but would show in a close-up.
