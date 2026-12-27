@@ -310,5 +310,10 @@ Each sheet is 4 × 4 in specified tall cells. Independently drawn front/back pos
 - Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, exact ground line; guide/idle/action gear and direction review, timed playback checked, three new atlas entries only with validated events and timing.
 - 340px ready; paired cloven hooves in each pose (trailing hoof partly foreshortened during lunge), horns, bronze armor and burgundy cloth. Open forward hand on release; low shoulders and horns drive toward camera at contact. Standing recovery reaches 346px, check visual transition and grip in play.
 
+### Redhorn — north (rear) (10/12)
+- `public/assets/illustrated/animation-reactions/redhorn/throw-tackle-n.webp`, 1792 × 1920, 16 frames, anchor (224,467), 4 × 4. `windup:N`, `throw:N`, `tackle:N`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, exact ground line; guide/idle/action gear and direction review, timed playback checked, three new atlas entries only with validated events and timing.
+- 340px rear ready; paired horns, back harness, bronze armor and cloven hooves maintained. Both split hoof soles visible on strongest lunge, rear throw opens hand diagonally above shoulder. Some rear hoof clefts are naturally obscured in flat stance; verify stone grip and motion at play scale.
+
 ### Stage 6 continuation
-9/12 Stage 6 sheets finished; 57/60 assets cumulatively. Next: Redhorn north.
+10/12 Stage 6 sheets finished; 58/60 assets cumulatively. Next: Graveyard south.
