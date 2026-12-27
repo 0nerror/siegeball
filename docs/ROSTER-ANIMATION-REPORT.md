@@ -98,7 +98,7 @@ Two style notes, no redraw needed: Scrapheap stands with feet together when thro
 Same cell sizes, scale, feet position and file layout as now.
 
 1. **Done: jointed side runs for all six teams.** See [JOINTED-ANIMATION.md](JOINTED-ANIMATION.md).
-2. **Hits, falls, winning, losing, catches, dodges, leaps and special moves are done** for all six teams; see [REACTIONS.md](REACTIONS.md). **Throws and tackles toward (S) and away from (N) the viewer are next.** Everything needed is in [REACTIONS-BRIEF.md](REACTIONS-BRIEF.md).
+2. **Done: hits, falls, winning, losing, catches, dodges, leaps, special moves, and throws and tackles toward (S) and away from (N) the viewer,** for all six teams. See [REACTIONS.md](REACTIONS.md).
 
 ### Frame order for every new run
 
@@ -140,7 +140,7 @@ Full computer matches with every team playing, repeated after the latest pass fo
 
 ## Performance and tests
 
-- Graphics memory: about 50 MB a team, 58 MB for Scrapheap, 73 MB for Redhorn, 111 MB for Ironjaw. Only the two teams playing are kept.
+- Picture memory with all six stages of reactions: about 46 to 60 MB for Silverwind, Graveyard and Stonewall, 70 MB for Scrapheap, 81 MB for Redhorn, 135 MB for Ironjaw. The front and rear throws and tackles are 7 to 17 MB of that. Only the two teams playing are kept.
 - Scene update: under 0.1 ms a frame on average. Frame rate on a real graphics card is not measured.
 - 88 unit tests and 13 browser play-throughs pass. One two-player check failed now and then, on the old version too: it read a player's speed just as control passed to a teammate. It now waits a moment. Other checks cover separate left and right art, a hand position for every wind-up, and two landings in every full run.
 - All clips also ran in `anim.html` at normal and quarter speed without errors. Its "Every drawn frame" box shows sheets in their original order.

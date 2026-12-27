@@ -97,7 +97,7 @@ describe('animation packs on disk', () => {
     for (const { team, p, clips } of packs) for (const [key, c] of Object.entries(clips)) {
       expect(existsSync(new URL(`${p.folder}/${c.file}`, root)), `${team} ${key}`).toBe(true);
       const [act, d] = key.split(':');
-      if (act === 'windup') expect(p.hands?.[d as 'E' | 'W']?.length, `${team} ${key}`).toBe(c.frames.length);
+      if (act === 'windup') expect((p.grips?.[key] ?? p.hands?.[d as 'E' | 'W'])?.length, `${team} ${key}`).toBe(c.frames.length);
       if (act === 'throw') expect(c.frames[0]!.events).toContain('release');
       if (act === 'tackle') expect(c.frames[4]!.events).toContain('contact');
     }
@@ -109,6 +109,7 @@ describe('animation packs on disk', () => {
       const { clips } = JSON.parse(readFileSync(new URL(`${p.folder}/atlas.json`, root), 'utf8')) as { clips: Record<string, { loop: boolean; frames: { cell: number[] }[] }> };
       expect(!!p.oneSided, team).toBe(own);
       for (const d of own ? ['E', 'W'] : ['E']) { for (const a of once) expect(clips[`${a}:${d}`]?.loop, `${team} ${a}:${d}`).toBe(false); for (const a of ['knockout', 'knockout2', 'shock']) expect(clips[`${a}:${d}`]?.loop, `${team} ${a}:${d}`).toBe(true); }
+      for (const d of ['S', 'N']) expect([clips[`windup:${d}`]?.frames.length, clips[`throw:${d}`]?.frames.length, clips[`tackle:${d}`]?.frames.length], `${team} throws and tackles ${d}`).toEqual([4, 4, 8]);
       for (const a of loops) expect(clips[`${a}:S`]?.loop, `${team} ${a}`).toBe(true);
       // The stone is drawn separately, so every frame that can hold it says where the hands are.
       for (const a of ['catch', 'dodge', 'leap', 'special']) for (const d of own ? ['E', 'W'] : ['E']) expect(p.grips?.[`${a}:${d}`]?.length, `${team} ${a}:${d} hands`).toBe(clips[`${a}:${d}`]!.frames.length);

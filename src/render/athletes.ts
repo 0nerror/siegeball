@@ -189,13 +189,15 @@ export class AthleteView {
     /** Play an action pinned to the rules' own timer. True when it is drawn motion that needs no help. */
     const pose = (act: Action, progress = done) => { const r = find(act); show(A.sync(r, progress), r.mirror); return r.clip.authored; };
 
+    /** Side-on tackle art makes no sense for a lunge straight up or down the screen, so those use the front and rear drawings if there are any. */
+    const charge: Dir = Math.abs(right) >= 0.35 || S.anims.has('tackle', dir) ? dir : toward > 0 ? 'S' : 'N';
+    const across = Math.abs(right) >= 0.35 || S.anims.has('tackle', charge);
     /** A tackle in the rules' three stages, so the drawn impact lands on the real one. */
     const tackle = (stage: 'windup' | 'lunge' | 'hit', k: number) => {
-      const r = find('tackle'), s = tackleStages(r.clip);
-      return pose('tackle', stage === 'windup' ? k * s.windup * 0.999 : stage === 'lunge' ? lerp(s.windup, s.lunge - 0.001, k) : lerp(s.hit, 1, k));
+      const r = find('tackle', charge), s = tackleStages(r.clip);
+      show(A.sync(r, stage === 'windup' ? k * s.windup * 0.999 : stage === 'lunge' ? lerp(s.windup, s.lunge - 0.001, k) : lerp(s.hit, 1, k)), r.mirror);
+      return r.clip.authored;
     };
-    /** Side-on tackle art makes no sense for a lunge straight up or down the screen. */
-    const across = Math.abs(right) >= 0.35 || S.anims.has('tackle', dir);
     /** Face the crowd and act up, each athlete a little out of step with the rest. */
     const perform = (act: Action) => {
       const r = find(act, 'S');
