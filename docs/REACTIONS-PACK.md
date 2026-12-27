@@ -300,5 +300,10 @@ Each sheet is 4 × 4 in specified tall cells. Independently drawn front/back pos
 - Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, exact ground line; guide/idle/action gear and direction review, timed playback checked, three new atlas entries only with validated events and timing.
 - 282px ready height; correct right coil and round kneepad on viewer left throughout, left cuff/bare knee distinct. Front throw releases from foreshortened right gauntlet hand and tackle lunges from that shoulder. Big grin/goggles consistent; verify actual grip position during release in play.
 
+### Scrapheap — north (rear) (8/12)
+- `public/assets/illustrated/animation-reactions/scrapheap/throw-tackle-n.webp`, 1536 × 1664, 16 frames, anchor (192,403), 4 × 4. `windup:N`, `throw:N`, `tackle:N`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, exact ground line; guide/idle/action gear and direction review, timed playback checked, three new atlas entries only with validated events and timing.
+- 282px rear ready height. Independently drawn back poses with bronze spring bracer on own right (viewer right) throughout; knee disk naturally hidden by rear geometry. Rear release opens right hand above shoulder; lunge shows boot soles. Throw recovery varies to 275–278px due slight knee bend, check in-game transitions and grip.
+
 ### Stage 6 continuation
-7/12 Stage 6 sheets finished; 55/60 assets cumulatively. Next: Scrapheap north.
+8/12 Stage 6 sheets finished; 56/60 assets cumulatively. Next: Redhorn south.
