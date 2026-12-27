@@ -305,5 +305,10 @@ Each sheet is 4 × 4 in specified tall cells. Independently drawn front/back pos
 - Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, exact ground line; guide/idle/action gear and direction review, timed playback checked, three new atlas entries only with validated events and timing.
 - 282px rear ready height. Independently drawn back poses with bronze spring bracer on own right (viewer right) throughout; knee disk naturally hidden by rear geometry. Rear release opens right hand above shoulder; lunge shows boot soles. Throw recovery varies to 275–278px due slight knee bend, check in-game transitions and grip.
 
+### Redhorn — south (front) (9/12)
+- `public/assets/illustrated/animation-reactions/redhorn/throw-tackle-s.webp`, 1792 × 1920, 16 frames, anchor (224,467), 4 × 4. `windup:S`, `throw:S`, `tackle:S`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, exact ground line; guide/idle/action gear and direction review, timed playback checked, three new atlas entries only with validated events and timing.
+- 340px ready; paired cloven hooves in each pose (trailing hoof partly foreshortened during lunge), horns, bronze armor and burgundy cloth. Open forward hand on release; low shoulders and horns drive toward camera at contact. Standing recovery reaches 346px, check visual transition and grip in play.
+
 ### Stage 6 continuation
-8/12 Stage 6 sheets finished; 56/60 assets cumulatively. Next: Redhorn south.
+9/12 Stage 6 sheets finished; 57/60 assets cumulatively. Next: Redhorn north.
