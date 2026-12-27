@@ -39,7 +39,7 @@ type Hands = [number, number][];
 /** Throw and tackle sheets share one layout; only the hands and symmetry differ. Teams with their own W art are never mirrored. */
 const actions = (team: TeamId, E: Hands, W?: Hands): AnimationPack => ({ folder: `animation-actions/${team}`, action: 'throw', hands: { E, W }, oneSided: !!W });
 
-/** Hits, falls, winning, losing, catches, dodges, leaps and special moves. Every clip names its own action; the default is never used. See docs/REACTIONS.md. */
+/** Hits, falls, winning, losing, catches, dodges, leaps, special moves, and throws and tackles seen from the front and behind. Every clip names its own action; the default is never used. See docs/REACTIONS.md. */
 const reactions = (team: TeamId, oneSided = false): AnimationPack => ({ folder: `animation-reactions/${team}`, action: 'stagger', oneSided, grips: GRIPS[team] });
 
 /**

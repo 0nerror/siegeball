@@ -260,5 +260,70 @@ Each sheet is 4 × 4 in the specified tall cells. Four independently drawn frame
 - Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, correct exact ground line on every frame, posture and gear inspected against guide, idle and action art, sequence checked in timed playback, four new atlas entries only.
 - Catch settled 282px, matching guide; leap reaches 305px. Second Death builds from low open hands to raised outstretched palms; chest turns slightly more toward viewer during the last special poses while skull remains right-facing. Cape, exposed bones and armor retained; verify summoning gesture visibility in play.
 
-### Stage 5 continuation
-Stage 5 complete; 48/60 assets. Next: Stage 6 Ironjaw `throw-tackle-s.webp`, then `throw-tackle-n.webp`. No Stage 6 art yet.
+## Stage 6 — Throws and tackles north and south
+
+Each sheet is 4 × 4 in specified tall cells. Independently drawn front/back poses. Windup and throw 4 frames × 52.5ms, tackle 8 frames × 75ms. Non-looping clips; release on throw frame 0, contact on tackle frame 4. No stone or effects drawn. Existing atlas clips retained; no game code changed.
+
+
+### Ironjaw — south (front) (1/12)
+- `public/assets/illustrated/animation-reactions/ironjaw/throw-tackle-s.webp`, 1792 × 2048, 16 frames, anchor (224,499), 4 × 4. `windup:S`, `throw:S`, `tackle:S`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, exact ground line; guide/idle/action gear and direction review, timed playback checked, three new atlas entries only with validated events and timing.
+- 401px ready height; pad stays on his own right (viewer left). Front throw has a conspicuous foreshortened open hand on release and a low shoulder drive on contact; tackle stance grows wider rather than moving across cell. Check grip placement and exact contact exaggeration in live play.
+
+### Ironjaw — north (rear) (2/12)
+- `public/assets/illustrated/animation-reactions/ironjaw/throw-tackle-n.webp`, 1792 × 2048, 16 frames, anchor (224,499), 4 × 4. `windup:N`, `throw:N`, `tackle:N`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, exact ground line; guide/idle/action gear and direction review, timed playback checked, three new atlas entries only with validated events and timing.
+- 401px standing; independently painted back with right pad on viewer right. Strong tackle lean with both boot soles visible at frames 3–5. Wind-up and release remain rear-facing; release hand reaches somewhat diagonally above right shoulder to read clearly, so verify stone trajectory/grip during game integration.
+
+### Stonewall — south (front) (3/12)
+- `public/assets/illustrated/animation-reactions/stonewall/throw-tackle-s.webp`, 1536 × 1664, 16 frames, anchor (192,403), 4 × 4. `windup:S`, `throw:S`, `tackle:S`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, exact ground line; guide/idle/action gear and direction review, timed playback checked, three new atlas entries only with validated events and timing.
+- 282px ready stance, navy/gold armor, orange braided beard and paired wrapped fists. Throws toward view with an open foreshortened hand, contact shoulder drives forward and the leading boot steps toward camera. Verify in-game grip timing; front takeoff and contact both keep lowest boot at ground as specified.
+
+### Stonewall — north (rear) (4/12)
+- `public/assets/illustrated/animation-reactions/stonewall/throw-tackle-n.webp`, 1536 × 1664, 16 frames, anchor (192,403), 4 × 4. `windup:N`, `throw:N`, `tackle:N`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, exact ground line; guide/idle/action gear and direction review, timed playback checked, three new atlas entries only with validated events and timing.
+- 282px rear ready stance. Revised tackle source to obtain clean alpha; depicted back harness and paired gold-edged navy shoulder plates. Both boot soles visible during lunge; release reaches diagonally forward/right in depth, grip trajectory needs in-game review.
+
+### Silverwind — south (front) (5/12)
+- `public/assets/illustrated/animation-reactions/silverwind/throw-tackle-s.webp`, 1536 × 1664, 16 frames, anchor (192,403), 4 × 4. `windup:S`, `throw:S`, `tackle:S`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, exact ground line; guide/idle/action gear and direction review, timed playback checked, three new atlas entries only with validated events and timing.
+- 282px ready stance; both pale feather shoulders and pointed armored boots stay consistent. Throw release uses open palm close to viewer; tackle has conspicuous head/shoulder drop, forward step and rise. Slight front face expression changes and the last tackle stance reaches 288px; check in live play.
+
+### Silverwind — north (rear) (6/12)
+- `public/assets/illustrated/animation-reactions/silverwind/throw-tackle-n.webp`, 1536 × 1664, 16 frames, anchor (192,403), 4 × 4. `windup:N`, `throw:N`, `tackle:N`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, exact ground line; guide/idle/action gear and direction review, timed playback checked, three new atlas entries only with validated events and timing.
+- 282px rear standing height. Rear feather skirt/back lacing intact; stance narrows into a forward lunge with a trailing boot sole then returns to ready. Windup and release raise right arm outward for readability; verify actual stone grip/release direction in play.
+
+### Scrapheap — south (front) (7/12)
+- `public/assets/illustrated/animation-reactions/scrapheap/throw-tackle-s.webp`, 1536 × 1664, 16 frames, anchor (192,403), 4 × 4. `windup:S`, `throw:S`, `tackle:S`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, exact ground line; guide/idle/action gear and direction review, timed playback checked, three new atlas entries only with validated events and timing.
+- 282px ready height; correct right coil and round kneepad on viewer left throughout, left cuff/bare knee distinct. Front throw releases from foreshortened right gauntlet hand and tackle lunges from that shoulder. Big grin/goggles consistent; verify actual grip position during release in play.
+
+### Scrapheap — north (rear) (8/12)
+- `public/assets/illustrated/animation-reactions/scrapheap/throw-tackle-n.webp`, 1536 × 1664, 16 frames, anchor (192,403), 4 × 4. `windup:N`, `throw:N`, `tackle:N`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, exact ground line; guide/idle/action gear and direction review, timed playback checked, three new atlas entries only with validated events and timing.
+- 282px rear ready height. Independently drawn back poses with bronze spring bracer on own right (viewer right) throughout; knee disk naturally hidden by rear geometry. Rear release opens right hand above shoulder; lunge shows boot soles. Throw recovery varies to 275–278px due slight knee bend, check in-game transitions and grip.
+
+### Redhorn — south (front) (9/12)
+- `public/assets/illustrated/animation-reactions/redhorn/throw-tackle-s.webp`, 1792 × 1920, 16 frames, anchor (224,467), 4 × 4. `windup:S`, `throw:S`, `tackle:S`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, exact ground line; guide/idle/action gear and direction review, timed playback checked, three new atlas entries only with validated events and timing.
+- 340px ready; paired cloven hooves in each pose (trailing hoof partly foreshortened during lunge), horns, bronze armor and burgundy cloth. Open forward hand on release; low shoulders and horns drive toward camera at contact. Standing recovery reaches 346px, check visual transition and grip in play.
+
+### Redhorn — north (rear) (10/12)
+- `public/assets/illustrated/animation-reactions/redhorn/throw-tackle-n.webp`, 1792 × 1920, 16 frames, anchor (224,467), 4 × 4. `windup:N`, `throw:N`, `tackle:N`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, exact ground line; guide/idle/action gear and direction review, timed playback checked, three new atlas entries only with validated events and timing.
+- 340px rear ready; paired horns, back harness, bronze armor and cloven hooves maintained. Both split hoof soles visible on strongest lunge, rear throw opens hand diagonally above shoulder. Some rear hoof clefts are naturally obscured in flat stance; verify stone grip and motion at play scale.
+
+### Graveyard — south (front) (11/12)
+- `public/assets/illustrated/animation-reactions/graveyard/throw-tackle-s.webp`, 1536 × 1664, 16 frames, anchor (192,403), 4 × 4. `windup:S`, `throw:S`, `tackle:S`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, exact ground line; guide/idle/action gear and direction review, timed playback checked, three new atlas entries only with validated events and timing.
+- 282px standing; regenerated windup/throw to eliminate background. Bare skull, cyan eyes, skeletal limbs, gold-green armor and ragged purple cape preserved. Contact has forward shoulder, a step and cape sweep; cape intentionally moves left, adjusted hips to center. Verify grip and cape transitions in live play.
+
+### Graveyard — north (rear) (12/12)
+- `public/assets/illustrated/animation-reactions/graveyard/throw-tackle-n.webp`, 1536 × 1664, 16 frames, anchor (192,403), 4 × 4. `windup:N`, `throw:N`, `tackle:N`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, exact ground line; guide/idle/action gear and direction review, timed playback checked, three new atlas entries only with validated events and timing.
+- 282px rear standing; all poses show back of skull, tattered cape and boot soles during the rear lunge. Cape sweeps to the left through windup, release and charge; hip adjustment compensates for asymmetrical silhouette. Some arm/bone detail is hidden by cape, and release hand diagonally extends upward to right, so verify grip placement and animation readability in live play.
+
+### Stage 6 continuation
+Stage 6 complete; 60/60 assets. All six stages finished, ready for Claude integration. No art merged by ChatGPT.
