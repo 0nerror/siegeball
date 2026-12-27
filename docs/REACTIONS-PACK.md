@@ -270,5 +270,10 @@ Each sheet is 4 × 4 in specified tall cells. Independently drawn front/back pos
 - Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, exact ground line; guide/idle/action gear and direction review, timed playback checked, three new atlas entries only with validated events and timing.
 - 401px ready height; pad stays on his own right (viewer left). Front throw has a conspicuous foreshortened open hand on release and a low shoulder drive on contact; tackle stance grows wider rather than moving across cell. Check grip placement and exact contact exaggeration in live play.
 
+### Ironjaw — north (rear) (2/12)
+- `public/assets/illustrated/animation-reactions/ironjaw/throw-tackle-n.webp`, 1792 × 2048, 16 frames, anchor (224,499), 4 × 4. `windup:N`, `throw:N`, `tackle:N`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, exact ground line; guide/idle/action gear and direction review, timed playback checked, three new atlas entries only with validated events and timing.
+- 401px standing; independently painted back with right pad on viewer right. Strong tackle lean with both boot soles visible at frames 3–5. Wind-up and release remain rear-facing; release hand reaches somewhat diagonally above right shoulder to read clearly, so verify stone trajectory/grip during game integration.
+
 ### Stage 6 continuation
-1/12 Stage 6 sheets finished; 49/60 assets cumulatively. Next: Ironjaw north.
+2/12 Stage 6 sheets finished; 50/60 assets cumulatively. Next: Stonewall south.
