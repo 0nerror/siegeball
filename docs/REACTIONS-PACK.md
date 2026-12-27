@@ -280,5 +280,10 @@ Each sheet is 4 × 4 in specified tall cells. Independently drawn front/back pos
 - Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, exact ground line; guide/idle/action gear and direction review, timed playback checked, three new atlas entries only with validated events and timing.
 - 282px ready stance, navy/gold armor, orange braided beard and paired wrapped fists. Throws toward view with an open foreshortened hand, contact shoulder drives forward and the leading boot steps toward camera. Verify in-game grip timing; front takeoff and contact both keep lowest boot at ground as specified.
 
+### Stonewall — north (rear) (4/12)
+- `public/assets/illustrated/animation-reactions/stonewall/throw-tackle-n.webp`, 1536 × 1664, 16 frames, anchor (192,403), 4 × 4. `windup:N`, `throw:N`, `tackle:N`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, exact ground line; guide/idle/action gear and direction review, timed playback checked, three new atlas entries only with validated events and timing.
+- 282px rear ready stance. Revised tackle source to obtain clean alpha; depicted back harness and paired gold-edged navy shoulder plates. Both boot soles visible during lunge; release reaches diagonally forward/right in depth, grip trajectory needs in-game review.
+
 ### Stage 6 continuation
-3/12 Stage 6 sheets finished; 51/60 assets cumulatively. Next: Stonewall north.
+4/12 Stage 6 sheets finished; 52/60 assets cumulatively. Next: Silverwind south.

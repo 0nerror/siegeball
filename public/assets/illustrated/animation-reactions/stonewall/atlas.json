@@ -2076,6 +2076,380 @@
       ],
       "qualityNote": "Individually illustrated frames; inspect in gameplay for timing and transitional alignment.",
       "sha256": "0ff5ec54d36246a6e2a82695ec0ec57d638f21fca7ac0cedd79593c57f5cb7fe"
+    },
+    "windup:N": {
+      "file": "throw-tackle-n.webp",
+      "imageSize": [
+        1536,
+        1664
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "cell": [
+            0,
+            0,
+            384,
+            416
+          ],
+          "anchor": [
+            192,
+            403
+          ],
+          "opaqueBounds": [
+            84,
+            122,
+            217,
+            282
+          ],
+          "sourceIndex": 0,
+          "durationMs": 52.5
+        },
+        {
+          "cell": [
+            384,
+            0,
+            384,
+            416
+          ],
+          "anchor": [
+            192,
+            403
+          ],
+          "opaqueBounds": [
+            83,
+            125,
+            223,
+            279
+          ],
+          "sourceIndex": 1,
+          "durationMs": 52.5
+        },
+        {
+          "cell": [
+            768,
+            0,
+            384,
+            416
+          ],
+          "anchor": [
+            192,
+            403
+          ],
+          "opaqueBounds": [
+            73,
+            135,
+            242,
+            269
+          ],
+          "sourceIndex": 2,
+          "durationMs": 52.5
+        },
+        {
+          "cell": [
+            1152,
+            0,
+            384,
+            416
+          ],
+          "anchor": [
+            192,
+            403
+          ],
+          "opaqueBounds": [
+            71,
+            118,
+            243,
+            286
+          ],
+          "sourceIndex": 3,
+          "durationMs": 52.5
+        }
+      ],
+      "qualityNote": "Individually illustrated frames; inspect in gameplay for timing and transitional alignment.",
+      "sha256": "8c915f0ac9b92a6a2354d40e6329d586981f24546ac189fcf0f4151b05e77252"
+    },
+    "throw:N": {
+      "file": "throw-tackle-n.webp",
+      "imageSize": [
+        1536,
+        1664
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "cell": [
+            0,
+            416,
+            384,
+            416
+          ],
+          "anchor": [
+            192,
+            403
+          ],
+          "opaqueBounds": [
+            63,
+            124,
+            259,
+            280
+          ],
+          "sourceIndex": 4,
+          "durationMs": 52.5,
+          "events": [
+            "release"
+          ]
+        },
+        {
+          "cell": [
+            384,
+            416,
+            384,
+            416
+          ],
+          "anchor": [
+            192,
+            403
+          ],
+          "opaqueBounds": [
+            62,
+            126,
+            261,
+            278
+          ],
+          "sourceIndex": 5,
+          "durationMs": 52.5
+        },
+        {
+          "cell": [
+            768,
+            416,
+            384,
+            416
+          ],
+          "anchor": [
+            192,
+            403
+          ],
+          "opaqueBounds": [
+            78,
+            122,
+            228,
+            282
+          ],
+          "sourceIndex": 6,
+          "durationMs": 52.5
+        },
+        {
+          "cell": [
+            1152,
+            416,
+            384,
+            416
+          ],
+          "anchor": [
+            192,
+            403
+          ],
+          "opaqueBounds": [
+            81,
+            121,
+            223,
+            283
+          ],
+          "sourceIndex": 7,
+          "durationMs": 52.5
+        }
+      ],
+      "qualityNote": "Individually illustrated frames; inspect in gameplay for timing and transitional alignment.",
+      "sha256": "8c915f0ac9b92a6a2354d40e6329d586981f24546ac189fcf0f4151b05e77252"
+    },
+    "tackle:N": {
+      "file": "throw-tackle-n.webp",
+      "imageSize": [
+        1536,
+        1664
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "cell": [
+            0,
+            832,
+            384,
+            416
+          ],
+          "anchor": [
+            192,
+            403
+          ],
+          "opaqueBounds": [
+            85,
+            122,
+            215,
+            282
+          ],
+          "sourceIndex": 8,
+          "durationMs": 75
+        },
+        {
+          "cell": [
+            384,
+            832,
+            384,
+            416
+          ],
+          "anchor": [
+            192,
+            403
+          ],
+          "opaqueBounds": [
+            81,
+            147,
+            223,
+            257
+          ],
+          "sourceIndex": 9,
+          "durationMs": 75
+        },
+        {
+          "cell": [
+            768,
+            832,
+            384,
+            416
+          ],
+          "anchor": [
+            192,
+            403
+          ],
+          "opaqueBounds": [
+            80,
+            160,
+            225,
+            244
+          ],
+          "sourceIndex": 10,
+          "durationMs": 75
+        },
+        {
+          "cell": [
+            1152,
+            832,
+            384,
+            416
+          ],
+          "anchor": [
+            192,
+            403
+          ],
+          "opaqueBounds": [
+            76,
+            158,
+            232,
+            246
+          ],
+          "sourceIndex": 11,
+          "durationMs": 75
+        },
+        {
+          "cell": [
+            0,
+            1248,
+            384,
+            416
+          ],
+          "anchor": [
+            192,
+            403
+          ],
+          "opaqueBounds": [
+            70,
+            158,
+            245,
+            246
+          ],
+          "sourceIndex": 12,
+          "durationMs": 75,
+          "events": [
+            "contact"
+          ]
+        },
+        {
+          "cell": [
+            384,
+            1248,
+            384,
+            416
+          ],
+          "anchor": [
+            192,
+            403
+          ],
+          "opaqueBounds": [
+            61,
+            152,
+            262,
+            252
+          ],
+          "sourceIndex": 13,
+          "durationMs": 75
+        },
+        {
+          "cell": [
+            768,
+            1248,
+            384,
+            416
+          ],
+          "anchor": [
+            192,
+            403
+          ],
+          "opaqueBounds": [
+            74,
+            135,
+            236,
+            269
+          ],
+          "sourceIndex": 14,
+          "durationMs": 75
+        },
+        {
+          "cell": [
+            1152,
+            1248,
+            384,
+            416
+          ],
+          "anchor": [
+            192,
+            403
+          ],
+          "opaqueBounds": [
+            82,
+            121,
+            221,
+            283
+          ],
+          "sourceIndex": 15,
+          "durationMs": 75
+        }
+      ],
+      "qualityNote": "Individually illustrated frames; inspect in gameplay for timing and transitional alignment.",
+      "sha256": "8c915f0ac9b92a6a2354d40e6329d586981f24546ac189fcf0f4151b05e77252"
     }
   }
 }
