@@ -315,5 +315,10 @@ Each sheet is 4 × 4 in specified tall cells. Independently drawn front/back pos
 - Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, exact ground line; guide/idle/action gear and direction review, timed playback checked, three new atlas entries only with validated events and timing.
 - 340px rear ready; paired horns, back harness, bronze armor and cloven hooves maintained. Both split hoof soles visible on strongest lunge, rear throw opens hand diagonally above shoulder. Some rear hoof clefts are naturally obscured in flat stance; verify stone grip and motion at play scale.
 
+### Graveyard — south (front) (11/12)
+- `public/assets/illustrated/animation-reactions/graveyard/throw-tackle-s.webp`, 1536 × 1664, 16 frames, anchor (192,403), 4 × 4. `windup:S`, `throw:S`, `tackle:S`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, exact ground line; guide/idle/action gear and direction review, timed playback checked, three new atlas entries only with validated events and timing.
+- 282px standing; regenerated windup/throw to eliminate background. Bare skull, cyan eyes, skeletal limbs, gold-green armor and ragged purple cape preserved. Contact has forward shoulder, a step and cape sweep; cape intentionally moves left, adjusted hips to center. Verify grip and cape transitions in live play.
+
 ### Stage 6 continuation
-10/12 Stage 6 sheets finished; 58/60 assets cumulatively. Next: Graveyard south.
+11/12 Stage 6 sheets finished; 59/60 assets cumulatively. Next: Graveyard north.
