@@ -320,5 +320,10 @@ Each sheet is 4 × 4 in specified tall cells. Independently drawn front/back pos
 - Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, exact ground line; guide/idle/action gear and direction review, timed playback checked, three new atlas entries only with validated events and timing.
 - 282px standing; regenerated windup/throw to eliminate background. Bare skull, cyan eyes, skeletal limbs, gold-green armor and ragged purple cape preserved. Contact has forward shoulder, a step and cape sweep; cape intentionally moves left, adjusted hips to center. Verify grip and cape transitions in live play.
 
+### Graveyard — north (rear) (12/12)
+- `public/assets/illustrated/animation-reactions/graveyard/throw-tackle-n.webp`, 1536 × 1664, 16 frames, anchor (192,403), 4 × 4. `windup:N`, `throw:N`, `tackle:N`.
+- Checklist: 16 occupied cells, decoded alpha/bounds and 5px min padding, exact ground line; guide/idle/action gear and direction review, timed playback checked, three new atlas entries only with validated events and timing.
+- 282px rear standing; all poses show back of skull, tattered cape and boot soles during the rear lunge. Cape sweeps to the left through windup, release and charge; hip adjustment compensates for asymmetrical silhouette. Some arm/bone detail is hidden by cape, and release hand diagonally extends upward to right, so verify grip placement and animation readability in live play.
+
 ### Stage 6 continuation
-11/12 Stage 6 sheets finished; 59/60 assets cumulatively. Next: Graveyard north.
+Stage 6 complete; 60/60 assets. All six stages finished, ready for Claude integration. No art merged by ChatGPT.
